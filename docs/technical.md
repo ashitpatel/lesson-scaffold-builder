@@ -97,3 +97,19 @@ python3 -m unittest discover -s tests
 ```
 
 All offline: a scripted fake model drives the runner, and every prompt's worked example is checked against its fixture with the same code the pipeline uses.
+
+## The one-page full prompt (link on trial)
+
+The "Try it now" links carry the short prompt, which has one line per method card. `scripts/build.py` also writes [`dist/full-prompt.md`](../dist/full-prompt.md), about 46,000 characters: the chat instructions, all 21 method cards, the critic's 21 checks reworded for a chat, and the teacher card layout. Attach it to a chat, or paste it, and ask the assistant to follow it.
+
+**Check codes.** The page has one code at the start, one in the middle and one at the end. The assistant repeats all three in its first reply, so a missing code shows that it read only part of the page. The codes change whenever the page does.
+
+**Trial link.** This prints a Google AI Mode link that asks the assistant to read the page on GitHub, with short rules to fall back on. The branch or tag must already be on GitHub.
+
+```bash
+python3 scripts/build.py --trial-link --ref main
+```
+
+**Tested so far, with Claude Sonnet only.** Given the whole page, it repeated all three codes. Given a page cut short, or none, it said so, made up no code and used the short rules. On three test lessons (Peru, Ghana, Kenya), a blind reviewer preferred the full prompt's cards every time, in both reading orders. It found no misapplied methods in them, against two to five per lesson with the short prompt. The reviewer was the same model and marked against the full prompt's own rules, and each lesson was run once. The full prompt's main weakness was packing several actions into one step.
+
+**Not tested:** whether Google AI Mode reads the whole page, or follows it through a lesson. The published links stay on the short prompt until it does.

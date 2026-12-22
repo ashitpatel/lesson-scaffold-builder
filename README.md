@@ -362,10 +362,13 @@ lesson-scaffold-builder/
 │
 ├── prompt/                      BROWSER ASSISTANTS: sources (edit these, then rebuild)
 │   ├── system-prompt.md         full instructions for a chat assistant
-│   └── kickoff.md               condensed first message (under 4,000 characters)
+│   ├── kickoff.md               condensed first message (under 4,000 characters)
+│   ├── full-prompt.md           layout of the one-page full version
+│   └── trial-kickoff.md         on trial: a link message that loads the full version
 ├── dist/                        generated, ready to paste (do not edit)
 │   ├── instructions.md          the full instructions
-│   └── kickoff.md               the first message; also behind the Try-it-now links
+│   ├── kickoff.md               the first message; also behind the Try-it-now links
+│   └── full-prompt.md           instructions, every card, the 21 checks and the card layout
 ├── scripts/build.py             regenerates dist/, the README links and blog/_data/try_links.yml
 └── blog/                        Jekyll blog series (published to GitHub Pages)
 ```

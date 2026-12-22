@@ -4,6 +4,7 @@ Each release on GitHub attaches the ready-to-use files from `dist/`. The version
 
 ## Unreleased
 
+- **Full prompt in one file.** `dist/full-prompt.md` holds the instructions, all 21 method cards, the 21 checks and the card layout, with three check codes that show whether an assistant read all of it. A trial Google AI Mode link that loads it from GitHub is built by `scripts/build.py --trial-link`; the published links are unchanged.
 - **Source-flag severity taxonomy.** Critic flags now carry severity (`blocker`/`major`/`minor`), category and handling notes; `summary.json` counts them and blockers stand out in CLI output. Flags still never fail a run: the adapter decides use.
 - **`--max-model-steps` for the muse backend.** Raises the per-call model-step budget when calls fail for needing more steps (default 1, unchanged); the failure message now names the flag.
 - **Guided methodology choices.** `--ask` opens with plain-language goals that propose method families, every option explains itself via `?N` with research pointers, and an eligibility preview shows what will and won't apply (and why) before the run proceeds.

@@ -2,21 +2,42 @@
 # SPDX-License-Identifier: Apache-2.0
 """Generate dist/, the README's "Try it now" links and blog/_data/try_links.yml from prompt/.
 
-Edit only the files in prompt/ (system-prompt.md, kickoff.md) and VERSION, then run:
+Edit only the files in prompt/ and VERSION, then run:
 
     python3 scripts/build.py          # regenerate dist/ and the README links
     python3 scripts/build.py --check  # fail if any generated file is stale
+
+dist/full-prompt.md also draws on frameworks/, the 21 checks in
+prompts/50-critic.md and config/, so rebuild after changing those too.
+
+On trial, and not used by any published link: a Google AI Mode link that asks
+the assistant to read dist/full-prompt.md on GitHub, with short rules in case
+it can't.
+
+    python3 scripts/build.py --trial-link            # the page on main
+    python3 scripts/build.py --trial-link --ref REF  # on a branch or tag
 """
 
 import argparse
+import hashlib
+import json
 import re
 import sys
 import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from lsb.render import STUCK_HEADING, STUCK_LINES  # noqa: E402
+
 PROMPT = ROOT / "prompt" / "system-prompt.md"
 KICKOFF = ROOT / "prompt" / "kickoff.md"
+FULL_PROMPT = ROOT / "prompt" / "full-prompt.md"
+TRIAL_KICKOFF = ROOT / "prompt" / "trial-kickoff.md"
+FRAMEWORKS = ROOT / "frameworks"
+CRITIC = ROOT / "prompts" / "50-critic.md"
+CONFIG = ROOT / "config" / "taxonomy_mapping.json"
 README = ROOT / "README.md"
 VERSION = ROOT / "VERSION"
 
@@ -82,6 +103,108 @@ def with_try_links(readme: str, links: dict[str, str]) -> str:
     return f"{before}{TRY_START}\n{links}\n{TRY_END}{after}"
 
 
+# Checks whose wording depends on the pipeline, reworded for a chat assistant.
+CHECK_OVERRIDES = {
+    "G01": "At most 4 units, or 1 spanning the lesson.",
+    "G03": "The steps can realistically be done in the declared weeks and periods, and no "
+           "\"If not\" fallback takes the unit outside 2 to 4 weeks. For one unit spanning the "
+           "lesson, its declared weeks are the limit.",
+    "G08": "No devices, apps, internet, printing services or projectors. Optional digital extras "
+           "must be marked \"(optional: …)\" and not needed. Only ST-card steps may need tech, and "
+           "only when the user opted in, the class meets the card's Requires line, and the step is "
+           "marked \"(needs: …)\" with a same-day plan B.",
+    "G09": "No countries, laws, agencies, national programmes, currencies or local office titles; "
+           "use a generic label. Skip this check if the user chose to keep the lesson's places, "
+           "and allow local names the user approved.",
+    "G12": "No unit depends on itself, directly or through other units.",
+    "G14": "Every step traces to the lesson or to a card in Part 2, and a change made with a card "
+           "stays within its Allowed edits and guardrails. No step claims a result: no "
+           "statistics, \"proven\" or \"research shows\".",
+    "G21": "The cards follow Part 4 and read clearly printed in black and white. No sentence would "
+           "make a teacher stumble.",
+}
+CODE_WORDS = ("BIRCH", "CEDAR", "CORAL", "DELTA", "EMBER", "FJORD", "GROVE", "HERON",
+              "IVORY", "LOTUS", "MAPLE", "OTTER", "PEARL", "QUARTZ", "RIVER", "TULIP")
+
+
+def method_cards(name: str) -> str:
+    """One frameworks/ file without its introduction, which is about the pipeline."""
+    text = (FRAMEWORKS / name).read_text(encoding="utf-8")
+    title = re.match(r"# (.+)", text)
+    if not title or "\n---\n" not in text:
+        sys.exit(f"error: frameworks/{name} needs a title and a '---' line after its introduction")
+    return f"# {title.group(1)}\n\n" + text.split("\n---\n", 1)[1].strip()
+
+
+def checklist() -> str:
+    """The critic's 21 checks as a table a chat assistant can use."""
+    rows = re.findall(r"^\| (G\d\d) \| \*\*(.+?):\*\* (.+?) \| .+? \| (.+) \| (\w+) \|$",
+                      CRITIC.read_text(encoding="utf-8"), re.M)
+    if [r[0] for r in rows] != [f"G{n:02d}" for n in range(1, 22)]:
+        sys.exit(f"error: expected checks G01 to G21 in {CRITIC.name}, found {len(rows)} rows")
+    out = ["| Check | What must be true | Look for | If it fails |", "|---|---|---|---|"]
+    for gid, name, rule, judgement, severity in rows:
+        detail = CHECK_OVERRIDES.get(gid, judgement)
+        rule = {"G01": "a small set of units", "G12": "units never form a loop"}.get(gid, rule)
+        out.append(f"| {gid} {name} | {rule} | {detail} | {severity} |")
+    table = "\n".join(out)
+    for name, words in (("`{{SOURCE_TEXT}}`", "the lesson"), ("`macro_alignment`", "unit's Goal line"),
+                        ("`resource_intensity_score` matches them", "they cost nothing"),
+                        ("name the split in `fix`", "say how to split it")):
+        table = table.replace(name, words)
+    return table
+
+
+def full_prompt(instructions: str, version: str) -> str:
+    """The whole method in one page, with check codes that show whether all of it was read."""
+    limits = json.loads(CONFIG.read_text(encoding="utf-8"))["limits"]
+    # The assistant has everything on this page, so replace the note about attached files.
+    instructions, swapped = re.subn(
+        r"(## Reference material\n).+?(?=\n\n## )",
+        r"\1CARDS-EB, CARDS-CL and CARDS-PB are in Part 2, with the Stanford methods cards. "
+        r"REVIEW-CHECKLIST is Part 3 and CARD-TEMPLATE is Part 4.", instructions, flags=re.S)
+    if swapped != 1:
+        sys.exit(f"error: {PROMPT.name} needs one '## Reference material' section")
+    text = FULL_PROMPT.read_text(encoding="utf-8")
+    values = {
+        "VERSION": version,
+        "INSTRUCTIONS": instructions.strip(),
+        "MAX_SENTENCES": str(limits["max_sentences_per_step"]),
+        "MAX_WORDS": str(limits["max_words_per_step"]),
+        "CARDS_EB": method_cards("evidence-based-practices.md"),
+        "CARDS_CL": method_cards("connected-learning.md"),
+        "CARDS_PB": method_cards("participatory-budgeting.md"),
+        "CARDS_ST": method_cards("stanford-methods.md"),
+        "CHECKLIST": checklist(),
+        "STUCK_NOTE": "\n".join([STUCK_HEADING.upper(), *(f"- {line}" for line in STUCK_LINES)]),
+        "STUCK_HEADING": STUCK_HEADING,
+    }
+    for key, value in values.items():
+        if f"{{{{{key}}}}}" not in text:
+            sys.exit(f"error: {FULL_PROMPT.name} is missing {{{{{key}}}}}")
+        text = text.replace(f"{{{{{key}}}}}", value)
+    # New codes whenever the page changes, so an old copy can be told from the current one.
+    digest = hashlib.sha256(text.encode()).digest()
+    words = list(CODE_WORDS)
+    for n in range(3):
+        word = words.pop(digest[n * 3] % len(words))
+        number = int.from_bytes(digest[n * 3 + 1:n * 3 + 3], "big") % 9000 + 1000
+        text = text.replace(f"{{{{CODE_{n + 1}}}}}", f"{word}-{number}")
+    left = re.findall(r"\{\{\w+\}\}", text)
+    if left:
+        sys.exit(f"error: dist/full-prompt.md still has placeholders: {', '.join(sorted(set(left)))}")
+    return text
+
+
+def trial_kickoff(ref: str) -> str:
+    """The trial link's message: read the full prompt on GitHub, or use the short rules."""
+    url = f"{REPO_URL}/blob/{urllib.parse.quote(ref)}/dist/full-prompt.md"
+    text = TRIAL_KICKOFF.read_text(encoding="utf-8").replace("{{URL}}", url)
+    if len(text) > KICKOFF_LIMIT:
+        sys.exit(f"error: the trial message is {len(text)} characters; keep it under {KICKOFF_LIMIT}.")
+    return text
+
+
 CITATION_TEMPLATE = """\
 # Generated by scripts/build.py from VERSION; edit the template there, not this file.
 cff-version: 1.2.0
@@ -126,6 +249,7 @@ def render() -> dict[str, bytes]:
         "CITATION.cff": citation.encode(),
         "dist/instructions.md": prompt.encode(),
         "dist/kickoff.md": kickoff.encode(),
+        "dist/full-prompt.md": full_prompt(prompt, version).encode(),
         "blog/_data/try_links.yml": blog_try_links(links).encode(),
         "README.md": with_try_links(README.read_text(encoding="utf-8"), links).encode(),
     }
@@ -134,7 +258,16 @@ def render() -> dict[str, bytes]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="verify generated files are up to date")
+    parser.add_argument("--trial-link", action="store_true",
+                        help="print the trial Google AI Mode link and write nothing")
+    parser.add_argument("--ref", default="main",
+                        help="with --trial-link: the branch or tag holding the full prompt")
     args = parser.parse_args()
+
+    if args.trial_link:
+        print(TRY_LINK_BASES["Google AI Mode"]
+              + urllib.parse.quote(trial_kickoff(args.ref), safe=""))
+        return
 
     outputs = render()
 
@@ -156,6 +289,7 @@ def main() -> None:
     print(f"instructions: {len(outputs['dist/instructions.md'].decode())} / "
           f"{INSTRUCTIONS_LIMIT} characters")
     print(f"kickoff: {len(outputs['dist/kickoff.md'].decode())} / {KICKOFF_LIMIT} characters")
+    print(f"full prompt: {len(outputs['dist/full-prompt.md'].decode())} characters")
 
 
 if __name__ == "__main__":
