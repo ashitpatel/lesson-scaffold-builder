@@ -57,7 +57,8 @@ class TrialLink(unittest.TestCase):
         query = urllib.parse.parse_qs(urllib.parse.urlsplit(proc.stdout.strip()).query)
         message = query["q"][0]
         self.assertIn("/blob/a-branch/dist/full-prompt.md", message)
-        self.assertLessEqual(len(message), build.KICKOFF_LIMIT)
+        self.assertLessEqual(len(proc.stdout.strip()), build.TRIAL_LINK_LIMIT)
+        self.assertTrue(message.endswith("Never invent evidence, names or tools."))
         self.assertNotRegex(message, r"[A-Z]+-\d{4}")
 
     def test_published_links_do_not_use_it(self):

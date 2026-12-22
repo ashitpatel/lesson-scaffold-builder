@@ -104,7 +104,7 @@ The "Try it now" links carry the short prompt, which has one line per method car
 
 **Check codes.** The page has one code at the start, one in the middle and one at the end. The assistant repeats all three in its first reply, so a missing code shows that it read only part of the page. The codes change whenever the page does.
 
-**Trial link.** This prints a Google AI Mode link that asks the assistant to read the page on GitHub, with short rules to fall back on. The branch or tag must already be on GitHub.
+**Trial link.** This prints a Google AI Mode link that asks the assistant to read the page on GitHub, with short rules to fall back on. The branch or tag must already be on GitHub. The link stays under 1,950 characters, because a 3,546-character one was cut at about 2,048 when opened in Google AI Mode.
 
 ```bash
 python3 scripts/build.py --trial-link --ref main
