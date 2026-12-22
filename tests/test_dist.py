@@ -49,21 +49,22 @@ class FullPrompt(unittest.TestCase):
         self.assertFalse(set(self.codes) & set(re.findall(r"[A-Z]+-\d{4}", other)))
 
 
-class TrialLink(unittest.TestCase):
+class PageLink(unittest.TestCase):
     def test_link_names_the_page_and_never_gives_away_a_code(self):
-        proc = subprocess.run([sys.executable, "scripts/build.py", "--trial-link", "--ref", "a-branch"],
+        proc = subprocess.run([sys.executable, "scripts/build.py", "--page-link", "--ref", "a-branch"],
                               cwd=ROOT, capture_output=True, text=True, timeout=60)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         query = urllib.parse.parse_qs(urllib.parse.urlsplit(proc.stdout.strip()).query)
         message = query["q"][0]
         self.assertIn("/blob/a-branch/dist/full-prompt.md", message)
-        self.assertLessEqual(len(proc.stdout.strip()), build.TRIAL_LINK_LIMIT)
-        self.assertTrue(message.endswith("Never invent evidence, names or tools."))
+        self.assertLessEqual(len(message), build.PAGE_MESSAGE_LIMIT)
         self.assertNotRegex(message, r"[A-Z]+-\d{4}")
 
-    def test_published_links_do_not_use_it(self):
-        for path in ("README.md", "blog/_data/try_links.yml"):
-            self.assertNotIn("full-prompt.md%", (ROOT / path).read_text(encoding="utf-8"))
+    def test_only_the_google_link_uses_it(self):
+        links = build.try_links(build.KICKOFF.read_text(encoding="utf-8"))
+        self.assertEqual(links["Google AI Mode"], build.page_link("main"))
+        for name in ("ChatGPT", "Claude"):
+            self.assertNotIn("full-prompt.md", links[name])
 
 
 if __name__ == "__main__":

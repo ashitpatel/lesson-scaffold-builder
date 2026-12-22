@@ -98,18 +98,20 @@ python3 -m unittest discover -s tests
 
 All offline: a scripted fake model drives the runner, and every prompt's worked example is checked against its fixture with the same code the pipeline uses.
 
-## The one-page full prompt (link on trial)
+## The one-page full prompt
 
-The "Try it now" links carry the short prompt, which has one line per method card. `scripts/build.py` also writes [`dist/full-prompt.md`](../dist/full-prompt.md), about 46,000 characters: the chat instructions, all 21 method cards, the critic's 21 checks reworded for a chat, and the teacher card layout. Attach it to a chat, or paste it, and ask the assistant to follow it.
+The ChatGPT and Claude "Try it now" links carry the short prompt, which has one line per method card. [`dist/full-prompt.md`](../dist/full-prompt.md), about 47,500 characters, has everything: the chat instructions, all 21 method cards, the critic's 21 checks reworded for a chat, and the teacher card layout. `scripts/build.py` generates it. The Google AI Mode link asks it to read this page on GitHub. In any other assistant, attach the file and ask it to follow it.
+
+**Changes to the page on main reach teachers at once.** To try one first, push it to a branch and print a link to it:
+
+```bash
+python3 scripts/build.py --page-link --ref main
+```
 
 **Check codes.** The page has one code at the start, one in the middle and one at the end. The assistant repeats all three in its first reply, so a missing code shows that it read only part of the page. The codes change whenever the page does.
 
-**Trial link.** This prints a Google AI Mode link that asks the assistant to read the page on GitHub, with short rules to fall back on. The branch or tag must already be on GitHub. The link stays under 1,950 characters, because a 3,546-character one was cut at about 2,048 when opened in Google AI Mode.
+**Keep the link's message short and plain.** Google AI Mode answered a short question about the page. It gave no response to a complete 1,193-character message full of instructions, and a 3,546-character link was cut at about 2,048 characters. Each was tried once.
 
-```bash
-python3 scripts/build.py --trial-link --ref main
-```
+**Tested in Google AI Mode** (December 2026, one full lesson, Peru fractions): it gave all three codes, went through the seven steps and used details found only in the full cards. The market trip, money from home, family income question and displayed scores were all removed. It also stopped after the first unit card, put three methods in one unit, reworded the fixed "If a group is stuck" note and dropped the weekly test. The page now asks for one card per reply and has four quick checks for those slips. That change was tested with Claude Haiku and Sonnet, not yet in Google AI Mode.
 
-**Tested so far, with Claude Sonnet only.** Given the whole page, it repeated all three codes. Given a page cut short, or none, it said so, made up no code and used the short rules. On three test lessons (Peru, Ghana, Kenya), a blind reviewer preferred the full prompt's cards every time, in both reading orders. It found no misapplied methods in them, against two to five per lesson with the short prompt. The reviewer was the same model and marked against the full prompt's own rules, and each lesson was run once. The full prompt's main weakness was packing several actions into one step.
-
-**Not tested:** whether Google AI Mode reads the whole page, or follows it through a lesson. The published links stay on the short prompt until it does.
+**Compared with the short prompt, on Claude Sonnet:** on three test lessons (Peru, Ghana, Kenya), a blind reviewer preferred the full prompt's cards every time, in both reading orders. It found no misapplied methods in them, against two to five per lesson with the short prompt. The reviewer was the same model and marked against the full prompt's own rules, and each lesson was run once.
