@@ -2,6 +2,10 @@
 
 Each release on GitHub attaches the ready-to-use files from `dist/`. The version lives in [`VERSION`](VERSION). The pipeline is also installable: `pip install git+https://github.com/ashitpatel/lesson-scaffold-builder.git`.
 
+## Unreleased
+
+- **The reviewer reports everything that was dropped.** Source flags gain a `resources` category (purchases, devices, internet), and each problem gets its own flag at every review. In the 22 December sweep, five reviews of the ecosystems lesson each left out the same two: the school's tablets and field guides to buy. Three repeat runs on 23 December each reported both.
+
 ## 0.5.0 — 2026-12-22
 
 - **Role-based localization (opt-in).** Relocalize runs can match items by the job they do in the lesson instead of by kind (`locale_method: "role"`): up to three options per item, each marked as from your locale notes or an AI guess. Guesses are never applied by default, topics flagged as sensitive need locale notes, and the critic reviews the localized cards again, with one repair, restoring the generic ones if they still don't pass. Whole situations (a sport, a vehicle, a first step) can change together across steps and goals, and phone numbers or web addresses that aren't in your notes are dropped. Like for like stays the default and is unchanged.

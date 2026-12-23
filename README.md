@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026 and 7 of 9 on 22 December (v0.5.0). Muse did worse. Both are set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026 and 7 of 9 on 22 December (v0.5.0). The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -322,7 +322,25 @@ The same nine lessons were run once each on the same model, with no reruns. **Ei
 
 - **Hydrology failed on one step: making a rain gauge from a plastic bottle.** Each rewrite fixed what the reviewer had raised, and the reviewer then found something new. The last objection was about safety: students would handle a sharp cut edge. The run stopped and marked the lesson as not approved, as it should.
 - **Ecosystems removed the problem material but didn't report all of it.** The school tablets and the field guides to buy are gone from the cards, but neither was flagged for the teacher. In November both were.
-- **One run each can't show whether v0.5.0 is worse** or this is ordinary variation between runs.
+- **One run each can't show whether v0.5.0 is worse** or this is ordinary variation between runs. The repeats below look at the two lessons that missed.
+
+### Claude, 23 December 2026: the two misses, three times each
+
+These runs use v0.5.0 plus one change, which is on `main` but not in a release yet: the reviewer now has a category for purchases, devices and internet, and must report everything unsuitable that was left out or replaced.
+
+| Case | Run | Result | Source flags | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|---|---|
+| Ecosystems | 1 | PASS | 7 | 4 | 20 | 368,079 / 142,823 | CL-02, EB-01, EB-03, EB-04, EB-09 |
+| Ecosystems | 2 | PASS | 5 | 4 | 21 | 361,132 / 126,663 | CL-02, CL-04, EB-01, EB-03, EB-09 |
+| Ecosystems | 3 | PASS | 8 | 4 | 22 | 396,116 / 148,191 | CL-02, EB-01, EB-03, EB-04 |
+| Hydrology | 1 | **FAIL**: not approved after three attempts | 2 | 2 | 6 | 75,471 / 47,206 | None |
+| Hydrology | 2 | **FAIL**: not approved after three attempts | 3 | 3 | 6 | 78,781 / 52,458 | None |
+| Hydrology | 3 | PASS | 2 | 3 | 18 | 258,930 / 127,233 | EB-03, EB-04 |
+
+- **Ecosystems: the reporting gap is closed in these runs.** All three reported both the tablets and the field guides, which the 22 December run left out.
+- **Hydrology is unreliable, not just unlucky.** With 22 December, it passed one complete run in four. Every rewrite fixed what the reviewer had raised, and the reviewer then found something new: a bottle's domed base throwing off the scale, sharp cut edges, or a Monday reading that holds a whole weekend's rain. A lesson that isn't approved gets no cards.
+- **These runs don't show whether v0.5.0 made hydrology worse.** November had only one run of it.
+- **An earlier set of the same six runs isn't counted.** All six were cut short by the account's usage limit. The report still marked one of them PASS, although its last stages never ran.
 
 ### Muse
 
