@@ -592,12 +592,17 @@ def method_context_values(methods: dict | None) -> dict[str, str]:
     grade = grade if isinstance(grade, str) and grade else "(not stated)"
     minutes = m.get("time_block_minutes")
     minutes = str(minutes) if isinstance(minutes, int) and minutes > 0 else "(not stated)"
+    # Only tutoring uses these two. Sent unasked, their defaults were read as the class
+    # timetable, and reviews rejected daily lessons because "the class meets once a week".
+    tutoring = ("sessions_per_week: %d (how often tutoring can run, not how often the class meets); "
+                "tutor_staff: %s; " % (sessions, tutor)
+                if opt.ROUTINE_FAMILIES["nssa-tutoring"] in opt_in else "")
     return {
         "METHOD_OPT_IN": ", ".join(opt_in) or "(none)",
-        "TECH_INVENTORY": ("sessions_per_week: %d; tutor_staff: %s; classroom_devices: %s; "
-                           "classroom_internet: %s; home_access: %s; grade_band: %s; "
-                           "time_block_minutes: %s"
-                           % (sessions, tutor, devices, internet, home, grade, minutes)),
+        "TECH_INVENTORY": tutoring + ("classroom_devices: %s; "
+                                      "classroom_internet: %s; home_access: %s; grade_band: %s; "
+                                      "time_block_minutes: %s"
+                                      % (devices, internet, home, grade, minutes)),
     }
 
 

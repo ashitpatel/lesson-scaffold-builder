@@ -834,7 +834,17 @@ class MethodRoutines(unittest.TestCase):
         self.assertEqual(unit["changes"][0]["routine"], "uptake-moves")
         request = m.calls[2][1]
         self.assertIn("<METHOD_OPT_IN>\n(none)\n</METHOD_OPT_IN>", request)
-        self.assertIn("sessions_per_week: 1", request)
+        self.assertIn("classroom_devices: none", request)
+        for _, text in m.calls:  # the tutoring default isn't the class timetable
+            self.assertNotIn("sessions_per_week", text)
+
+    def test_tutoring_answers_are_sent_only_when_opted_in(self):
+        for families, sent in ((["tutoring"], True), (["uptake"], False), ([], False)):
+            with self.subTest(families=families):
+                text = run.method_context_summary({"method_opt_in": families, "sessions_per_week": 3, "tutor_staff": True})
+                self.assertEqual("sessions_per_week: 3 (how often tutoring can run" in text, sent)
+                self.assertEqual("tutor_staff" in text, sent)
+                self.assertIn("classroom_devices: none", text)
 
     def test_gated_out_routine_is_rejected(self):
         m = FakeModel([decomposed(VALID)], [critic("PASS")],

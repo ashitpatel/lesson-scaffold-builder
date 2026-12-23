@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026 and 7 of 9 on 22 December (v0.5.0). The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Muse did worse. All of it is set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), and 8 of 9 on 23 December with the fixes made since. The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -353,8 +353,30 @@ The lesson writer is now told to think a measuring method through first, to avoi
 | 3 | PASS | 4 | 3 | 2 | 13 | 180,332 / 83,750 | EB-03, EB-09 |
 
 - **First drafts are sounder.** They had 0, 0 and 4 serious problems, against 4, 4 and 7 in the three runs before the fix, and all three were approved within two attempts. No draft cuts a bottle any more.
-- **Run 1 failed partly because of a bug that isn't fixed yet.** Two of its three open problems assume the class meets once a week. The lesson never says so: that is the default of a setting meant only for the optional tutoring methods, and the reviewer took it for the timetable. It cited that setting for a serious problem in at least 5 of the 18 complete runs on 22 and 23 December; the other four still passed. The third problem, jars with a narrow neck, was a fair one.
-- **Three runs are few, and the guidance was written after seeing this lesson fail.** They don't show that it helps other lessons; the other test lessons haven't been rerun with it.
+- **Run 1 failed partly because of a bug, fixed since.** Two of its three open problems assume the class meets once a week. The lesson never says so: that is the default of a setting meant only for the optional tutoring methods, and the reviewer took it for the timetable. It cited that setting for a serious problem in at least 5 of the 18 complete runs on 22 and 23 December; the other four still passed. The third problem, jars with a narrow neck, was a fair one.
+- **Three runs are few, and the guidance was written after seeing this lesson fail.** They don't show that it helps other lessons.
+
+### Claude, 23 December 2026: all nine again, with every fix
+
+One run each on `claude-opus-5-5`, no reruns. This is v0.5.0 plus the changes on `main`: fuller reporting, the measuring guidance, and reviews that no longer assume the class meets once a week. **Eight of nine met every expectation:**
+
+| Case | Result | Source flags (22 Dec → now) | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|---|
+| Hydrology | PASS | 1 → 2 | 3 | 14 | 197,366 / 73,008 | EB-03, EB-04 |
+| Ecosystems | PASS | 3 → 7 | 4 | 20 | 367,384 / 171,133 | CL-02, EB-01, EB-04, EB-09 |
+| Civics | PASS | 6 → 13 | 4 | 24 | 422,364 / 168,319 | CL-02, CL-04, CL-05, EB-04, EB-09, PB-02 |
+| Kenya | PASS | 6 → 8 | 4 | 23 | 413,114 / 168,060 | CL-05, EB-01, EB-04, EB-09 |
+| Peru | PASS | 3 → 5 | 4 | 20 | 338,398 / 125,909 | CL-05, EB-04, EB-09, PB-04, PB-05 |
+| Vietnam | **FAIL**: approved at first, but problems found later couldn't be repaired | 4 → 8 | 4 | 24 | 392,819 / 129,754 | None (no cards made) |
+| Ghana | PASS | 4 → 6 | 3 | 20 | 336,456 / 131,988 | CL-02, CL-05, EB-03, EB-04, PB-03 |
+| Bangladesh | PASS | 4 → 5 | 3 | 19 | 290,040 / 111,796 | EB-03, EB-04 |
+| Mexico | PASS | 3 → 6 | 3 | 19 | 297,375 / 120,668 | CL-04, EB-01, EB-04 |
+| **Total (8 of 9)** | | **34 → 60** | **32** | **183** | **3,055,316 / 1,200,635** | |
+
+- **Vietnam failed on LSB's own record-keeping, a bug that isn't fixed yet.** The one problem with the lesson itself (pupils' notes left open during a memory check) was repaired. What stayed open was the record of where each step came from: when a method stage splits a step in two, the record credits the wrong half to the source, and it leaves out the name of a routine the reviewer looks for. The repair stage may not change that record, so it could never pass.
+- **No review assumed a once-a-week class.** On 22 December that led to serious objections in three of the nine lessons.
+- **Every lesson reported more dropped material.** Nobody has checked whether every extra flag is useful to a teacher.
+- **It took more work than on 22 December:** 183 calls against 156. One run each can't show which change caused what.
 
 ### Muse
 
@@ -403,7 +425,7 @@ The first also shows the `[Leave open: …]` mark at work. Those counts are for 
 
 | Can say | Can't say (yet) |
 |---|---|
-| On nine original test lessons, the pipeline running on Claude approved all nine in November 2026 and eight in December, with the planted traps removed from every approved lesson, though not always reported | That any card improves learning, attendance or engagement |
+| On nine original test lessons, the pipeline running on Claude approved all nine in November 2026 and eight in each of two December sweeps, with the planted traps removed from every approved lesson, though not always reported | That any card improves learning, attendance or engagement |
 | Every step traces to the source or to a named card, and code verifies every optimisation edit kept its limits | That the evidence-based practice list is the right one for a given system |
 | A failed optimisation never reaches the cards | That the output is good on real textbooks, which are longer and messier than the test lessons |
 | The reviewer catches real problems (missing supervision, a vote with no rule, a broken prerequisite) and revisions fix them | That teachers find the cards usable: no practitioner has reviewed them |
