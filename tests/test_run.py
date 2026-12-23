@@ -544,6 +544,19 @@ class ConnectedLearning(unittest.TestCase):
         m = FakeModel([decomposed(VALID)], [critic("PASS")], [run.ModelUnavailable("You've hit your session limit")])
         r = self.go(m)
         self.assertEqual((r.status, r.sequence), ("pass", VALID))
+        self.assertIn("session limit", json.loads((self.out / "summary.json").read_text())["interrupted"])
+
+    def test_edits_dropped_when_the_limit_hits_their_review_are_not_on_the_cards(self):
+        m = FakeModel([decomposed(VALID)], [critic("PASS"), run.ModelUnavailable("You've hit your 5-hour limit")],
+                      [cl_reply(U0), cl_reply(U1, False)])
+        r = self.go(m)
+        self.assertEqual((r.status, r.sequence), ("pass", VALID))
+        units = r.optimisation["connected_learning"]["units"]
+        self.assertNotIn("applied", [u["status"] for u in units.values()])
+
+    def test_a_complete_run_is_not_interrupted(self):
+        self.go(FakeModel([decomposed(VALID)], [critic("PASS")], [cl_reply(U0, False), cl_reply(U1, False)]))
+        self.assertIsNone(json.loads((self.out / "summary.json").read_text())["interrupted"])
 
 
 class StagesInOrder(unittest.TestCase):
@@ -1042,9 +1055,10 @@ class ClaudeCodeBackend(unittest.TestCase):
             self.model(self.ok(is_error=True, subtype="error_during_execution")).complete([{"text": "s"}], "u")
 
     def test_usage_limit_is_model_unavailable(self):
-        out = self.ok(is_error=True, subtype="success", result="You've hit your session limit · resets 5:50pm")
-        with self.assertRaises(run.ModelUnavailable):
-            self.model(out).complete([{"text": "s"}], "u")
+        for limit in ("limit", "session limit", "weekly limit", "5-hour limit", "Opus weekly limit"):
+            with self.subTest(limit=limit), self.assertRaises(run.ModelUnavailable):
+                out = self.ok(is_error=True, subtype="success", result=f"You've hit your {limit} · resets 5:50pm")
+                self.model(out).complete([{"text": "s"}], "u")
 
     def test_max_tokens_is_a_stage_error(self):
         with self.assertRaises(run.StageError):

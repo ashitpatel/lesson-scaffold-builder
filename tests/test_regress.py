@@ -72,6 +72,16 @@ class Evaluate(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(failed(regress.evaluate(CASE, save_run(tmp, cards_g21=["bad"]))), ["cards G21"])
 
+    def test_a_run_cut_off_by_the_limit_is_incomplete_not_a_pass(self):
+        for extra in ({"interrupted": "You've hit your 5-hour limit"},
+                      {"notes": ["connected_learning A: edit failed: You've hit your 5-hour limit"]}):
+            with self.subTest(extra=extra), tempfile.TemporaryDirectory() as tmp:
+                r = regress.evaluate(CASE, save_run(tmp, **extra))
+                self.assertEqual(failed(r), ["run complete"])
+                report = regress.report_markdown([r])
+                self.assertIn("| demo | INCOMPLETE |", report)
+                self.assertIn("0 of 1 cases met every expectation. 1 incomplete", report)
+
     def test_missing_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             r = regress.evaluate(CASE, Path(tmp) / "nothing")

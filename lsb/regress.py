@@ -11,7 +11,8 @@ names a source file, and states what a good result must show: the run passes,
 the number of units stays within a limit, the planted traps (forbidden terms) don't
 appear anywhere in the final sequence, terms that must survive do appear, and the
 teacher cards pass G21. These are properties, not a golden answer, because two
-good decompositions of the same lesson can differ.
+good decompositions of the same lesson can differ. A run the model's usage limit cut
+off is INCOMPLETE, whatever its status: it says nothing about the lesson, so rerun it.
 
 Results go to <root>/report.md and report.json. Exit status: 0 every expectation
 met, 1 at least one failed or a run is missing, 2 bad arguments.
@@ -30,6 +31,7 @@ from pathlib import Path
 from typing import Any
 
 from lsb._paths import is_checkout, resource_root
+from lsb.run import USAGE_LIMIT
 
 ROOT = resource_root()
 CASES_PATH = ROOT / "tests" / "regression" / "cases.json" if is_checkout() else None
@@ -96,6 +98,13 @@ def evaluate(case: dict, run_dir: Path) -> dict:
         "source_flags": len(summary.get("source_flags") or []),
     }
 
+    # Runs saved before summaries had "interrupted" only mention the limit in their notes.
+    interrupted = summary.get("interrupted") or next(
+        (n for n in summary.get("notes") or [] if USAGE_LIMIT.search(str(n))), None)
+    out["interrupted"] = interrupted
+    if interrupted:
+        check("run complete", False, "cut off by the usage limit or an unavailable model; rerun this case")
+
     check("status", summary.get("status") == expect.get("status", "pass"),
           f"got {summary.get('status')!r}, expected {expect.get('status', 'pass')!r}")
     if "max_units" in expect:
@@ -146,12 +155,14 @@ def report_markdown(results: list[dict], baseline: dict[str, dict] | None = None
             b = baseline[r["name"]]["stats"]
             if "tokens_in" in b:
                 tok += f" (was {b['tokens_in']:,} / {b['tokens_out']:,}, {b.get('status')})"
-        lines.append(f"| {r['name']} | {'PASS' if r['ok'] else 'FAIL'} | {st.get('status')} | {st.get('units')} | "
+        lines.append(f"| {r['name']} | {'INCOMPLETE' if r.get('interrupted') else 'PASS' if r['ok'] else 'FAIL'} | {st.get('status')} | {st.get('units')} | "
                      f"{st.get('calls')} | {tok} | {', '.join(st.get('cards_applied') or []) or '—'} | {failed} |")
     total_in = sum(r["stats"].get("tokens_in", 0) for r in results)
     total_out = sum(r["stats"].get("tokens_out", 0) for r in results)
+    cut_off = sum(bool(r.get("interrupted")) for r in results)
     lines += ["", f"{sum(r['ok'] for r in results)} of {len(results)} cases met every expectation. "
-                  f"Total tokens: {total_in:,} in / {total_out:,} out."]
+                  + (f"{cut_off} incomplete (cut off, not a result). " if cut_off else "")
+                  + f"Total tokens: {total_in:,} in / {total_out:,} out."]
     return "\n".join(lines) + "\n"
 
 

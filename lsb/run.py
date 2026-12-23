@@ -141,7 +141,7 @@ class ModelUnavailable(RuntimeError):
     """The model can't be called right now (e.g. a usage limit). Retrying won't help."""
 
 
-USAGE_LIMIT = re.compile(r"hit your (session |usage |weekly )?limit|usage limit|rate limit", re.I)
+USAGE_LIMIT = re.compile(r"hit your ([\w-]+ ){0,3}limit|usage limit|rate limit|out of usage", re.I)
 
 
 class AnthropicModel:
@@ -642,6 +642,7 @@ class RunResult:
     open_questions: list[str] = field(default_factory=list)  # marked [Leave open: ...]; a pass means all held
     cards_problems: list[str] | None = None  # G21 check on the rendered cards; None if not rendered
     usage: list[dict] = field(default_factory=list)
+    interrupted: str | None = None  # why the model stopped being available; later stages may not have run
     notes: list[str] = field(default_factory=list)
 
     @property
@@ -1650,7 +1651,11 @@ def run_pipeline(src: Source, model: Model, out_dir: Path, max_revisions: int = 
             raise SystemExit(f"{prompt_file}: no value for {missing}")
         label = f"{attempt:02d}-{stage}" if isinstance(attempt, int) else attempt
         for again in ("", "-again"):  # a review that skips an open question gets one more try
-            text, usage = model.complete(system, user)
+            try:
+                text, usage = model.complete(system, user)
+            except ModelUnavailable as e:
+                result.interrupted = result.interrupted or str(e)
+                raise
             result.usage.append({"attempt": attempt, "stage": stage, **usage})
             (out_dir / f"{label}{again}.reply.txt").write_text(text, encoding="utf-8")
             out = extract_json(text)
@@ -1809,6 +1814,10 @@ def run_pipeline(src: Source, model: Model, out_dir: Path, max_revisions: int = 
             except ModelUnavailable as e:
                 result.notes.append(f"{stage.key}: model unavailable; stopped before finishing this stage, "
                                     f"kept the sequence from the stages before it: {e}")
+                # Its edits aren't in that sequence, so the cards mustn't list them.
+                for u in ((result.optimisation or {}).get(stage.key) or {}).get("units", {}).values():
+                    if u.get("status") == "applied":
+                        u["status"] = "reverted"
                 break
             if new is not None:
                 current = new
@@ -1949,6 +1958,7 @@ def run_pipeline(src: Source, model: Model, out_dir: Path, max_revisions: int = 
     save("choices.json", choices)
     save("summary.json", {
         "status": result.status,
+        "interrupted": result.interrupted,
         "attempts": result.attempts,
         "best_attempt": result.best_attempt,
         "attempt_scores": result.attempt_scores,
@@ -2120,6 +2130,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {uid}: {u['status']}" + (f" ({', '.join(u['cards'])})" if u.get("cards") else ""))
         for r in log["reviews"]:
             print(f"  review {r['round']}: {r['verdict']}, {r['blocking_issues']} blocking issue(s)")
+    if result.interrupted:
+        print(f"INCOMPLETE: the model became unavailable, so some stages didn't run: {result.interrupted}")
     for note in result.notes:
         print(f"  {note}")
     for q in result.open_questions:

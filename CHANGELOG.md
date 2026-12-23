@@ -5,6 +5,8 @@ Each release on GitHub attaches the ready-to-use files from `dist/`. The version
 ## Unreleased
 
 - **The reviewer reports everything that was dropped.** Source flags gain a `resources` category (purchases, devices, internet), and each problem gets its own flag at every review. In the 22 December sweep, five reviews of the ecosystems lesson each left out the same two: the school's tablets and field guides to buy. Three repeat runs on 23 December each reported both.
+- **Lessons with measuring or making start from a sounder draft.** The writer now thinks a measuring method through first (where zero is, what is reset, how a reading covering several days is counted), avoids materials that need cutting or can shatter, and gives late approvals a cut-off.
+- **A run cut off by a usage limit is no longer reported as a pass or a fail.** Every wording of Claude's limit message is recognised, `summary.json` records it as `interrupted`, and the regression report says INCOMPLETE. Edits dropped because the limit hit are no longer listed on the cards.
 
 ## 0.5.0 — 2026-12-22
 

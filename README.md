@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026 and 7 of 9 on 22 December (v0.5.0). The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. Muse did worse. All of it is set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026 and 7 of 9 on 22 December (v0.5.0). The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -340,7 +340,21 @@ These runs use v0.5.0 plus one change, which is on `main` but not in a release y
 - **Ecosystems: the reporting gap is closed in these runs.** All three reported both the tablets and the field guides, which the 22 December run left out.
 - **Hydrology is unreliable, not just unlucky.** With 22 December, it passed one complete run in four. Every rewrite fixed what the reviewer had raised, and the reviewer then found something new: a bottle's domed base throwing off the scale, sharp cut edges, or a Monday reading that holds a whole weekend's rain. A lesson that isn't approved gets no cards.
 - **These runs don't show whether v0.5.0 made hydrology worse.** November had only one run of it.
-- **An earlier set of the same six runs isn't counted.** All six were cut short by the account's usage limit. The report still marked one of them PASS, although its last stages never ran.
+- **An earlier set of the same six runs isn't counted.** All six were cut short by the account's usage limit. The report still marked one of them PASS, although its last stages never ran; it now marks such runs INCOMPLETE.
+
+#### Hydrology again, after a fix to the first draft
+
+The lesson writer is now told to think a measuring method through first, to avoid materials that need cutting or can shatter, and to give a late approval a cut-off. Three more runs, all counted:
+
+| Run | Result | Serious problems in the first draft | Source flags | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|---|---|
+| 1 | **FAIL**: approved at first, but problems found later couldn't be repaired | 0 | 2 | 3 | 14 | 187,855 / 85,163 | None (no cards made) |
+| 2 | PASS | 0 | 3 | 2 | 14 | 194,701 / 76,017 | EB-03 |
+| 3 | PASS | 4 | 3 | 2 | 13 | 180,332 / 83,750 | EB-03, EB-09 |
+
+- **First drafts are sounder.** They had 0, 0 and 4 serious problems, against 4, 4 and 7 in the three runs before the fix, and all three were approved within two attempts. No draft cuts a bottle any more.
+- **Run 1 failed partly because of a bug that isn't fixed yet.** Two of its three open problems assume the class meets once a week. The lesson never says so: that is the default of a setting meant only for the optional tutoring methods, and the reviewer took it for the timetable. It cited that setting for a serious problem in at least 5 of the 18 complete runs on 22 and 23 December; the other four still passed. The third problem, jars with a narrow neck, was a fair one.
+- **Three runs are few, and the guidance was written after seeing this lesson fail.** They don't show that it helps other lessons; the other test lessons haven't been rerun with it.
 
 ### Muse
 
