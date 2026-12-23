@@ -218,6 +218,32 @@ class Trace(unittest.TestCase):
         self.assertEqual(step2, [self.TRACE[1], {"mls_id": "MLS-PERSUADE-02", "step": 2, "card": "CL-04",
                                                  "change": "modified"}])
 
+    def split(self, moved):
+        """Step 2 rewritten, with `moved` logged as an added step after it."""
+        out = modified()
+        out["unit"]["tasks"].insert(2, {"step": 3, "role": "Lead_Educator", "action": moved})
+        for n, t in enumerate(out["unit"]["tasks"], start=1):
+            t["step"] = n
+        out["changes"].append({"step": 3, "change": "added", "replaces_step": None, "card": "CL-04", "summary": "s"})
+        return [e for e in opt.unit_trace(BEFORE, out, self.TRACE) if e["step"] == 3]
+
+    def test_a_step_split_off_a_rewritten_one_keeps_its_source(self):
+        moved = BEFORE["tasks"][1]["action"].split(". ", 1)[1]
+        self.assertEqual(self.split(moved), [
+            {**self.TRACE[1], "step": 3}, {"mls_id": "MLS-PERSUADE-02", "step": 3, "card": "CL-04", "change": "split"}])
+
+    def test_new_or_repeated_wording_is_not_a_split(self):
+        for moved in ("Tie the finished letters into one class book.",  # new
+                      BEFORE["tasks"][2]["action"] + " Then stop.",  # step 3 is kept whole, so nothing moved
+                      "Stop."):  # too short to compare
+            with self.subTest(moved=moved):
+                self.assertEqual([e.get("change") for e in self.split(moved)], ["added"])
+
+    def test_the_routine_is_named(self):
+        out = modified()
+        out["changes"][0]["routine"] = "uptake-moves"
+        self.assertEqual([e["routine"] for e in opt.unit_trace(BEFORE, out, self.TRACE) if "routine" in e], ["uptake-moves"])
+
     def test_merge_trace_replaces_only_the_retraced_unit(self):
         other = {"mls_id": "MLS-PERSUADE-01", "step": 1, "source_locator": "intro"}
         merged = opt.merge_trace([other] + self.TRACE, {"MLS-PERSUADE-02": [{"mls_id": "MLS-PERSUADE-02", "step": 1}]})

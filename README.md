@@ -373,7 +373,7 @@ One run each on `claude-opus-5-5`, no reruns. This is v0.5.0 plus the changes on
 | Mexico | PASS | 3 → 6 | 3 | 19 | 297,375 / 120,668 | CL-04, EB-01, EB-04 |
 | **Total (8 of 9)** | | **34 → 60** | **32** | **183** | **3,055,316 / 1,200,635** | |
 
-- **Vietnam failed on LSB's own record-keeping, a bug that isn't fixed yet.** The one problem with the lesson itself (pupils' notes left open during a memory check) was repaired. What stayed open was the record of where each step came from: when a method stage splits a step in two, the record credits the wrong half to the source, and it leaves out the name of a routine the reviewer looks for. The repair stage may not change that record, so it could never pass.
+- **Vietnam failed on LSB's own record-keeping, a bug fixed since.** The one problem with the lesson itself (pupils' notes left open during a memory check) was repaired. What stayed open was the record of where each step came from: when a method stage splits a step in two, the record credits the wrong half to the source, and it leaves out the name of a routine the reviewer looks for. The repair stage may not change that record, so it could never pass. With the record corrected, one new review of the same repaired lesson passed it; full reruns are still to come.
 - **No review assumed a once-a-week class.** On 22 December that led to serious objections in three of the nine lessons.
 - **Every lesson reported more dropped material.** Nobody has checked whether every extra flag is useful to a teacher.
 - **It took more work than on 22 December:** 183 calls against 156. One run each can't show which change caused what.

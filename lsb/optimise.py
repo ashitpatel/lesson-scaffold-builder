@@ -253,8 +253,38 @@ def check_unit_edit(before: dict, result: Any, cards: tuple[str, ...] = CL_CARDS
     return problems
 
 
+# An added step sharing at least this much wording with a step the stage rewrote was
+# split off it. In 168 added steps from saved runs, splits shared 0.41 or more and
+# steps that were really new 0.12 or less.
+SPLIT_SHARE = 0.25
+
+
+def _phrases(text: str) -> set[tuple[str, ...]]:
+    """The three-word phrases of a text."""
+    words = re.findall(r"\w+", text.lower())
+    return {tuple(words[i:i + 3]) for i in range(len(words) - 2)}
+
+
+def split_from(before: dict, result: dict, pos: int) -> int | None:
+    """The original step (1-based) that added step `pos` was split off, or None.
+
+    Only a step the stage rewrote can have been split: one kept as it was still has
+    all its content.
+    """
+    phrases = _phrases(result["unit"]["tasks"][pos - 1]["action"])
+    rewritten = [c.get("replaces_step") for c in result.get("changes", [])
+                 if isinstance(c, dict) and c.get("change") == "modified"]
+    shares = [(len(phrases & _phrases(before["tasks"][r - 1]["action"])) / len(phrases), r)
+              for r in rewritten if isinstance(r, int) and 1 <= r <= len(before.get("tasks", []))] if phrases else []
+    share, step = max(shares, default=(0, None))
+    return step if share >= SPLIT_SHARE else None
+
+
 def unit_trace(before: dict, result: dict, trace: list[dict]) -> list[dict]:
-    """The source trace for an accepted unit, renumbered, with card ids on changed steps."""
+    """The source trace for an accepted unit, renumbered, with card ids on changed steps.
+
+    A step split off a rewritten one keeps that step's source, and its change is "split".
+    """
     uid = before.get("mls_id")
     by_step: dict[Any, list[dict]] = {}
     for e in trace:
@@ -265,11 +295,18 @@ def unit_trace(before: dict, result: dict, trace: list[dict]) -> list[dict]:
     out: list[dict] = []
     for pos, hit in enumerate(match_steps(before, after), start=1):
         entry = logged.get(pos, {})
+        change = entry.get("change")
         orig = hit + 1 if hit is not None else entry.get("replaces_step")
+        if hit is None and change == "added":
+            orig = split_from(before, result, pos)
+            change = "added" if orig is None else "split"
         for e in by_step.get(orig, []) if orig is not None else []:
             out.append({**e, "step": pos})
         if hit is None:
-            out.append({"mls_id": uid, "step": pos, "card": entry.get("card"), "change": entry.get("change")})
+            made = {"mls_id": uid, "step": pos, "card": entry.get("card"), "change": change}
+            if entry.get("routine"):
+                made["routine"] = entry["routine"]
+            out.append(made)
     return out
 
 
