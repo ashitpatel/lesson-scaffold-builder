@@ -388,9 +388,9 @@ Three more runs, all counted:
 | 2 | PASS | 6 | 3 | 20 | 316,989 / 119,284 | CL-04, EB-01 |
 | 3 | **FAIL**: approved at first, but problems found later couldn't be repaired | 7 | 4 | 23 | 373,557 / 135,911 | None (no cards made) |
 
-- **The record-keeping problem didn't come back.** None of the 15 reviews in these runs objected to how a step was labelled.
+- **The record-keeping problem didn't come back.** None of the 17 reviews in these runs objected to how a step was labelled.
 - **Run 3 failed on a real gap in the lesson.** Pupils collect a folk tale from an older relative, and the first draft gave nothing to a pupil with no one to ask. The first repair had the teacher tell a tale at some later point, which no step scheduled. The second had only those pupils write it down, which singles them out in front of the class. Both repairs followed the reviewer's own suggestion, and the run stops after two.
-- **Run 2 had the same gap,** also missed by the first review, and repaired it in one round. In runs 1 and 3, a step also relied on a classroom clock that many schools don't have.
+- **All three drafts had that gap.** The reviews of the draft itself missed it each time, and a later review caught it. Runs 1 and 2 fixed it. In runs 1 and 3, a step also relied on a classroom clock that many schools don't have.
 
 ### Muse
 
