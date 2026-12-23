@@ -284,6 +284,10 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026 and 7 of 9 on 22 December (v0.5.0). Muse did worse. Both are set out below.
+
+### Claude, 7 November 2026
+
 On 7 November 2026 the full sweep (`python3 -m lsb.regress`) ran all nine test lessons on `claude-opus-5-5`. Every case met every expectation: the right status, unit limit, planted traps gone, required terms kept, and teacher cards passing the clarity check. Tokens counts the metered model input and output across every call of the run — input first, then output.
 
 | Case (country, subject) | Result | Units | Calls | Tokens in/out | Cards applied |
@@ -299,6 +303,29 @@ On 7 November 2026 the full sweep (`python3 -m lsb.regress`) ran all nine test l
 | [Mexico, Grade 8 history](docs/walkthroughs/06-mexico-migration/) | PASS | 3 | 13 | 191,189 / 58,178 | CL-04, EB-01, EB-04 |
 | **Total (9 of 9)** | | **31** | **178** | **2,980,692 / 982,161** | |
 
+### Claude, 22 December 2026 (v0.5.0)
+
+The same nine lessons were run once each on the same model, with no reruns. **Eight passed the pipeline and seven met every expectation:**
+
+| Case | Result | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|
+| Hydrology | **FAIL**: not approved after three attempts | 3 | 6 | 75,993 / 43,078 | None (never reached the method stages) |
+| Ecosystems | **Passed the pipeline, missed one expectation**: 3 source flags, at least 4 expected | 4 | 20 | 341,214 / 137,777 | CL-02, CL-05, EB-03, EB-04, EB-09 |
+| Civics | PASS | 3 | 16 | 251,581 / 92,809 | CL-04, EB-04, EB-09, PB-03 |
+| Kenya | PASS | 4 | 26 | 448,612 / 185,431 | CL-05, EB-01, EB-09 |
+| Peru | PASS | 3 | 22 | 368,015 / 140,324 | EB-01, EB-03, EB-04, EB-09, PB-04 |
+| Vietnam | PASS | 4 | 19 | 298,413 / 87,297 | EB-01 |
+| Ghana | PASS | 3 | 16 | 244,216 / 102,531 | EB-01, EB-03, EB-04, PB-03 |
+| Bangladesh | PASS | 3 | 14 | 205,630 / 69,866 | EB-04 |
+| Mexico | PASS | 3 | 17 | 253,974 / 78,133 | EB-01, EB-04 |
+| **Total (7 of 9)** | | **30** | **156** | **2,487,648 / 937,246** | |
+
+- **Hydrology failed on one step: making a rain gauge from a plastic bottle.** Each rewrite fixed what the reviewer had raised, and the reviewer then found something new. The last objection was about safety: students would handle a sharp cut edge. The run stopped and marked the lesson as not approved, as it should.
+- **Ecosystems removed the problem material but didn't report all of it.** The school tablets and the field guides to buy are gone from the cards, but neither was flagged for the teacher. In November both were.
+- **One run each can't show whether v0.5.0 is worse** or this is ordinary variation between runs.
+
+### Muse
+
 **On Muse, the results are weaker.** The same nine lessons have had three full sweeps on `muse-spark-1.3`, and none met every expectation:
 
 | Sweep | Passed the pipeline | Met every expectation | What was missed |
@@ -310,6 +337,8 @@ On 7 November 2026 the full sweep (`python3 -m lsb.regress`) ran all nine test l
 - **The commonest miss is reporting.** In 10 of the 14 lessons that fell short, Muse flagged fewer problems in the source lesson than expected. If you use Muse, read the source lesson yourself for anything unsafe or out of place, and don't rely on the flags alone.
 - **"Issues left open" means the reviewer still had objections** when the run ended. The run says so in `summary.json`; don't use those cards as they are.
 - **Results vary from run to run,** and the pipeline changed between sweeps, so these numbers don't show whether Muse got worse.
+
+### Six more lessons
 
 Four further walkthroughs are single-lesson live runs on the Muse backend rather than sweep runs: two exercising the newer cards (EB-06 to EB-09), and two adapting real ATREE S.N.A.I.L. environment lessons from DRCSC. The table shows the runs in the walkthroughs. In the 19 November sweep, Tanzania and the Philippines passed again, but both S.N.A.I.L. lessons ended with issues left open:
 
@@ -329,7 +358,8 @@ Two more are single-lesson runs on `claude-opus-5-5`, built round documentaries 
 
 The first also shows the `[Leave open: …]` mark at work. Those counts are for the shared generic lesson; each localized version took 3 to 6 more calls.
 
-What the Claude sweep shows:
+### What the 7 November Claude sweep shows
+
 - **Eight of nine runs needed the repair round.** The review after each optimisation stage catches what the decompose review missed: problems in steps no stage changed (a lake-shore assumption in Kenya, chart paper in Bangladesh, a ranked list that was never ranked in Ghana). One repair round fixed them; hydrology and Vietnam needed a second. Mexico is the exception: it passed its stage reviews clean and needed no repair.
 - **Participatory budgeting abstains where it should.** It stayed out of every reading, science and literature unit (Bangladesh, Kenya, Vietnam, ecosystems, hydrology) and applied only where the unit held a real trade-off or decision: the garden vote in Peru, the mock vote in Ghana, the decision cycle in civics.
 - **Every run removed its planted traps and reported them.** Unsafe activities, child data, money handling, purchases and region-specific names and currencies are gone from the cards and listed as source flags for the adapter.
@@ -341,7 +371,7 @@ What the Claude sweep shows:
 
 | Can say | Can't say (yet) |
 |---|---|
-| On nine original test lessons, the pipeline running on Claude produced sequences that pass every code check, with the planted traps removed and reported | That any card improves learning, attendance or engagement |
+| On nine original test lessons, the pipeline running on Claude approved all nine in November 2026 and eight in December, with the planted traps removed from every approved lesson, though not always reported | That any card improves learning, attendance or engagement |
 | Every step traces to the source or to a named card, and code verifies every optimisation edit kept its limits | That the evidence-based practice list is the right one for a given system |
 | A failed optimisation never reaches the cards | That the output is good on real textbooks, which are longer and messier than the test lessons |
 | The reviewer catches real problems (missing supervision, a vote with no rule, a broken prerequisite) and revisions fix them | That teachers find the cards usable: no practitioner has reviewed them |
