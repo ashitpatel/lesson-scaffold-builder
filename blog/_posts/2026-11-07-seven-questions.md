@@ -48,6 +48,6 @@ The delivery is an overview card plus one card per unit: who does each step and 
 
 ## Try it
 
-LSB is free and open source. Try the questions on a real lesson, with no setup: open it in [ChatGPT]({{ site.data.try_links.chatgpt }}), [Claude]({{ site.data.try_links.claude }}) or [Google AI Mode]({{ site.data.try_links.google_ai_mode }}). Each link starts a new chat with the prompt already filled in. The [next post]({{ site.baseurl }}/what-it-takes-out/) covers what comes out of a lesson, and why.
+LSB is free and open source. Try the questions on a real lesson, with no setup: open it in [ChatGPT]({{ site.data.try_links.chatgpt }}), [Claude]({{ site.data.try_links.claude }}) or [Google AI Mode]({{ site.data.try_links.google_ai_mode }}). The ChatGPT and Claude links start a new chat with a short prompt already filled in. The Google AI Mode link asks it to read the full version; it should show three check codes, then ask for your lesson. The [next post]({{ site.baseurl }}/what-it-takes-out/) covers what comes out of a lesson, and why.
 
 {% include series.html %}

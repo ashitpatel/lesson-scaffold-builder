@@ -54,4 +54,5 @@ jobs:
             --notes-file notes.md \
             dist/instructions.md \
             dist/kickoff.md \
+            dist/full-prompt.md \
             pkg-dist/*

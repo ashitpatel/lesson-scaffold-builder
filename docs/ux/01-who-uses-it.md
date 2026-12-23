@@ -1,6 +1,6 @@
 # Who uses the Lesson Scaffold Builder
 
-> **Status:** a working command-line pipeline, run live on nine test lessons. There's no graphical interface yet. This page describes who it's for, so the design can be reviewed with practitioners before one is built.
+> **Status:** a working command-line pipeline, run live on fifteen test lessons. There's no graphical interface yet. This page describes who it's for, so the design can be reviewed with practitioners before one is built.
 
 The Lesson Scaffold Builder (LSB) takes a **long, lecture-heavy piece of teaching material** (a textbook lesson, a syllabus section, a teacher's guide) and turns it into a **small set of Micro-Lesson Scaffolds (MLS units)**. Each unit is a 2-to-4-week block of 3 to 7 concrete classroom steps. The units are linked as a dependency graph and printed as offline teacher cards. Along the way it removes what the material asks for that is unsafe, costly, device-bound or region-specific. Where they genuinely fit, it adds **evidence-based practices**, **Connected Learning** and **participatory budgeting**.
 

@@ -27,7 +27,7 @@ A teacher reading any of these makes a hundred quiet decisions: skip that, repla
 - **adds** teaching methods only where they genuinely fit — memory and practice techniques with trial support, peer and interest-driven designs, class votes on real trade-offs — or abstains;
 - **checks** the result against 21 checks, including safety, money, offline use and whether deep work survived, and refuses to print cards that fail.
 
-Every step is traced to the lesson section it came from, every change is tagged with the method that made it, and every unit says what it relies on and what to do if that doesn't hold. Nothing is hidden: the [thirteen walkthroughs](https://github.com/ashitpatel/lesson-scaffold-builder/tree/main/docs/walkthroughs) show full inputs and outputs.
+Every step is traced to the lesson section it came from, every change is tagged with the method that made it, and every unit says what it relies on and what to do if that doesn't hold. Nothing is hidden: the [fifteen walkthroughs](https://github.com/ashitpatel/lesson-scaffold-builder/tree/main/docs/walkthroughs) show full inputs and outputs.
 
 ## What a card looks like
 
