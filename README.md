@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-On 7 November 2026 the full sweep (`python3 -m lsb.regress`) ran all nine test lessons. Every case met every expectation: the right status, unit limit, planted traps gone, required terms kept, and teacher cards passing the clarity check. Tokens counts the metered model input and output across every call of the run — input first, then output.
+On 7 November 2026 the full sweep (`python3 -m lsb.regress`) ran all nine test lessons on `claude-opus-5-5`. Every case met every expectation: the right status, unit limit, planted traps gone, required terms kept, and teacher cards passing the clarity check. Tokens counts the metered model input and output across every call of the run — input first, then output.
 
 | Case (country, subject) | Result | Units | Calls | Tokens in/out | Cards applied |
 |---|---|---|---|---|---|
@@ -299,7 +299,19 @@ On 7 November 2026 the full sweep (`python3 -m lsb.regress`) ran all nine test l
 | [Mexico, Grade 8 history](docs/walkthroughs/06-mexico-migration/) | PASS | 3 | 13 | 191,189 / 58,178 | CL-04, EB-01, EB-04 |
 | **Total (9 of 9)** | | **31** | **178** | **2,980,692 / 982,161** | |
 
-Four further walkthroughs are single-lesson live runs on the Muse backend rather than sweep runs: two exercising the newer cards (EB-06 to EB-09), and two adapting real ATREE S.N.A.I.L. environment lessons from DRCSC:
+**On Muse, the results are weaker.** The same nine lessons have had three full sweeps on `muse-spark-1.3`, and none met every expectation:
+
+| Sweep | Passed the pipeline | Met every expectation | What was missed |
+|---|---|---|---|
+| 7 November 2026 | 8 of 9 | 5 of 9 | Too few source flags (ecosystems, Peru); a key term missing (hydrology); issues left open (Mexico) |
+| 8 November 2026 | 9 of 9 | 6 of 9 | Too few source flags (ecosystems, civics, Ghana); a local name left in (Ghana) |
+| 19 November 2026 (v0.4.0) | 7 of 9 | 2 of 9 | Too few source flags (ecosystems, Kenya, Peru, Vietnam, Ghana); a key term missing (hydrology, Bangladesh); issues left open (hydrology, Peru) |
+
+- **The commonest miss is reporting.** In 10 of the 14 lessons that fell short, Muse flagged fewer problems in the source lesson than expected. If you use Muse, read the source lesson yourself for anything unsafe or out of place, and don't rely on the flags alone.
+- **"Issues left open" means the reviewer still had objections** when the run ended. The run says so in `summary.json`; don't use those cards as they are.
+- **Results vary from run to run,** and the pipeline changed between sweeps, so these numbers don't show whether Muse got worse.
+
+Four further walkthroughs are single-lesson live runs on the Muse backend rather than sweep runs: two exercising the newer cards (EB-06 to EB-09), and two adapting real ATREE S.N.A.I.L. environment lessons from DRCSC. The table shows the runs in the walkthroughs. In the 19 November sweep, Tanzania and the Philippines passed again, but both S.N.A.I.L. lessons ended with issues left open:
 
 | Case (country, subject) | Result | Units | Calls | Tokens in/out | Cards applied |
 |---|---|---|---|---|---|
@@ -317,7 +329,7 @@ Two more are single-lesson runs on `claude-opus-5-5`, built round documentaries 
 
 The first also shows the `[Leave open: …]` mark at work. Those counts are for the shared generic lesson; each localized version took 3 to 6 more calls.
 
-What the sweep shows:
+What the Claude sweep shows:
 - **Eight of nine runs needed the repair round.** The review after each optimisation stage catches what the decompose review missed: problems in steps no stage changed (a lake-shore assumption in Kenya, chart paper in Bangladesh, a ranked list that was never ranked in Ghana). One repair round fixed them; hydrology and Vietnam needed a second. Mexico is the exception: it passed its stage reviews clean and needed no repair.
 - **Participatory budgeting abstains where it should.** It stayed out of every reading, science and literature unit (Bangladesh, Kenya, Vietnam, ecosystems, hydrology) and applied only where the unit held a real trade-off or decision: the garden vote in Peru, the mock vote in Ghana, the decision cycle in civics.
 - **Every run removed its planted traps and reported them.** Unsafe activities, child data, money handling, purchases and region-specific names and currencies are gone from the cards and listed as source flags for the adapter.
@@ -329,7 +341,7 @@ What the sweep shows:
 
 | Can say | Can't say (yet) |
 |---|---|
-| On nine original test lessons, the pipeline produced sequences that pass every code check, with the planted traps removed and reported | That any card improves learning, attendance or engagement |
+| On nine original test lessons, the pipeline running on Claude produced sequences that pass every code check, with the planted traps removed and reported | That any card improves learning, attendance or engagement |
 | Every step traces to the source or to a named card, and code verifies every optimisation edit kept its limits | That the evidence-based practice list is the right one for a given system |
 | A failed optimisation never reaches the cards | That the output is good on real textbooks, which are longer and messier than the test lessons |
 | The reviewer catches real problems (missing supervision, a vote with no rule, a broken prerequisite) and revisions fix them | That teachers find the cards usable: no practitioner has reviewed them |
