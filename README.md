@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), and 8 of 9 on 23 December with the fixes made since. The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Muse did worse. All of it is set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), and 8 of 9 on 23 December with the fixes made since. The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -373,10 +373,24 @@ One run each on `claude-opus-5-5`, no reruns. This is v0.5.0 plus the changes on
 | Mexico | PASS | 3 → 6 | 3 | 19 | 297,375 / 120,668 | CL-04, EB-01, EB-04 |
 | **Total (8 of 9)** | | **34 → 60** | **32** | **183** | **3,055,316 / 1,200,635** | |
 
-- **Vietnam failed on LSB's own record-keeping, a bug fixed since.** The one problem with the lesson itself (pupils' notes left open during a memory check) was repaired. What stayed open was the record of where each step came from: when a method stage splits a step in two, the record credits the wrong half to the source, and it leaves out the name of a routine the reviewer looks for. The repair stage may not change that record, so it could never pass. With the record corrected, one new review of the same repaired lesson passed it; full reruns are still to come.
+- **Vietnam failed on LSB's own record-keeping, a bug fixed since.** The one problem with the lesson itself (pupils' notes left open during a memory check) was repaired. What stayed open was the record of where each step came from: when a method stage splits a step in two, the record credits the wrong half to the source, and it leaves out the name of a routine the reviewer looks for. The repair stage may not change that record, so it could never pass. With the record corrected, one new review of the same repaired lesson passed it. Three full reruns are below.
 - **No review assumed a once-a-week class.** On 22 December that led to serious objections in three of the nine lessons.
 - **Every lesson reported more dropped material.** Nobody has checked whether every extra flag is useful to a teacher.
 - **It took more work than on 22 December:** 183 calls against 156. One run each can't show which change caused what.
+
+#### Vietnam again, after the record-keeping fix
+
+Three more runs, all counted:
+
+| Run | Result | Source flags | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|---|
+| 1 | PASS | 6 | 3 | 17 | 266,999 / 96,896 | CL-05, EB-01 |
+| 2 | PASS | 6 | 3 | 20 | 316,989 / 119,284 | CL-04, EB-01 |
+| 3 | **FAIL**: approved at first, but problems found later couldn't be repaired | 7 | 4 | 23 | 373,557 / 135,911 | None (no cards made) |
+
+- **The record-keeping problem didn't come back.** None of the 15 reviews in these runs objected to how a step was labelled.
+- **Run 3 failed on a real gap in the lesson.** Pupils collect a folk tale from an older relative, and the first draft gave nothing to a pupil with no one to ask. The first repair had the teacher tell a tale at some later point, which no step scheduled. The second had only those pupils write it down, which singles them out in front of the class. Both repairs followed the reviewer's own suggestion, and the run stops after two.
+- **Run 2 had the same gap,** also missed by the first review, and repaired it in one round. In runs 1 and 3, a step also relied on a classroom clock that many schools don't have.
 
 ### Muse
 
