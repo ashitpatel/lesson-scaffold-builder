@@ -1,0 +1,636 @@
+{
+ "title": "Parecía que ellos sí vivían",
+ "title_en": "They Looked Like They Were Living",
+ "badge": "Historia animada · personajes ficticios",
+ "rate": 175,
+ "intro": "Esta es una historia inventada. Nadie aquí es una persona real.",
+ "intro_en": "This is a made-up story. Nobody in it is a real person.",
+ "cast": {
+  "k": {
+   "skin": "#b07a55",
+   "hair": "#1c1817",
+   "style": "short",
+   "top": "#3f9e6f",
+   "legs": "#34495e",
+   "size": 0.94,
+   "name": "Beto",
+   "name_en": "Beto"
+  },
+  "o": {
+   "skin": "#c99a72",
+   "hair": "#1c1817",
+   "style": "parted",
+   "top": "#2b2f36",
+   "legs": "#4a5a70",
+   "size": 1.07,
+   "name": "Uno de los mayores",
+   "name_en": "One of the older boys"
+  },
+  "q": {
+   "skin": "#b07a55",
+   "hair": "#1c1817",
+   "style": "cap",
+   "top": "#e2574c",
+   "legs": "#34383f",
+   "size": 1.07
+  },
+  "i": {
+   "skin": "#b07a55",
+   "hair": "#1c1817",
+   "style": "long",
+   "top": "#e0709a",
+   "legs": "#34495e"
+  },
+  "v": {
+   "skin": "#b07a55",
+   "hair": "#cfcfcf",
+   "style": "bun",
+   "top": "#8a5fb0",
+   "legs": "#34495e",
+   "dress": true,
+   "glasses": true,
+   "size": 0.96
+  },
+  "d": {
+   "skin": "#c99a72",
+   "hair": "#4a3022",
+   "style": "bun",
+   "top": "#f4f7f7",
+   "legs": "#5a7f93"
+  },
+  "a": {
+   "skin": "#8d5a3b",
+   "hair": "#1c1817",
+   "style": "curly",
+   "top": "#f0b429",
+   "legs": "#34495e",
+   "size": 0.95
+  }
+ },
+ "scenes": [
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#f3b06a",
+     "#fdebc8"
+    ],
+    "ground": "#c7ab7e",
+    "far": "#6fa08f",
+    "sun": [
+     1020,
+     560
+    ]
+   },
+   "props": [
+    {
+     "type": "car",
+     "x": 480
+    },
+    {
+     "type": "car",
+     "x": 900,
+     "color": "#2f7f9e"
+    }
+   ],
+   "actors": [
+    {
+     "who": "o",
+     "x": [
+      640
+     ],
+     "pose": "talk",
+     "face": "happy"
+    },
+    {
+     "who": "q",
+     "x": [
+      760
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "k",
+     "x": [
+      120,
+      230
+     ],
+     "pose": "walk",
+     "face": "neutral"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Los sábados, los grandes se juntan junto a sus carros bajitos, afuera de la cancha. Todos los saludan.",
+     "en": "On Saturdays the older boys gather by their lowered cars, outside the pitch. Everybody greets them."
+    },
+    {
+     "t": "Para Beto, tienen mucho estilo. Su propia vida se le hace aburrida.",
+     "en": "To Beto, they have mucho estilo. His own life seems dull."
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#7fc0df",
+     "#f8eed6"
+    ],
+    "ground": "#8fb06a",
+    "far": "#6fa08f",
+    "sun": [
+     1020,
+     590
+    ]
+   },
+   "props": [
+    {
+     "type": "goal",
+     "x": 960
+    },
+    {
+     "type": "ball",
+     "x": 700
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      330,
+      640
+     ],
+     "pose": "run",
+     "face": "happy"
+    },
+    {
+     "who": "a",
+     "x": [
+      830
+     ],
+     "pose": "cheer",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "Beto va bien en la escuela y sueña con una prueba en las fuerzas básicas de un equipo.",
+     "en": "Beto does well at school and dreams of a trial with a professional youth team."
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#231f4a",
+     "#8a5078"
+    ],
+    "ground": "#6a5a58",
+    "far": "#4f6b78",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "bunting",
+     "x": 640,
+     "y": 640
+    },
+    {
+     "type": "wisp",
+     "x": 640,
+     "y": 420
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      560
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "grip": [
+      0,
+      0.2
+     ]
+    },
+    {
+     "who": "q",
+     "x": [
+      730
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "left": true
+    },
+    {
+     "who": "i",
+     "x": [
+      1000
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "Nadie lo obliga. En segundo de secundaria empieza con el vaper, porque se siente más grande.",
+     "en": "Nobody forces him. In eighth grade he starts with a vape, because he feels older."
+    },
+    {
+     "t": "Después viene la cerveza, en una quinceañera.",
+     "en": "Then comes beer, at a quinceañera."
+    }
+   ],
+   "zoom": [
+    1,
+    1.1
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#231f4a",
+     "#8a5078"
+    ],
+    "ground": "#6a5a58",
+    "far": "#4f6b78",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "car",
+     "x": 980
+    },
+    {
+     "type": "wisp",
+     "x": 860,
+     "y": 420
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      480
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "grip": [
+      0.2,
+      0.35
+     ]
+    },
+    {
+     "who": "o",
+     "x": [
+      660
+     ],
+     "pose": "refuse",
+     "face": "worried",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "Cuando pide cristal, los mismos grandes le advierten:",
+     "en": "When he asks for cristal, the older boys themselves warn him:"
+    },
+    {
+     "t": "No empieces. Dejarlo duele muchísimo.",
+     "en": "Don't start. Quitting hurts terribly.",
+     "v": "o"
+    },
+    {
+     "t": "A mí no me va a pasar.",
+     "en": "It won't happen to me.",
+     "v": "k"
+    }
+   ],
+   "mood": "dark",
+   "zoom": [
+    1,
+    1.12
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#f3b06a",
+     "#fdebc8"
+    ],
+    "ground": "#c7ab7e",
+    "far": "#6fa08f",
+    "sun": [
+     1020,
+     560
+    ]
+   },
+   "props": [
+    {
+     "type": "car",
+     "x": 860
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      560
+     ],
+     "pose": "limp",
+     "face": "cry",
+     "grip": [
+      0.35,
+      0.6
+     ]
+    },
+    {
+     "who": "q",
+     "x": [
+      420
+     ],
+     "pose": "comfort",
+     "face": "worried"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Se lastima la pierna en un accidente de carro. Alguien le dice que nunca volverá a jugar.",
+     "en": "He hurts his leg in a car accident. Someone tells him he will never play again."
+    },
+    {
+     "t": "Siente que ya no le queda nada, y consume más.",
+     "en": "He feels he has nothing left, and uses more."
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#e6d3b8",
+     "#9fc8df"
+    ],
+    "ground": "#a98360"
+   },
+   "props": [
+    {
+     "type": "table",
+     "x": 640,
+     "s": 1.3
+    }
+   ],
+   "actors": [
+    {
+     "who": "v",
+     "x": [
+      400
+     ],
+     "pose": "stand",
+     "face": "sad"
+    },
+    {
+     "who": "i",
+     "x": [
+      560
+     ],
+     "pose": "stand",
+     "face": "sad"
+    },
+    {
+     "who": "a",
+     "x": [
+      860
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "El domingo, en casa de la abuela, se nota su lugar vacío.",
+     "en": "On Sunday, at his grandmother's house, his empty place is noticed."
+    }
+   ],
+   "mood": "dark"
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#7fc0df",
+     "#f8eed6"
+    ],
+    "ground": "#8fb06a",
+    "far": "#6fa08f",
+    "sun": [
+     1020,
+     590
+    ]
+   },
+   "props": [
+    {
+     "type": "clinic",
+     "x": 960,
+     "text": "Centro de Integración Juvenil"
+    },
+    {
+     "type": "tree",
+     "x": 150
+    }
+   ],
+   "actors": [
+    {
+     "who": "v",
+     "x": [
+      430
+     ],
+     "pose": "stand",
+     "face": "neutral"
+    },
+    {
+     "who": "k",
+     "x": [
+      550
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "grip": [
+      0.6,
+      0.1
+     ]
+    },
+    {
+     "who": "d",
+     "x": [
+      710
+     ],
+     "pose": "talk",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "La familia busca ayuda en el Centro de Integración Juvenil. Después de tres meses en tratamiento, está bien.",
+     "en": "The family finds help at the Centro de Integración Juvenil. After three months in treatment, he is doing well."
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#231f4a",
+     "#8a5078"
+    ],
+    "ground": "#6a5a58",
+    "far": "#4f6b78",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "car",
+     "x": 1000
+    },
+    {
+     "type": "wisp",
+     "x": 700,
+     "y": 400
+    }
+   ],
+   "actors": [
+    {
+     "who": "q",
+     "x": [
+      780
+     ],
+     "pose": "offer",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "k",
+     "x": [
+      600
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "grip": [
+      0.1,
+      0.8
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "Dos semanas después, lo visita un viejo amigo de la cancha. Y vuelve a empezar.",
+     "en": "Two weeks later an old friend from the pitch visits. And he starts again."
+    },
+    {
+     "t": "Le pasa más de una vez. Su hermana y su abuela no se rinden.",
+     "en": "It happens more than once. His sister and grandmother do not give up."
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0.05,
+    0.3
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#7fc0df",
+     "#f8eed6"
+    ],
+    "ground": "#8fb06a",
+    "far": "#6fa08f",
+    "sun": [
+     1020,
+     590
+    ]
+   },
+   "props": [
+    {
+     "type": "bench",
+     "x": 640
+    },
+    {
+     "type": "tree",
+     "x": 1150
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      590
+     ],
+     "pose": "sitTalk",
+     "face": "neutral",
+     "y": 242,
+     "grip": [
+      0.2,
+      0
+     ]
+    },
+    {
+     "who": "a",
+     "x": [
+      700
+     ],
+     "pose": "sit",
+     "face": "happy",
+     "y": 242,
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "Lo que ayuda es el tratamiento junto con la gente: una consejera, su familia y un amigo a quien le dice la verdad.",
+     "en": "What helps is treatment together with people: a counsellor, his family, and one friend he tells the truth to."
+    },
+    {
+     "t": "Busca a esa persona ahora, antes de que algo salga mal.",
+     "en": "Find that person now, before anything goes wrong.",
+     "v": "k"
+    }
+   ],
+   "mood": "warm",
+   "zoom": [
+    1,
+    1.12
+   ]
+  }
+ ],
+ "outro": "¿A quién le puedes decir la verdad? Busca hoy a un adulto de confianza.",
+ "outro_en": "Who can you tell the truth to? Find an adult you trust today.",
+ "voices": {
+  "n": "Paulina",
+  "k": "Paulina",
+  "o": "Paulina"
+ },
+ "pitch": {
+  "k": 1.12,
+  "o": 0.8
+ }
+}

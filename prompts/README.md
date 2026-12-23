@@ -23,6 +23,7 @@ resource text ──► 15-derive ┘              (31: replaced) ┼─► 40-t
 | Prompt | Input | Output | Notes |
 |---|---|---|---|
 | [05-decompose](05-decompose.md) | Long source text (+ grade band, period length, educator context) | `MLS_DAG_Sequence` + source trace, environment assumptions, deferred segments | ≤4 units (gate hard cap 5), 3–7 steps, 2–4 weeks |
+| [06-leave-open](06-leave-open.md) | Questions the source marks `[Leave open: …]` | Rules added to every later prompt; from the critic, an `open_questions` ruling on each | Sent only when the source has a mark; `lsb.leave_open` turns rulings into issues |
 | [10-parse](10-parse.md) | One project's rows from the MI catalogue (Commons #259) | Baseline MLS JSON | Verbatim; no improvements |
 | [15-derive](15-derive.md) | Playbook or toolkit text (e.g. Commons #750, #753) | Catalogue-sized baseline MLS + follow-on slices | Fidelity over neatness |
 | [20-classify](20-classify.md) | Baseline MLS (+ owner context) | Facts: student experience, constituency, resource, options, already-present, risks | No recommendations |
@@ -32,6 +33,8 @@ resource text ──► 15-derive ┘              (31: replaced) ┼─► 40-t
 | [40-transform](40-transform.md) | Baseline + gates + cards (+ critic feedback) | Transformed MLS + change log + open questions | ≤2 added tasks; supportable claims only |
 | [50-critic](50-critic.md) | `MLS_DAG_Sequence` + `lsb.validate` report + source (+ cards, rendered cards) | PASS / REVISE / REJECT over checks G01–G21 | Code results are final; judges the rest |
 | [60-render](60-render.md) | Final MLS | Catalogue row, teacher card, improvement-story stub | Legacy. LSB's teacher cards are rendered in code by `lsb.render` instead |
+| [70-film-script](70-film-script.md) | A finished sequence + source, place, language, installed voices (+ issues) | A cartoon script for `scripts/film` | Optional, run by `lsb.film`; "Make every speaker obvious" can be copied for any video tool |
+| [71-film-review](71-film-review.md) | The script's lines without their speakers | Who could be saying each line, safety problems, open-question rulings | `lsb.film.settle` compares it with the script |
 
 ## Shared context
 - Cards: [../frameworks/connected-learning.md](../frameworks/connected-learning.md) (CL-01 to CL-05) and [../frameworks/participatory-budgeting.md](../frameworks/participatory-budgeting.md) (fit-gate, PB-01 to PB-05), both from the requirements. The EB card file the legacy prompts name (`frameworks/evidence-based-practices.md`) doesn't exist yet. Pass the **full text** into the optimisation and critic prompts.

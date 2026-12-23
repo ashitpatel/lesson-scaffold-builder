@@ -1,0 +1,711 @@
+{
+ "title": "அவன் சொல்லாதது என்ன?",
+ "title_en": "What Hasn't He Told Us?",
+ "badge": "அசைவூட்டக் கதை · கற்பனைக் கதாபாத்திரங்கள்",
+ "rate": 175,
+ "intro": "இது ஒரு கற்பனைக் கதை. இதில் வரும் யாரும் உண்மையான நபர் அல்ல.",
+ "intro_en": "This is a made-up story. Nobody in it is a real person.",
+ "cast": {
+  "k": {
+   "skin": "#8d5a3b",
+   "hair": "#1c1817",
+   "style": "short",
+   "top": "#d9822b",
+   "legs": "#34495e",
+   "name": "கதிர்",
+   "name_en": "Kathir"
+  },
+  "s": {
+   "skin": "#8d5a3b",
+   "hair": "#1c1817",
+   "style": "parted",
+   "top": "#2f7f9e",
+   "legs": "#3b3f46",
+   "size": 1.08
+  },
+  "f": {
+   "skin": "#7a4a2f",
+   "hair": "#1c1817",
+   "style": "short",
+   "top": "#5b9a72",
+   "legs": "#34495e"
+  },
+  "g": {
+   "skin": "#b07a55",
+   "hair": "#1c1817",
+   "style": "curly",
+   "top": "#8a5fb0",
+   "legs": "#34495e"
+  },
+  "m": {
+   "skin": "#8d5a3b",
+   "hair": "#1c1817",
+   "style": "bun",
+   "top": "#2f8f83",
+   "legs": "#34495e",
+   "dress": true,
+   "name": "அம்மா",
+   "name_en": "Mother"
+  },
+  "t": {
+   "skin": "#7a4a2f",
+   "hair": "#3a3a3a",
+   "style": "short",
+   "top": "#ffffff",
+   "legs": "#2b3a55",
+   "size": 1.08,
+   "name": "PT ஆசிரியர்",
+   "name_en": "PT teacher"
+  },
+  "d": {
+   "skin": "#b07a55",
+   "hair": "#1c1817",
+   "style": "bun",
+   "top": "#f4f7f7",
+   "legs": "#5a7f93",
+   "glasses": true
+  }
+ },
+ "scenes": [
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#f2a65a",
+     "#fbe3b6"
+    ],
+    "ground": "#c9a26b",
+    "far": "#7fa08c",
+    "sun": [
+     980,
+     540
+    ]
+   },
+   "props": [
+    {
+     "type": "palm",
+     "x": 110
+    },
+    {
+     "type": "palm",
+     "x": 1190
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      300,
+      720
+     ],
+     "pose": "run",
+     "face": "happy"
+    },
+    {
+     "who": "f",
+     "x": [
+      930
+     ],
+     "pose": "cheer",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "g",
+     "x": [
+      1050
+     ],
+     "pose": "cheer",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "m",
+     "x": [
+      170
+     ],
+     "pose": "stand",
+     "face": "happy"
+    }
+   ],
+   "lines": [
+    {
+     "t": "மாலையானால் தெரு முழுவதும் கபடி. கதிர் பிடிபடாமல் திரும்பினால் எல்லோரும் கைதட்டுவார்கள்.",
+     "en": "Every evening the street plays kabaddi. When Kathir gets back uncaught, everybody claps."
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#f2a65a",
+     "#fbe3b6"
+    ],
+    "ground": "#c9a26b",
+    "far": "#7fa08c",
+    "sun": [
+     980,
+     540
+    ]
+   },
+   "props": [
+    {
+     "type": "tree",
+     "x": 1120
+    },
+    {
+     "type": "bench",
+     "x": 640
+    }
+   ],
+   "actors": [
+    {
+     "who": "s",
+     "x": [
+      560
+     ],
+     "pose": "talk",
+     "face": "happy"
+    },
+    {
+     "who": "k",
+     "x": [
+      730
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "கதிருக்கு மிகவும் பிடித்தவர் அத்தை மகன் செல்வம். அவரைப் போல ஆக வேண்டும் என்பதே ஆசை.",
+     "en": "The person Kathir looks up to most is Selvam, his athai's son. He wants to be just like him."
+    }
+   ],
+   "mood": "warm",
+   "zoom": [
+    1,
+    1.12
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#8d8397",
+     "#1d2746"
+    ],
+    "ground": "#5e5058",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "frame",
+     "x": 800,
+     "y": 300,
+     "color": "#8d5a3b"
+    },
+    {
+     "type": "sofa",
+     "x": 420
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      420
+     ],
+     "pose": "slump",
+     "face": "cry",
+     "y": 262
+    }
+   ],
+   "lines": [
+    {
+     "t": "போதை மாத்திரைகள் செல்வத்தின் உயிரைப் பறித்தன.",
+     "en": "Addictive pills took Selvam's life."
+    },
+    {
+     "t": "கதிர் தனியாக அழுதான். வீட்டில் யாரிடமும் சொல்லவில்லை.",
+     "en": "Kathir cried alone. He told nobody at home."
+    }
+   ],
+   "mood": "dark",
+   "zoom": [
+    1,
+    1.15
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#33335c",
+     "#b0667a"
+    ],
+    "ground": "#6f5a50",
+    "far": "#5f6b78",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "lamp",
+     "x": 300
+    },
+    {
+     "type": "wisp",
+     "x": 760,
+     "y": 370
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      600
+     ],
+     "pose": "talk",
+     "face": "neutral",
+     "grip": [
+      0,
+      0.25
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "யாரும் இதைச் செய்யக் கூடாது என்றான். பிறகு அவனும் முயன்றான்.",
+     "en": "He said nobody should do this. Then he tried it too."
+    },
+    {
+     "t": "என்னை அது அவ்வளவாகப் பாதிக்காது.",
+     "en": "It won't affect me as much.",
+     "v": "k"
+    },
+    {
+     "t": "ஏன் முயன்றான் என்று அவன் யாரிடமும் சொல்லவில்லை.",
+     "en": "He never told anyone why he tried it."
+    }
+   ],
+   "mood": "dark",
+   "zoom": [
+    1,
+    1.2
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#f2a65a",
+     "#fbe3b6"
+    ],
+    "ground": "#c9a26b",
+    "far": "#7fa08c",
+    "sun": [
+     980,
+     540
+    ]
+   },
+   "props": [
+    {
+     "type": "palm",
+     "x": 1190
+    },
+    {
+     "type": "watch",
+     "x": 250,
+     "s": 1.5,
+     "y": 330
+    },
+    {
+     "type": "phone",
+     "x": 320,
+     "s": 1.5,
+     "y": 325
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      620,
+      700
+     ],
+     "pose": "limp",
+     "face": "sad",
+     "grip": [
+      0.4,
+      1
+     ]
+    },
+    {
+     "who": "f",
+     "x": [
+      960
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "left": true
+    },
+    {
+     "who": "g",
+     "x": [
+      1070
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "இரண்டு ஆண்டுகளில் ஒரு ஆட்டம்கூட அவனால் முழுதாக ஆட முடியவில்லை. கைக்கடிகாரத்தையும் போனையும் விற்றான்.",
+     "en": "Within two years he could not last a single match. He sold his watch and his phone."
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#2d2a55",
+     "#c9736b"
+    ],
+    "ground": "#7a5f50",
+    "far": "#6d7a86",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "bunting",
+     "x": 760,
+     "y": 640
+    },
+    {
+     "type": "lamp",
+     "x": 140
+    }
+   ],
+   "actors": [
+    {
+     "who": "f",
+     "x": [
+      880
+     ],
+     "pose": "cheer",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "g",
+     "x": [
+      1000
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "k",
+     "x": [
+      210
+     ],
+     "pose": "stand",
+     "face": "sad",
+     "grip": [
+      0.8
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "கோயில் திருவிழாவுக்கும் கல்யாணத்துக்கும் உறவினர்கள் அவனை அழைப்பதை நிறுத்தினார்கள்.",
+     "en": "Relatives stopped inviting him to temple festivals and weddings."
+    }
+   ],
+   "mood": "dark"
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#8d8397",
+     "#1d2746"
+    ],
+    "ground": "#5e5058",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "chair",
+     "x": 520
+    },
+    {
+     "type": "door",
+     "x": 260
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      530
+     ],
+     "pose": "slump",
+     "face": "ashamed",
+     "y": 254,
+     "grip": [
+      0.6,
+      1
+     ]
+    },
+    {
+     "who": "m",
+     "x": [
+      800
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "நிறுத்துவேன் என்று மனதார உறுதி அளித்தான். ஆனால் உடல்நிலை மோசமானது. ஏக்கம் திரும்பி வந்தது.",
+     "en": "He promised to stop, and he meant it. But he fell ill, and the craving came back.",
+     "v": "m"
+    },
+    {
+     "t": "சின்ன வயதில் என் பக்கத்திலேயே இருப்பான். ஊர் சொன்னபோது நான் நம்பவில்லை.",
+     "en": "When he was small he never left my side. When people told me, I didn't believe them.",
+     "v": "m"
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0.1,
+    0.35
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#e6d3b8",
+     "#9fc8df"
+    ],
+    "ground": "#a98360"
+   },
+   "props": [
+    {
+     "type": "desk",
+     "x": 800
+    }
+   ],
+   "actors": [
+    {
+     "who": "t",
+     "x": [
+      700
+     ],
+     "pose": "talk",
+     "face": "neutral",
+     "left": true
+    },
+    {
+     "who": "m",
+     "x": [
+      500
+     ],
+     "pose": "stand",
+     "face": "worried"
+    },
+    {
+     "who": "k",
+     "x": [
+      380
+     ],
+     "pose": "stand",
+     "face": "ashamed",
+     "grip": [
+      0.6,
+      0.35
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "அம்மா பள்ளியின் பி.டி. ஆசிரியரிடம் பேசினார்.",
+     "en": "His mother spoke to the PT teacher at school."
+    },
+    {
+     "t": "வெட்கப்பட வேண்டாம். இது ஒரு நோய். உதவி இருக்கிறது.",
+     "en": "Don't be ashamed. This is an illness. There is help.",
+     "v": "t"
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#8cc4de",
+     "#f4ead2"
+    ],
+    "ground": "#bda77f",
+    "far": "#7fa08c"
+   },
+   "props": [
+    {
+     "type": "clinic",
+     "x": 860,
+     "text": "அரசு மருத்துவமனை"
+    },
+    {
+     "type": "tree",
+     "x": 180
+    }
+   ],
+   "actors": [
+    {
+     "who": "d",
+     "x": [
+      640
+     ],
+     "pose": "talk",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "k",
+     "x": [
+      490
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "grip": [
+      0.35,
+      0
+     ]
+    },
+    {
+     "who": "m",
+     "x": [
+      380
+     ],
+     "pose": "stand",
+     "face": "neutral"
+    }
+   ],
+   "lines": [
+    {
+     "t": "அரசு மருத்துவமனையில் மருத்துவர் சிகிச்சை அளித்தார். பிறகு பல மாதங்கள் ஆலோசனை.",
+     "en": "At the government hospital a doctor treated him. Then came months of counselling."
+    },
+    {
+     "t": "இடையில் சறுக்கினான். மீண்டும் தொடங்கினான்.",
+     "en": "He slipped on the way. He started again."
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#f2a65a",
+     "#fbe3b6"
+    ],
+    "ground": "#c9a26b",
+    "far": "#7fa08c",
+    "sun": [
+     980,
+     540
+    ]
+   },
+   "props": [
+    {
+     "type": "palm",
+     "x": 1190
+    },
+    {
+     "type": "tree",
+     "x": 110
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      520
+     ],
+     "pose": "talk",
+     "face": "happy"
+    },
+    {
+     "who": "f",
+     "x": [
+      740
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "g",
+     "x": [
+      850
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "left": true
+    },
+    {
+     "who": "t",
+     "x": [
+      330
+     ],
+     "pose": "stand",
+     "face": "happy"
+    }
+   ],
+   "lines": [
+    {
+     "t": "கடைசியில் அல்ல, ஆரம்பத்திலேயே உதவி கேளுங்கள்.",
+     "en": "Ask for help at the start, not at the end.",
+     "v": "k"
+    }
+   ],
+   "mood": "warm",
+   "zoom": [
+    1,
+    1.1
+   ]
+  }
+ ],
+ "outro": "கதிர் நம்மிடம் சொல்லாதது என்ன? நீங்கள் நம்பும் ஒரு பெரியவரிடம் பேசுங்கள்.",
+ "outro_en": "What hasn't Kathir told us? Talk to an adult you trust.",
+ "voices": {
+  "n": "Vani",
+  "k": "Vani",
+  "m": "Vani",
+  "t": "Vani"
+ },
+ "pitch": {
+  "k": 0.73,
+  "m": 0.9,
+  "t": 0.65
+ },
+ "pace": {
+  "m": 0.9
+ }
+}

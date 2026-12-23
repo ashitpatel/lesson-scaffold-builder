@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from lsb import render, run
+from lsb import leave_open, render, run
 from lsb import validate as v
 
 REFINE = "58-refine.md"
@@ -144,8 +144,8 @@ def scope_issues(issues: list, seq: dict, assumptions: list,
                  before_assumptions: list, changed: list) -> tuple[list, list]:
     """Split critic issues into (kept, downgraded) for a refinement turn.
 
-    Only locations the edit changed get full scrutiny; harm checks stay in
-    scope everywhere; anything else the critic flags in accepted prose is set
+    Only locations the edit changed get full scrutiny; harm checks and open
+    questions stay in scope everywhere; anything else the critic flags in accepted prose is set
     aside as a minor note so a tweak isn't blocked by wording it didn't touch.
     Unit-level locations are never in scope: step edits cannot change titles,
     alignments, dependencies, or weeks. Unparseable locations are kept:
@@ -183,7 +183,7 @@ def scope_issues(issues: list, seq: dict, assumptions: list,
         if not isinstance(issue, dict):
             kept.append(issue)
             continue
-        if issue.get("check") in HARM_CHECKS or edited(issue.get("where")) is not False:
+        if issue.get("check") in HARM_CHECKS or issue.get("open_question") or edited(issue.get("where")) is not False:
             kept.append(issue)
         else:
             downgraded.append({**issue, "severity": "minor",
@@ -198,7 +198,7 @@ def approved_locale_terms(run_dir: Path) -> list[str]:
     Missing files mean no approved terms; skipped (empty) decisions are dropped.
     """
     terms = []
-    for name in ("locale-decisions.json", "locale-add-decisions.json"):
+    for name in ("locale-decisions.json", "locale-situation-decisions.json", "locale-add-decisions.json"):
         path = run_dir / name
         if not path.exists():
             continue
@@ -217,12 +217,16 @@ def _critic_issues(model: run.Model, src_text: str, seq: dict, assumptions: list
     values = run.critic_values(run.Source(text=src_text, ref=""), {"sequence": seq,
                                "source_trace": trace, "environment_assumptions": assumptions},
                                report, None, None, mode, keep_locale, approved_terms)
-    system, user, missing = run.build_request(run.CRITIC, values)
+    questions = leave_open.find(src_text)
+    system, user, missing = run.build_request(run.CRITIC, values, open_questions=questions)
     if missing:
         raise SystemExit(f"50-critic.md: no value for {missing}")
     text, usage = model.complete(system, user)
     reply_path.write_text(text, encoding="utf-8")
     critic = run.extract_json(text)
+    unusable = leave_open.settle(critic, questions)
+    if unusable:
+        raise run.StageError(unusable)
     return critic, run._issues(critic)
 
 
@@ -251,7 +255,7 @@ def run_revision(src_text: str, run_dir: Path, base_label: str, seq: dict,
                   "ASSUMPTIONS": run._dump(assumptions) if assumptions else run.NONE,
                   "PREVIOUS_OUTPUT": previous_output, "CRITIC_FEEDBACK": feedback,
                   "RUN_LANGUAGE": language or "English"}
-        system, user, missing = run.build_request(REFINE, values)
+        system, user, missing = run.build_request(REFINE, values, open_questions=leave_open.find(src_text))
         if missing:
             raise SystemExit(f"{REFINE}: no value for {missing}")
         text, call_usage = model.complete(system, user)
@@ -374,7 +378,7 @@ def main(argv: list[str] | None = None) -> int:
                                   choices, trace, ref, instruction, unit, model,
                                   (revs[-1] if revs else 0) + 1)
             failed = failed or record is None
-        except (run.StageError, run.ModelUnavailable, SystemExit) as e:
+        except (run.StageError, run.ModelUnavailable, SystemExit, ValueError) as e:
             print(f"turn failed ({e}); run untouched")
             failed = True
 

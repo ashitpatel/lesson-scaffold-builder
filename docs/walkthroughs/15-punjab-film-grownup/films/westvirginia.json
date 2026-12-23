@@ -1,0 +1,682 @@
+{
+ "title": "They Looked Like They Were Living",
+ "title_en": "They Looked Like They Were Living",
+ "badge": "Animated story · fictional characters",
+ "rate": 170,
+ "intro": "This is a made-up story. Nobody in it is a real person.",
+ "intro_en": "This is a made-up story. Nobody in it is a real person.",
+ "cast": {
+  "k": {
+   "skin": "#e7bd97",
+   "hair": "#4a3022",
+   "style": "short",
+   "top": "#3f6fb5",
+   "legs": "#34495e",
+   "size": 0.95,
+   "name": "Eli",
+   "name_en": "Eli"
+  },
+  "o": {
+   "skin": "#eec6a6",
+   "hair": "#6b4a2f",
+   "style": "cap",
+   "top": "#7a8a4a",
+   "legs": "#34383f",
+   "size": 1.08,
+   "name": "One of the older guys",
+   "name_en": "One of the older guys"
+  },
+  "q": {
+   "skin": "#8d5a3b",
+   "hair": "#1c1817",
+   "style": "short",
+   "top": "#c8483d",
+   "legs": "#34383f",
+   "size": 1.08
+  },
+  "i": {
+   "skin": "#e7bd97",
+   "hair": "#4a3022",
+   "style": "long",
+   "top": "#8a5fb0",
+   "legs": "#34495e"
+  },
+  "v": {
+   "skin": "#eec6a6",
+   "hair": "#cfcfcf",
+   "style": "bun",
+   "top": "#4f8f8a",
+   "legs": "#5a5f66",
+   "glasses": true,
+   "size": 0.96
+  },
+  "n": {
+   "skin": "#7a4a2f",
+   "hair": "#1c1817",
+   "style": "bun",
+   "top": "#e0b13c",
+   "legs": "#34383f"
+  },
+  "r": {
+   "skin": "#c99a72",
+   "hair": "#5a4a44",
+   "style": "short",
+   "top": "#5b9a72",
+   "legs": "#34383f",
+   "size": 1.05
+  },
+  "a": {
+   "skin": "#b07a55",
+   "hair": "#1c1817",
+   "style": "curly",
+   "top": "#e2844c",
+   "legs": "#34495e",
+   "size": 0.95
+  }
+ },
+ "scenes": [
+  {
+   "bg": {
+    "kind": "hills",
+    "sky": [
+     "#1a2442",
+     "#5b5a86"
+    ],
+    "ground": "#4a5548",
+    "far": "#2c4a46",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "gas",
+     "x": 820
+    },
+    {
+     "type": "truck",
+     "x": 420
+    }
+   ],
+   "actors": [
+    {
+     "who": "o",
+     "x": [
+      640
+     ],
+     "pose": "talk",
+     "face": "happy"
+    },
+    {
+     "who": "q",
+     "x": [
+      760
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "k",
+     "x": [
+      120,
+      210
+     ],
+     "pose": "walk",
+     "face": "neutral"
+    }
+   ],
+   "lines": [
+    {
+     "t": "After the Friday night game, the older guys park their trucks at the gas station. Everybody stops to say hey."
+    },
+    {
+     "t": "To Eli, they have it made. His own life looks boring."
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "bg": {
+    "kind": "hills",
+    "sky": [
+     "#86b7d6",
+     "#f4e6cc"
+    ],
+    "ground": "#7f9a5c",
+    "far": "#4f7a58",
+    "sun": [
+     1050,
+     590
+    ]
+   },
+   "props": [
+    {
+     "type": "uprights",
+     "x": 1080,
+     "s": 1.15
+    },
+    {
+     "type": "football",
+     "x": 720,
+     "y": 420
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      330,
+      640
+     ],
+     "pose": "run",
+     "face": "happy"
+    },
+    {
+     "who": "a",
+     "x": [
+      830
+     ],
+     "pose": "cheer",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "v",
+     "x": [
+      170
+     ],
+     "pose": "cheer",
+     "face": "happy"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Eli does fine in school. What he wants is to play ball on Fridays, with his mamaw in the stands."
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "bg": {
+    "kind": "hills",
+    "sky": [
+     "#1a2442",
+     "#5b5a86"
+    ],
+    "ground": "#4a5548",
+    "far": "#2c4a46",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "gas",
+     "x": 820
+    },
+    {
+     "type": "wisp",
+     "x": 640,
+     "y": 420
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      560
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "grip": [
+      0,
+      0.2
+     ]
+    },
+    {
+     "who": "o",
+     "x": [
+      730
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "Nobody makes him do it. Most kids at his school don't. But in eighth grade he starts to vape, because it makes him feel older."
+    },
+    {
+     "t": "Drinking comes next."
+    }
+   ],
+   "zoom": [
+    1,
+    1.12
+   ]
+  },
+  {
+   "bg": {
+    "kind": "hills",
+    "sky": [
+     "#1a2442",
+     "#5b5a86"
+    ],
+    "ground": "#4a5548",
+    "far": "#2c4a46",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "truck",
+     "x": 960
+    },
+    {
+     "type": "wisp",
+     "x": 860,
+     "y": 420
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      480
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "grip": [
+      0.2,
+      0.35
+     ]
+    },
+    {
+     "who": "o",
+     "x": [
+      660
+     ],
+     "pose": "refuse",
+     "face": "worried",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "When he asks about pills, it's the older guys who warn him."
+    },
+    {
+     "t": "Don't start. Quitting hurts worse than you think.",
+     "v": "o"
+    },
+    {
+     "t": "That won't happen to me.",
+     "v": "k"
+    }
+   ],
+   "mood": "dark",
+   "zoom": [
+    1,
+    1.12
+   ]
+  },
+  {
+   "bg": {
+    "kind": "hills",
+    "sky": [
+     "#1a2442",
+     "#5b5a86"
+    ],
+    "ground": "#4a5548",
+    "far": "#2c4a46",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "lights",
+     "x": 1040
+    },
+    {
+     "type": "bench",
+     "x": 560
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      560
+     ],
+     "pose": "slump",
+     "face": "cry",
+     "y": 242,
+     "grip": [
+      0.35,
+      0.6
+     ]
+    },
+    {
+     "who": "q",
+     "x": [
+      390
+     ],
+     "pose": "comfort",
+     "face": "worried"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Then a truck wreck hurts his leg, and somebody tells him he'll never play again."
+    },
+    {
+     "t": "It feels like losing who he is. He uses more."
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "bg": {
+    "kind": "hills",
+    "sky": [
+     "#86b7d6",
+     "#f4e6cc"
+    ],
+    "ground": "#7f9a5c",
+    "far": "#4f7a58",
+    "sun": [
+     1050,
+     590
+    ]
+   },
+   "props": [
+    {
+     "type": "clinic",
+     "x": 880,
+     "text": "Health Center"
+    },
+    {
+     "type": "tree",
+     "x": 150
+    }
+   ],
+   "actors": [
+    {
+     "who": "v",
+     "x": [
+      430
+     ],
+     "pose": "stand",
+     "face": "neutral"
+    },
+    {
+     "who": "k",
+     "x": [
+      550
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "grip": [
+      0.6,
+      0.1
+     ]
+    },
+    {
+     "who": "r",
+     "x": [
+      710
+     ],
+     "pose": "talk",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "His mamaw gets him into treatment. Three months in, he is doing well."
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "hills",
+    "sky": [
+     "#1a2442",
+     "#5b5a86"
+    ],
+    "ground": "#4a5548",
+    "far": "#2c4a46",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "truck",
+     "x": 960
+    },
+    {
+     "type": "wisp",
+     "x": 700,
+     "y": 400
+    }
+   ],
+   "actors": [
+    {
+     "who": "o",
+     "x": [
+      780
+     ],
+     "pose": "offer",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "k",
+     "x": [
+      600
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "grip": [
+      0.1,
+      0.8
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "Two weeks after he comes home, an old friend from the gas station stops by. And he starts again."
+    },
+    {
+     "t": "It happens more than once."
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0.05,
+    0.3
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#e6d3b8",
+     "#9fc8df"
+    ],
+    "ground": "#a98360"
+   },
+   "props": [
+    {
+     "type": "table",
+     "x": 640
+    }
+   ],
+   "actors": [
+    {
+     "who": "v",
+     "x": [
+      440
+     ],
+     "pose": "comfort",
+     "face": "neutral"
+    },
+    {
+     "who": "k",
+     "x": [
+      570
+     ],
+     "pose": "stand",
+     "face": "ashamed",
+     "grip": [
+      0.6,
+      0.3
+     ]
+    },
+    {
+     "who": "i",
+     "x": [
+      800
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "His mamaw and his sister keep on trying."
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#e6d3b8",
+     "#9fc8df"
+    ],
+    "ground": "#a98360"
+   },
+   "props": [
+    {
+     "type": "chair",
+     "x": 420
+    },
+    {
+     "type": "chair",
+     "x": 640
+    },
+    {
+     "type": "chair",
+     "x": 860
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      430
+     ],
+     "pose": "sitTalk",
+     "face": "neutral",
+     "y": 254,
+     "grip": [
+      0.3,
+      0
+     ]
+    },
+    {
+     "who": "a",
+     "x": [
+      650
+     ],
+     "pose": "sit",
+     "face": "happy",
+     "y": 254
+    },
+    {
+     "who": "n",
+     "x": [
+      870
+     ],
+     "pose": "sit",
+     "face": "happy",
+     "y": 254,
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "What helps is treatment together with people: a counselor, his family, and one friend he can tell the truth to."
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "bg": {
+    "kind": "hills",
+    "sky": [
+     "#86b7d6",
+     "#f4e6cc"
+    ],
+    "ground": "#7f9a5c",
+    "far": "#4f7a58",
+    "sun": [
+     1050,
+     590
+    ]
+   },
+   "props": [
+    {
+     "type": "tree",
+     "x": 150
+    },
+    {
+     "type": "bench",
+     "x": 640
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      580
+     ],
+     "pose": "talk",
+     "face": "happy"
+    },
+    {
+     "who": "a",
+     "x": [
+      760
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "Find that person now, before anything goes wrong.",
+     "v": "k"
+    }
+   ],
+   "mood": "warm",
+   "zoom": [
+    1,
+    1.12
+   ]
+  }
+ ],
+ "outro": "Who can you tell the truth to? Find an adult you trust today.",
+ "outro_en": "Who can you tell the truth to? Find an adult you trust today.",
+ "voices": {
+  "n": "Samantha",
+  "k": "Samantha",
+  "o": "Samantha"
+ },
+ "pitch": {
+  "k": 1.12,
+  "o": 0.8
+ }
+}

@@ -1,0 +1,711 @@
+{
+ "title": "What Hasn't Jay Told Us?",
+ "title_en": "What Hasn't Jay Told Us?",
+ "badge": "Animated story · fictional characters",
+ "rate": 165,
+ "intro": "This is a made-up story. Nobody in it is a real person.",
+ "intro_en": "This is a made-up story. Nobody in it is a real person.",
+ "cast": {
+  "k": {
+   "skin": "#8d5a3b",
+   "hair": "#1c1817",
+   "style": "short",
+   "top": "#2f7fb8",
+   "legs": "#2b3342",
+   "name": "Jay",
+   "name_en": "Jay"
+  },
+  "s": {
+   "skin": "#b07a55",
+   "hair": "#1c1817",
+   "style": "cap",
+   "top": "#e0b13c",
+   "legs": "#34383f",
+   "size": 1.08
+  },
+  "f": {
+   "skin": "#7a4a2f",
+   "hair": "#1c1817",
+   "style": "bun",
+   "top": "#2f7fb8",
+   "legs": "#2b3342"
+  },
+  "g": {
+   "skin": "#c99a72",
+   "hair": "#4a3022",
+   "style": "curly",
+   "top": "#2f7fb8",
+   "legs": "#2b3342"
+  },
+  "o": {
+   "skin": "#b07a55",
+   "hair": "#1c1817",
+   "style": "cap",
+   "top": "#6b6f78",
+   "legs": "#2b2f36",
+   "size": 1.05
+  },
+  "t": {
+   "skin": "#7a4a2f",
+   "hair": "#3a3a3a",
+   "style": "short",
+   "top": "#c8483d",
+   "legs": "#2b3a55",
+   "size": 1.08
+  },
+  "u": {
+   "skin": "#8d5a3b",
+   "hair": "#5a4a44",
+   "style": "bun",
+   "top": "#a8437a",
+   "legs": "#34495e",
+   "dress": true,
+   "name": "Jay's aunty",
+   "name_en": "Jay's aunty"
+  },
+  "c": {
+   "skin": "#e7bd97",
+   "hair": "#4a3022",
+   "style": "bun",
+   "top": "#f4f7f7",
+   "legs": "#5a7f93",
+   "glasses": true,
+   "name": "Clinic nurse",
+   "name_en": "Clinic nurse"
+  }
+ },
+ "scenes": [
+  {
+   "bg": {
+    "kind": "flatmountain",
+    "sky": [
+     "#f0a35e",
+     "#fbe6c0"
+    ],
+    "ground": "#8fae6a",
+    "far": "#7a86a3",
+    "sun": [
+     1090,
+     560
+    ]
+   },
+   "props": [
+    {
+     "type": "goal",
+     "x": 960
+    },
+    {
+     "type": "ball",
+     "x": 700
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      330,
+      640
+     ],
+     "pose": "run",
+     "face": "happy"
+    },
+    {
+     "who": "f",
+     "x": [
+      830
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "t",
+     "x": [
+      170
+     ],
+     "pose": "cheer",
+     "face": "happy"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Jay plays striker. The whole club knows that left foot, and Coach says there is a future in it."
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "bg": {
+    "kind": "flatmountain",
+    "sky": [
+     "#f0a35e",
+     "#fbe6c0"
+    ],
+    "ground": "#8fae6a",
+    "far": "#7a86a3",
+    "sun": [
+     1090,
+     560
+    ]
+   },
+   "props": [
+    {
+     "type": "bench",
+     "x": 640
+    },
+    {
+     "type": "stillball",
+     "x": 830
+    }
+   ],
+   "actors": [
+    {
+     "who": "s",
+     "x": [
+      560
+     ],
+     "pose": "talk",
+     "face": "happy"
+    },
+    {
+     "who": "k",
+     "x": [
+      730
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "The person Jay wants to be is Dee, an older cousin who made the district team."
+    }
+   ],
+   "mood": "warm",
+   "zoom": [
+    1,
+    1.12
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#8d8397",
+     "#1d2746"
+    ],
+    "ground": "#5e5058",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "frame",
+     "x": 800,
+     "y": 300,
+     "color": "#b07a55"
+    },
+    {
+     "type": "sofa",
+     "x": 420
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      420
+     ],
+     "pose": "slump",
+     "face": "cry",
+     "y": 262
+    }
+   ],
+   "lines": [
+    {
+     "t": "Then tik took Dee's life."
+    },
+    {
+     "t": "Jay cried alone, and told nobody at home."
+    }
+   ],
+   "mood": "dark",
+   "zoom": [
+    1,
+    1.15
+   ]
+  },
+  {
+   "bg": {
+    "kind": "flatmountain",
+    "sky": [
+     "#3a3a66",
+     "#c77a72"
+    ],
+    "ground": "#5f6b58",
+    "far": "#4a5270",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "lamp",
+     "x": 300
+    },
+    {
+     "type": "wisp",
+     "x": 760,
+     "y": 370
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      600
+     ],
+     "pose": "talk",
+     "face": "neutral",
+     "grip": [
+      0,
+      0.25
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "Jay said nobody should do this. Then Jay tried it too."
+    },
+    {
+     "t": "It won't affect me as much.",
+     "v": "k"
+    },
+    {
+     "t": "Jay never told anyone why."
+    }
+   ],
+   "mood": "dark",
+   "zoom": [
+    1,
+    1.2
+   ]
+  },
+  {
+   "bg": {
+    "kind": "flatmountain",
+    "sky": [
+     "#f0a35e",
+     "#fbe6c0"
+    ],
+    "ground": "#8fae6a",
+    "far": "#7a86a3",
+    "sun": [
+     1090,
+     560
+    ]
+   },
+   "props": [
+    {
+     "type": "goal",
+     "x": 960
+    },
+    {
+     "type": "stillball",
+     "x": 800
+    },
+    {
+     "type": "watch",
+     "x": 200,
+     "s": 1.5,
+     "y": 330
+    },
+    {
+     "type": "phone",
+     "x": 270,
+     "s": 1.5,
+     "y": 325
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      560,
+      640
+     ],
+     "pose": "limp",
+     "face": "sad",
+     "grip": [
+      0.4,
+      1
+     ]
+    },
+    {
+     "who": "f",
+     "x": [
+      900
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "left": true
+    },
+    {
+     "who": "t",
+     "x": [
+      400
+     ],
+     "pose": "stand",
+     "face": "worried"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Within two years Jay could hardly run through one half. The watch was sold. Then the phone."
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "bg": {
+    "kind": "flatmountain",
+    "sky": [
+     "#7db7d8",
+     "#f4ecd6"
+    ],
+    "ground": "#a7b58a",
+    "far": "#74849c"
+   },
+   "props": [
+    {
+     "type": "tree",
+     "x": 120
+    },
+    {
+     "type": "tree",
+     "x": 1180
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      330
+     ],
+     "pose": "stand",
+     "face": "ashamed",
+     "grip": [
+      0.8
+     ]
+    },
+    {
+     "who": "u",
+     "x": [
+      470
+     ],
+     "pose": "stand",
+     "face": "sad"
+    },
+    {
+     "who": "g",
+     "x": [
+      760,
+      960
+     ],
+     "pose": "walk",
+     "face": "neutral"
+    },
+    {
+     "who": "c",
+     "x": [
+      860,
+      1060
+     ],
+     "pose": "walk",
+     "face": "neutral"
+    }
+   ],
+   "lines": [
+    {
+     "t": "People talked. Some stopped greeting the family after prayers."
+    }
+   ],
+   "mood": "dark"
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#8d8397",
+     "#1d2746"
+    ],
+    "ground": "#5e5058",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "chair",
+     "x": 520
+    },
+    {
+     "type": "door",
+     "x": 260
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      530
+     ],
+     "pose": "slump",
+     "face": "ashamed",
+     "y": 254,
+     "grip": [
+      0.6,
+      1
+     ]
+    },
+    {
+     "who": "u",
+     "x": [
+      800
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "At home, behind a locked gate, Jay promised me. And meant it.",
+     "v": "u"
+    },
+    {
+     "t": "But stopping made Jay ill, and the craving came back.",
+     "v": "u"
+    },
+    {
+     "t": "People told me. I said, no, not my Jay.",
+     "v": "u"
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0.1,
+    0.35
+   ]
+  },
+  {
+   "bg": {
+    "kind": "flatmountain",
+    "sky": [
+     "#7db7d8",
+     "#f4ecd6"
+    ],
+    "ground": "#a7b58a",
+    "far": "#74849c"
+   },
+   "props": [
+    {
+     "type": "clinic",
+     "x": 880,
+     "text": "Clinic"
+    },
+    {
+     "type": "tree",
+     "x": 150
+    }
+   ],
+   "actors": [
+    {
+     "who": "u",
+     "x": [
+      420
+     ],
+     "pose": "stand",
+     "face": "neutral"
+    },
+    {
+     "who": "k",
+     "x": [
+      540
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "grip": [
+      0.5,
+      0.1
+     ]
+    },
+    {
+     "who": "c",
+     "x": [
+      700
+     ],
+     "pose": "talk",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "It was Jay's aunty who walked with Jay to the clinic."
+    },
+    {
+     "t": "You're not in trouble here. This is an illness, and we can treat it.",
+     "v": "c"
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#e6d3b8",
+     "#9fc8df"
+    ],
+    "ground": "#a98360"
+   },
+   "props": [
+    {
+     "type": "chair",
+     "x": 420
+    },
+    {
+     "type": "chair",
+     "x": 640
+    },
+    {
+     "type": "chair",
+     "x": 860
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      430
+     ],
+     "pose": "sitTalk",
+     "face": "neutral",
+     "y": 254
+    },
+    {
+     "who": "g",
+     "x": [
+      650
+     ],
+     "pose": "sit",
+     "face": "neutral",
+     "y": 254
+    },
+    {
+     "who": "c",
+     "x": [
+      870
+     ],
+     "pose": "sit",
+     "face": "happy",
+     "y": 254,
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "There was a doctor's care first, then months of counselling. It was slow. Jay slipped, and went back again."
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "flatmountain",
+    "sky": [
+     "#f0a35e",
+     "#fbe6c0"
+    ],
+    "ground": "#8fae6a",
+    "far": "#7a86a3",
+    "sun": [
+     1090,
+     560
+    ]
+   },
+   "props": [
+    {
+     "type": "goal",
+     "x": 960
+    },
+    {
+     "type": "stillball",
+     "x": 640
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      520
+     ],
+     "pose": "talk",
+     "face": "happy"
+    },
+    {
+     "who": "f",
+     "x": [
+      760
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "g",
+     "x": [
+      870
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "left": true
+    },
+    {
+     "who": "t",
+     "x": [
+      330
+     ],
+     "pose": "stand",
+     "face": "happy"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Ask for help at the start. Don't wait until the end, like I did.",
+     "v": "k"
+    }
+   ],
+   "mood": "warm",
+   "zoom": [
+    1,
+    1.1
+   ]
+  }
+ ],
+ "outro": "What hasn't Jay told us? Talk to an adult you trust.",
+ "outro_en": "What hasn't Jay told us? Talk to an adult you trust.",
+ "voices": {
+  "n": "Tessa",
+  "k": "Tessa",
+  "u": "Tessa",
+  "c": "Tessa"
+ },
+ "pitch": {
+  "k": 1.12,
+  "u": 0.88,
+  "c": 1.06
+ },
+ "pace": {
+  "u": 0.9
+ }
+}

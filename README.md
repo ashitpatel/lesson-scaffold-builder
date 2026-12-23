@@ -176,12 +176,19 @@ python3 -m lsb.run my-lesson.md --ref "Unit 3 - Fractions" --grade-band Middle -
 ```bash
 python3 -m lsb.run my-lesson.md --ref "Unit 3 - Fractions" --grade-band Middle
 ```
-Or install the package, which provides the `lsb-run`, `lsb-validate`, `lsb-render`, `lsb-regress` and `lsb-refine` commands:
+Or install the package, which provides the `lsb-run`, `lsb-validate`, `lsb-render`, `lsb-regress`, `lsb-refine` and `lsb-film` commands:
 ```bash
 python3 -m pip install git+https://github.com/ashitpatel/lesson-scaffold-builder.git
 lsb-run my-lesson.md --ref "Unit 3 - Fractions" --grade-band Middle
 ```
-A live run uses `claude-opus-5-5` through your **Claude Code login** (no API key needed), `muse-spark` through your **Muse login** with `--backend muse`, the Anthropic API with `--backend api`, or Google's Gemini with `--backend gemini` and a free key. Everything is saved under `runs/<timestamp>/`: open `cards.html` for the teacher cards and `summary.json` for the source flags and what each stage did. Run on a terminal and it asks which frameworks to run, how to handle locale-specific content (generalize, keep, or generalize-then-relocalize to your `--locale` with per-item review, plus an opt-in round of suggested locale details to add), which language the source lesson is in (translated to English first, English by default) and which language the final cards should use (translated last, English by default), which Stanford-translated method families may apply plus a tech/time inventory ([details](docs/methodologies.md), all off by default), then about the modules (one MLS or several, dimensions, timeframe) and each stage's limits (cards, cards per unit, added step), with suggestions drawn from your source; `--yes` takes every default without asking, and `--answers FILE` supplies those answers from JSON so sweeps don't stop. Afterwards, `lsb-refine` revises a finished run's wording turn by turn — missing resources, less time — with each turn structure-checked and re-reviewed. Locale handling may be incorrect or incomplete: review the locale settings thoroughly, with the rest of the output, to make sure the material is culturally and educationally appropriate and complete before classroom use.
+A live run uses `claude-opus-5-5` through your **Claude Code login** (no API key needed), `muse-spark` through your **Muse login** with `--backend muse`, the Anthropic API with `--backend api`, or Google's Gemini with `--backend gemini` and a free key. Everything is saved under `runs/<timestamp>/`: open `cards.html` for the teacher cards and `summary.json` for the source flags and what each stage did. Run on a terminal and it asks which frameworks to run, how to handle locale-specific content (generalize, keep, or generalize-then-relocalize to your `--locale` with per-item review, matching like for like or, opt-in, by the job each item does in the lesson, plus an opt-in round of suggested locale details to add), which language the source lesson is in (translated to English first, English by default) and which language the final cards should use (translated last, English by default), which Stanford-translated method families may apply plus a tech/time inventory ([details](docs/methodologies.md), all off by default), then about the modules (one MLS or several, dimensions, timeframe) and each stage's limits (cards, cards per unit, added step), with suggestions drawn from your source; `--yes` takes every default without asking, and `--answers FILE` supplies those answers from JSON so sweeps don't stop. Afterwards, `lsb-refine` revises a finished run's wording turn by turn — missing resources, less time — with each turn structure-checked and re-reviewed. Locale handling may be incorrect or incomplete: review the locale settings thoroughly, with the rest of the output, to make sure the material is culturally and educationally appropriate and complete before classroom use.
+
+**Want a short cartoon to go with the lesson?** `lsb-film` writes a script in which it is always clear who is speaking, and checks one you wrote yourself ([how](docs/technical.md#film-scripts)).
+
+**Is there a question you want left unanswered?** Write it on its own line in the lesson. The cards then ask it without answering it or hinting at an answer, and the reviewer has to rule on it before the lesson can pass ([example](docs/walkthroughs/14-punjab-film-stronger/)):
+```
+[Leave open: Why did he want to try it?]
+```
 
 ### 2b. No terminal? Run the full pipeline in the browser (free, needs a key)
 If you want no key at all, use [Try it now](#try-it-now) instead: it runs the method as a chat in Google AI Mode with no key and no account, but without the code-checked limits and review. To run the real pipeline free in the browser you need a Google account and a free key. Start at [Google AI](https://google.com/ai), then:
@@ -301,6 +308,15 @@ Four further walkthroughs are single-lesson live runs on the Muse backend rather
 | [ATREE S.N.A.I.L. water mapping, Grade 6 environmental studies](docs/walkthroughs/12-snail-water-source-mapping/) | PASS | 3 | 13 | 438,089 / 75,287 | CL-02, EB-01, EB-03, EB-04 |
 | [ATREE S.N.A.I.L. pond management, Grade 9 environmental studies](docs/walkthroughs/13-snail-pond-management/) | PASS | 4 | 18 | 616,068 / 99,924 | CL-02, EB-01, EB-04 |
 
+Two more are single-lesson runs on `claude-opus-5-5`, built round documentaries from a drug-prevention programme in Punjab, India. Each was then localized for three places by the job each detail does. The first [keeps the real family's story](docs/walkthroughs/14-punjab-film-stronger/), with a guide to showing the original film and a reading for classes with no screen, and changes only what students do next. The second [moves the whole story](docs/walkthroughs/15-punjab-film-grownup/localizations.md) to each new place. Both have a short cartoon for each place (fictional characters, no real footage). The AI model also played the teachers, and nobody local has reviewed the results:
+
+| Case (subject) | Result | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|
+| ["What Hasn't He Told Us?": Madurai, Seoul, Cape Town](docs/walkthroughs/14-punjab-film-stronger/) | PASS | 1 | 7 | 98,548 / 29,745 | None (all abstained) |
+| ["They Looked Like They Were Living": Recife, West Virginia, Guadalajara](docs/walkthroughs/15-punjab-film-grownup/) | PASS | 1 | 10 | 135,650 / 43,392 | EB-04 |
+
+The first also shows the `[Leave open: …]` mark at work. Those counts are for the shared generic lesson; each localized version took 3 to 6 more calls.
+
 What the sweep shows:
 - **Eight of nine runs needed the repair round.** The review after each optimisation stage catches what the decompose review missed: problems in steps no stage changed (a lake-shore assumption in Kenya, chart paper in Bangladesh, a ranked list that was never ranked in Ghana). One repair round fixed them; hydrology and Vietnam needed a second. Mexico is the exception: it passed its stage reviews clean and needed no repair.
 - **Participatory budgeting abstains where it should.** It stayed out of every reading, science and literature unit (Bangladesh, Kenya, Vietnam, ecosystems, hydrology) and applied only where the unit held a real trade-off or decision: the garden vote in Peru, the mock vote in Ghana, the decision cycle in civics.
@@ -333,7 +349,7 @@ lesson-scaffold-builder/
 ├── docs/                        READ FIRST if you're new
 │   ├── README.md                index
 │   ├── ux/                      who uses it, the end-to-end journey, decision points
-│   ├── walkthroughs/            thirteen folders: walkthrough + source + decision trace + final cards each
+│   ├── walkthroughs/            fifteen folders: walkthrough + source + decision trace + final cards each
 │   ├── technical.md             every check, flag, output file and exit code
 │   ├── regeneration-prompts.md  prompts to rebuild this project with an AI coding agent
 │   └── assets/                  social preview image + its HTML source
@@ -370,6 +386,7 @@ lesson-scaffold-builder/
 │   ├── kickoff.md               the first message; also behind the ChatGPT and Claude links
 │   └── full-prompt.md           instructions, every card, the 21 checks and the card layout
 ├── scripts/build.py             regenerates dist/, the README links and blog/_data/try_links.yml
+├── scripts/film/                draws the animated films in walkthroughs 14 and 15 (Mac only)
 └── blog/                        Jekyll blog series (published to GitHub Pages)
 ```
 

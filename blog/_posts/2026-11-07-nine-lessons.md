@@ -6,7 +6,7 @@ series: scaffold
 date: 2026-11-07 00:04:00 +0000
 ---
 
-*Part 5 of 9 in a series on [Lesson Scaffold Builder](https://github.com/ashitpatel/lesson-scaffold-builder).*
+*Part 5 of 10 in a series on [Lesson Scaffold Builder](https://github.com/ashitpatel/lesson-scaffold-builder).*
 
 The [last post]({{ site.baseurl }}/what-it-adds/) described the twenty-one methods. This one shows them at work. The project keeps [thirteen walkthroughs](https://github.com/ashitpatel/lesson-scaffold-builder/tree/main/docs/walkthroughs), each with the full source lesson, the decision trace, the final cards, and three relocalized variants of those cards. Every walkthrough below passed its run. None has been reviewed by a teacher yet.
 
@@ -27,6 +27,8 @@ The [last post]({{ site.baseurl }}/what-it-adds/) described the twenty-one metho
 | [11](https://github.com/ashitpatel/lesson-scaffold-builder/tree/main/docs/walkthroughs/11-philippines-how-plants-grow) | Philippines, Grade 5 science: How Plants Grow | 4 units, 9 weeks |
 | [12](https://github.com/ashitpatel/lesson-scaffold-builder/tree/main/docs/walkthroughs/12-snail-water-source-mapping) | ATREE S.N.A.I.L., Grade 6 environmental studies: Water Source Mapping | 3 units, 7 weeks |
 | [13](https://github.com/ashitpatel/lesson-scaffold-builder/tree/main/docs/walkthroughs/13-snail-pond-management) | ATREE S.N.A.I.L., Grade 9 environmental studies: Pond Management | 4 units, 10 weeks |
+
+Two later walkthroughs start from documentary films; [part 10]({{ site.baseurl }}/from-film-to-lesson/) covers those.
 
 Two deep dives, before and after.
 

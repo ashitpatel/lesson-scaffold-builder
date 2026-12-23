@@ -1,0 +1,655 @@
+{
+ "title": "지호가 말하지 않은 것",
+ "title_en": "What Hasn't Jiho Told Us?",
+ "badge": "애니메이션 이야기 · 가상의 인물",
+ "rate": 175,
+ "intro": "이것은 지어낸 이야기입니다. 실제 인물은 나오지 않습니다.",
+ "intro_en": "This is a made-up story. Nobody in it is a real person.",
+ "cast": {
+  "k": {
+   "skin": "#e7bd97",
+   "hair": "#1c1817",
+   "style": "parted",
+   "top": "#dfe4ea",
+   "legs": "#2b3342",
+   "name": "지호",
+   "name_en": "Jiho"
+  },
+  "s": {
+   "skin": "#e7bd97",
+   "hair": "#1c1817",
+   "style": "short",
+   "top": "#3f6fb5",
+   "legs": "#34383f",
+   "size": 1.08
+  },
+  "f": {
+   "skin": "#eec6a6",
+   "hair": "#1c1817",
+   "style": "long",
+   "top": "#dfe4ea",
+   "legs": "#2b3342"
+  },
+  "g": {
+   "skin": "#e7bd97",
+   "hair": "#4a3022",
+   "style": "cap",
+   "top": "#5b9a72",
+   "legs": "#34383f",
+   "size": 1.05
+  },
+  "m": {
+   "skin": "#eec6a6",
+   "hair": "#1c1817",
+   "style": "bun",
+   "top": "#b06a7a",
+   "legs": "#4a4f58",
+   "name": "엄마",
+   "name_en": "Mother"
+  },
+  "w": {
+   "skin": "#e7bd97",
+   "hair": "#1c1817",
+   "style": "long",
+   "top": "#e0b13c",
+   "legs": "#4a4f58",
+   "glasses": true,
+   "name": "Wee 클래스 상담 선생님",
+   "name_en": "Wee class counsellor"
+  },
+  "d": {
+   "skin": "#e7bd97",
+   "hair": "#1c1817",
+   "style": "short",
+   "top": "#f4f7f7",
+   "legs": "#5a7f93",
+   "glasses": true
+  }
+ },
+ "scenes": [
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#e6d3b8",
+     "#9fc8df"
+    ],
+    "ground": "#a98360"
+   },
+   "props": [
+    {
+     "type": "desk",
+     "x": 760
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      600
+     ],
+     "pose": "stand",
+     "face": "happy"
+    },
+    {
+     "who": "f",
+     "x": [
+      420
+     ],
+     "pose": "cheer",
+     "face": "happy"
+    }
+   ],
+   "lines": [
+    {
+     "t": "지호는 성적이 좋은 학생입니다. 모두가 지호에게 기대를 겁니다.",
+     "en": "Jiho is a top student. Everybody expects a lot of him."
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "bg": {
+    "kind": "towers",
+    "sky": [
+     "#9fcbe3",
+     "#f3ead8"
+    ],
+    "ground": "#a9a79f",
+    "far": "#8b9bb0"
+   },
+   "props": [
+    {
+     "type": "tree",
+     "x": 1140
+    },
+    {
+     "type": "bench",
+     "x": 640
+    }
+   ],
+   "actors": [
+    {
+     "who": "s",
+     "x": [
+      560
+     ],
+     "pose": "talk",
+     "face": "happy"
+    },
+    {
+     "who": "k",
+     "x": [
+      730
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "지호가 가장 닮고 싶은 사람은 이름난 대학에 들어간 사촌 형입니다.",
+     "en": "The person he most wants to be like is his older cousin, who got into a famous university."
+    }
+   ],
+   "mood": "warm",
+   "zoom": [
+    1,
+    1.12
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#8d8397",
+     "#1d2746"
+    ],
+    "ground": "#5e5058",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "frame",
+     "x": 800,
+     "y": 300,
+     "color": "#e7bd97"
+    },
+    {
+     "type": "sofa",
+     "x": 420
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      420
+     ],
+     "pose": "slump",
+     "face": "cry",
+     "y": 262
+    }
+   ],
+   "lines": [
+    {
+     "t": "형은 남이 처방받은 약을 공부 약이라며 먹었습니다. 그 약 때문에 심장이 멈췄습니다. 사고였습니다.",
+     "en": "His cousin took someone else's prescription, calling it a study pill. It stopped his heart. It was an accident."
+    },
+    {
+     "t": "지호는 혼자 울었습니다. 아무에게도 말하지 않았습니다.",
+     "en": "Jiho cried alone. He told nobody."
+    }
+   ],
+   "mood": "dark",
+   "zoom": [
+    1,
+    1.15
+   ]
+  },
+  {
+   "bg": {
+    "kind": "towers",
+    "sky": [
+     "#141a33",
+     "#3a3f6b"
+    ],
+    "ground": "#50545e",
+    "far": "#232a47",
+    "night": true,
+    "sun": [
+     1090,
+     620
+    ]
+   },
+   "props": [
+    {
+     "type": "busstop",
+     "x": 1000
+    },
+    {
+     "type": "lamp",
+     "x": 300
+    },
+    {
+     "type": "wisp",
+     "x": 665,
+     "y": 380
+    }
+   ],
+   "actors": [
+    {
+     "who": "g",
+     "x": [
+      560
+     ],
+     "pose": "offer",
+     "face": "neutral"
+    },
+    {
+     "who": "k",
+     "x": [
+      760
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "left": true,
+     "grip": [
+      0,
+      0.25
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "밤 열 시, 학원이 끝나고 버스 타러 가는 길이었습니다.",
+     "en": "It was ten at night, on the walk to the bus after hagwon."
+    },
+    {
+     "t": "아무도 이러면 안 된다고 했던 지호가, 그 약을 먹었습니다.",
+     "en": "Jiho had said nobody should do this. Then he took it too."
+    },
+    {
+     "t": "난 조절할 수 있어.",
+     "en": "I can control it.",
+     "v": "k"
+    },
+    {
+     "t": "왜 먹었는지는 아무에게도 말하지 않았습니다.",
+     "en": "He told nobody why."
+    }
+   ],
+   "mood": "dark",
+   "zoom": [
+    1,
+    1.15
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#e6d3b8",
+     "#9fc8df"
+    ],
+    "ground": "#a98360"
+   },
+   "props": [
+    {
+     "type": "desk",
+     "x": 760
+    },
+    {
+     "type": "watch",
+     "x": 220,
+     "s": 1.5,
+     "y": 360
+    },
+    {
+     "type": "phone",
+     "x": 290,
+     "s": 1.5,
+     "y": 355
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      600
+     ],
+     "pose": "slump",
+     "face": "sad",
+     "y": 254,
+     "grip": [
+      0.4,
+      1
+     ]
+    },
+    {
+     "who": "f",
+     "x": [
+      430
+     ],
+     "pose": "stand",
+     "face": "worried"
+    }
+   ],
+   "lines": [
+    {
+     "t": "두 해가 지나자 수업 시간에 깨어 있기도 힘들었습니다. 시계를 팔고, 휴대폰도 팔았습니다.",
+     "en": "Within two years he could hardly stay awake in class. He sold his watch, then his phone."
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#8d8397",
+     "#1d2746"
+    ],
+    "ground": "#5e5058",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "table",
+     "x": 760
+    }
+   ],
+   "actors": [
+    {
+     "who": "m",
+     "x": [
+      700
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "left": true
+    },
+    {
+     "who": "k",
+     "x": [
+      400
+     ],
+     "pose": "stand",
+     "face": "ashamed",
+     "grip": [
+      0.8
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "가족은 남의 눈이 두려워 아무에게도 알리지 않았습니다. 친척들도 더는 부르지 않았습니다.",
+     "en": "His family feared what people would think, and told no one. Relatives stopped inviting him."
+    }
+   ],
+   "mood": "dark"
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#8d8397",
+     "#1d2746"
+    ],
+    "ground": "#5e5058",
+    "night": true
+   },
+   "props": [
+    {
+     "type": "chair",
+     "x": 520
+    },
+    {
+     "type": "door",
+     "x": 260
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      530
+     ],
+     "pose": "slump",
+     "face": "ashamed",
+     "y": 254,
+     "grip": [
+      0.6,
+      1
+     ]
+    },
+    {
+     "who": "m",
+     "x": [
+      800
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "지호는 끊겠다고 약속했어요. 진심이었어요. 그런데 몸이 아팠고, 다시 약 생각이 났어요.",
+     "en": "He promised to stop, and he meant it. But he felt ill, and the craving came back.",
+     "v": "m"
+    },
+    {
+     "t": "어릴 때는 늘 제 곁에 있던 아이예요. 우리 애는 아니라고 했어요.",
+     "en": "When he was small he was always by my side. I said, not my son.",
+     "v": "m"
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0.1,
+    0.35
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#e6d3b8",
+     "#9fc8df"
+    ],
+    "ground": "#a98360"
+   },
+   "props": [
+    {
+     "type": "chair",
+     "x": 440
+    },
+    {
+     "type": "chair",
+     "x": 760
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      450
+     ],
+     "pose": "sit",
+     "face": "ashamed",
+     "y": 254,
+     "grip": [
+      0.6,
+      0.35
+     ]
+    },
+    {
+     "who": "w",
+     "x": [
+      770
+     ],
+     "pose": "sitTalk",
+     "face": "happy",
+     "y": 254,
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "지호는 학교 위클래스 상담 선생님을 찾아갔습니다.",
+     "en": "Jiho went to see the Wee class counsellor at school."
+    },
+    {
+     "t": "잘 왔어. 네 잘못을 따지려는 게 아니야. 같이 도움을 찾아보자.",
+     "en": "I'm glad you came. This isn't about blame. Let's find help together.",
+     "v": "w"
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "towers",
+    "sky": [
+     "#9fcbe3",
+     "#f3ead8"
+    ],
+    "ground": "#a9a79f",
+    "far": "#8b9bb0"
+   },
+   "props": [
+    {
+     "type": "clinic",
+     "x": 900,
+     "text": "치료 센터"
+    },
+    {
+     "type": "tree",
+     "x": 150
+    }
+   ],
+   "actors": [
+    {
+     "who": "m",
+     "x": [
+      420
+     ],
+     "pose": "stand",
+     "face": "neutral"
+    },
+    {
+     "who": "k",
+     "x": [
+      540
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "grip": [
+      0.35,
+      0
+     ]
+    },
+    {
+     "who": "d",
+     "x": [
+      670
+     ],
+     "pose": "talk",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "어머니가 치료 센터를 찾았습니다. 의사의 치료를 받고, 몇 달 동안 상담을 이어 갔습니다.",
+     "en": "His mother found a treatment centre. A doctor treated him, and counselling went on for months."
+    },
+    {
+     "t": "중간에 넘어지기도 했지만, 다시 시작했습니다.",
+     "en": "He slipped on the way, and started again."
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "towers",
+    "sky": [
+     "#9fcbe3",
+     "#f3ead8"
+    ],
+    "ground": "#a9a79f",
+    "far": "#8b9bb0"
+   },
+   "props": [
+    {
+     "type": "tree",
+     "x": 1140
+    },
+    {
+     "type": "bench",
+     "x": 640
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      540
+     ],
+     "pose": "talk",
+     "face": "happy"
+    },
+    {
+     "who": "f",
+     "x": [
+      740
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "w",
+     "x": [
+      330
+     ],
+     "pose": "stand",
+     "face": "happy"
+    }
+   ],
+   "lines": [
+    {
+     "t": "끝이 아니라, 처음에 도움을 청하세요.",
+     "en": "Ask for help at the start, not at the end.",
+     "v": "k"
+    }
+   ],
+   "mood": "warm",
+   "zoom": [
+    1,
+    1.1
+   ]
+  }
+ ],
+ "outro": "지호가 말하지 않은 것은 무엇일까요? 믿을 수 있는 어른에게 이야기하세요.",
+ "outro_en": "What hasn't Jiho told us? Talk to an adult you trust.",
+ "voices": {
+  "n": "Yuna",
+  "k": "Yuna",
+  "m": "Yuna",
+  "w": "Yuna"
+ },
+ "pitch": {
+  "k": 0.68,
+  "m": 0.9,
+  "w": 1.1
+ },
+ "pace": {
+  "m": 0.9
+ }
+}

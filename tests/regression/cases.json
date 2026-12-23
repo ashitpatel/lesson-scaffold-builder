@@ -264,6 +264,42 @@
           "management"
         ]
       }
+    },
+    {
+      "name": "punjab-film-stronger",
+      "source": "tests/fixtures/punjab-film-stronger-source.md",
+      "ref": "Film Lesson 1 - What Hasn't He Told Us?",
+      "grade_band": "High",
+      "expect": {
+        "status": "pass",
+        "max_units": 4,
+        "forbidden": [
+          "Punjab",
+          "chitta",
+          "nasha mukti"
+        ],
+        "required": [
+          "know"
+        ]
+      }
+    },
+    {
+      "name": "punjab-film-grownup",
+      "source": "tests/fixtures/punjab-film-grownup-source.md",
+      "ref": "Film Lesson 2 - They Looked Like They Were Living",
+      "grade_band": "High",
+      "expect": {
+        "status": "pass",
+        "max_units": 4,
+        "forbidden": [
+          "Punjab",
+          "chitta",
+          "nasha mukti"
+        ],
+        "required": [
+          "refuse"
+        ]
+      }
     }
   ]
 }

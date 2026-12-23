@@ -1,5 +1,6 @@
 """Locale handling: log/proposal checks, review, apply, keep-mode plumbing."""
 
+import json
 import unittest
 
 from lsb import ask
@@ -147,6 +148,184 @@ class Review(unittest.TestCase):
         self.assertEqual(ask.DefaultPrompter().ask(choices[0]), "Kisumu market")
 
 
+class RoleMap(unittest.TestCase):
+    NOTES = "Students say the older   Tuition friends offer it first."
+
+    def role_map(self, topic=None, **option):
+        o = {"proposed": "a tuition friend", "basis": "user_notes",
+             "quote": "older tuition friends", "reason": "same trust", **option}
+        return {"sensitive_topic": topic, "mappings": [
+            {"id": 0, "replaces": log()[0]["generic"],
+             "function": "A trusted older peer makes the offer.", "options": [o]}]}
+
+    def test_check_accepts_good_and_empty(self):
+        self.assertEqual(loc.check_role_map(self.role_map(), 3), [])
+        self.assertEqual(loc.check_role_map({"sensitive_topic": "drugs", "mappings": []}, 3), [])
+
+    def test_check_rejects_bad_shapes(self):
+        no_topic = self.role_map()
+        del no_topic["sensitive_topic"]
+        no_function = self.role_map()
+        no_function["mappings"][0]["function"] = " "
+        repeated = self.role_map()
+        repeated["mappings"] *= 2
+        too_many = self.role_map()
+        too_many["mappings"][0]["options"] *= loc.MAX_ROLE_OPTIONS + 1
+        none = self.role_map()
+        none["mappings"][0]["options"] = []
+        for bad in ({}, no_topic, no_function, repeated, too_many, none,
+                    self.role_map(topic=" "), self.role_map(topic=False),
+                    self.role_map(proposed=" "), self.role_map(basis="research")):
+            with self.subTest(bad=bad):
+                self.assertTrue(loc.check_role_map(bad, 3))
+        self.assertTrue(loc.check_role_map(self.role_map(), 0))
+
+    def test_quote_must_be_in_the_notes(self):
+        (m,), notes = loc.settle_role_map(self.role_map(), log(), self.NOTES)
+        self.assertEqual((m["options"][0]["basis"], notes), ("user_notes", []))
+        for quote in ("cousins offer it", None, "", "it"):
+            with self.subTest(quote=quote):
+                (m,), notes = loc.settle_role_map(self.role_map(quote=quote), log(), self.NOTES)
+                self.assertEqual(m["options"][0]["basis"], "ai_guess")
+                self.assertIsNone(m["options"][0]["quote"])
+                self.assertTrue(any("relabelled" in n for n in notes), notes)
+
+    def test_sensitive_topic_needs_locale_notes(self):
+        mappings, notes = loc.settle_role_map(self.role_map("drugs"), log(), "  ")
+        self.assertEqual(mappings, [])
+        self.assertTrue(any("withheld" in n for n in notes), notes)
+        mappings, _ = loc.settle_role_map(self.role_map("drugs"), log(), self.NOTES)
+        self.assertEqual(len(mappings), 1)
+
+    def test_dropped_items_are_not_mapped_back_in(self):
+        rm = self.role_map()
+        rm["mappings"][0]["id"] = 2
+        mappings, notes = loc.settle_role_map(rm, log(), self.NOTES)
+        self.assertEqual(mappings, [])
+        self.assertTrue(any("not mapped" in n for n in notes), notes)
+
+    def test_a_mapping_whose_id_slipped_is_dropped(self):
+        for replaces in (log()[1]["generic"], None):
+            rm = self.role_map()
+            rm["mappings"][0]["replaces"] = replaces
+            mappings, notes = loc.settle_role_map(rm, log(), self.NOTES)
+            self.assertEqual(mappings, [])
+            self.assertTrue(any("written for" in n for n in notes), notes)
+
+    def test_an_ai_guess_is_shown_but_never_the_default(self):
+        rm = self.role_map(basis="ai_guess", quote=None)
+        mappings, _ = loc.settle_role_map(rm, log(), "")
+        (c,) = loc.role_choices(mappings, log())
+        self.assertEqual((c.key, c.default), ("locale_0", ""))
+        self.assertIn("AI guess", c.options[0][2])
+        self.assertIn("A trusted older peer", c.context)
+
+        rm["mappings"][0]["options"] += self.role_map(proposed="a cousin")["mappings"][0]["options"]
+        mappings, _ = loc.settle_role_map(rm, log(), self.NOTES)
+        (c,) = loc.role_choices(mappings, log())
+        self.assertEqual(c.default, "a cousin")
+        self.assertEqual([o[0] for o in c.options], ["a tuition friend", "a cousin", ""])
+
+
+class Situations(unittest.TestCase):
+    NOTES = "The pressure here is exams, not sport."
+
+    def seq(self):
+        return {"mls_units": [{"mls_id": "U1", "tasks": [
+            {"step": 1, "action": "A basketball player looks up to a cousin. The player tries a drug."},
+            {"step": 2, "action": "After evening practice, a teammate makes an offer."}]}]}
+
+    def role_map(self, topic=None, **option):
+        o = {"proposed": "exams replace sport", "basis": "user_notes", "quote": "pressure here is exams",
+             "edits": [{"find": "basketball player", "replace": "top student"}, {"find": "The player", "replace": "The student"},
+                       {"find": "evening practice", "replace": "evening class"}, {"find": "teammate", "replace": "classmate"}], **option}
+        return {"sensitive_topic": topic, "mappings": [],
+                "situations": [{"now": "sport", "function": "carries the pressure", "options": [o]}]}
+
+    def test_a_malformed_option_is_dropped_alone(self):
+        good = self.role_map()["situations"][0]
+        for bad in (self.role_map(edits=[]), self.role_map(edits=[{"find": "x", "replace": " "}]),
+                    self.role_map(proposed=""), self.role_map(basis="x"), {"situations": ["x"]},
+                    {"situations": [{"now": "n", "options": good["options"]}]}):
+            with self.subTest(bad=bad):
+                self.assertEqual(loc.check_role_map({**self.role_map(), **bad}, 0), [])
+                found, notes = loc.settle_situations({**bad, "situations": bad["situations"][:1] + [good]},
+                                                     self.NOTES, self.seq())
+                self.assertEqual([s["id"] for s in found], [1])
+                self.assertTrue(notes)
+        twice = {**good, "options": good["options"] * 2}
+        self.assertEqual(len(loc.settle_situations({"situations": [twice]}, self.NOTES, self.seq())[0][0]["options"]), 1)
+        self.assertEqual(loc.settle_situations({"situations": None}, self.NOTES, self.seq())[0], [])
+        many = {"situations": [good] * (loc.MAX_SITUATIONS + 1)}
+        self.assertEqual(len(loc.settle_situations(many, self.NOTES, self.seq())[0]), loc.MAX_SITUATIONS)
+
+    def test_edits_apply_together_without_touching_the_input(self):
+        before = self.seq()
+        fallback = [{"assumes": "evening practice happens", "if_not": "skip"}]
+        out, out_a, missing = loc.apply_edits(before, self.role_map()["situations"][0]["options"][0]["edits"], fallback)
+        text = " ".join(t["action"] for t in out["mls_units"][0]["tasks"])
+        self.assertEqual(text, "A top student looks up to a cousin. The student tries a drug. "
+                               "After evening class, a classmate makes an offer.")
+        self.assertEqual((out_a[0]["assumes"], missing), ("evening class happens", ""))
+        self.assertEqual(before, self.seq())
+
+    def test_goals_change_with_the_steps(self):
+        seq = {"macro_objective": "a first cigarette", "mls_units": [
+            {"title": "The cigarette", "macro_alignment": "how a cigarette led on", "tasks": [{"action": "a cigarette"}]}]}
+        for out in (loc.apply_edits(seq, [{"find": "cigarette", "replace": "vape"}])[0],
+                    loc.apply_locale(seq, [{"original": "bidi", "generic": "cigarette"}], {0: "vape"})[0]):
+            self.assertNotIn("cigarette", json.dumps(out))
+
+    def test_additions_join_cleanly(self):
+        for anchor, extra, want in (("Class 8", "(8º ano)", "In Class 8 (8º ano), he runs."),
+                                    ("Class 8", ", at school,", "In Class 8, at school, he runs."),
+                                    ("he", "often", "In Class 8, he often runs.")):
+            seq = {"mls_units": [{"mls_id": "U", "tasks": [{"step": 1, "action": "In Class 8, he runs."}]}]}
+            out, _ = loc.apply_additions(seq, [{"unit": "U", "step": 1, "anchor": anchor}], {0: extra})
+            self.assertEqual(out["mls_units"][0]["tasks"][0]["action"], want)
+
+    def test_one_edit_never_rewrites_another(self):
+        seq = {"mls_units": [{"tasks": [{"action": "team bus; bus"}]}]}
+        out, _, _ = loc.apply_edits(seq, [{"find": "bus", "replace": "van"}, {"find": "team bus", "replace": "school bus"}])
+        self.assertEqual(out["mls_units"][0]["tasks"][0]["action"], "school bus; van")
+
+    def test_a_missing_phrase_drops_the_whole_option(self):
+        rm = self.role_map()
+        rm["situations"][0]["options"][0]["edits"].append({"find": "hockey", "replace": "exam"})
+        found, notes = loc.settle_situations(rm, self.NOTES, self.seq())
+        self.assertEqual(found, [])
+        self.assertTrue(any("hockey" in n for n in notes), notes)
+
+    def test_default_needs_the_users_notes(self):
+        for notes, want in ((self.NOTES, "exams replace sport"), ("Nothing about that.", "")):
+            with self.subTest(notes=notes):
+                found, _ = loc.settle_situations(self.role_map(), notes, self.seq())
+                (c,) = loc.situation_choices(found)
+                self.assertEqual((c.key, c.default, c.free_text), ("locale_situation_0", want, False))
+                self.assertIn("'teammate' -> 'classmate'", c.context)
+
+    def test_contacts_the_user_did_not_give_are_dropped(self):
+        edits = [{"find": "basketball player", "replace": "caller to 1-800-555-0100"}]
+        for notes, kept in ((self.NOTES, 0), (self.NOTES + " Ring 1 800 555 0100.", 1)):
+            with self.subTest(notes=notes):
+                self.assertEqual(len(loc.settle_situations(self.role_map(edits=edits), notes, self.seq())[0]), kept)
+                mapped = {"sensitive_topic": None, "mappings": [{"id": 0, "replaces": "a local helpline", "function": "f", "options": [
+                    {"proposed": "the helpline (1-800-555-0100)", "basis": "ai_guess", "quote": None}]}]}
+                log = [{"original": "x", "generic": "a local helpline"}]
+                self.assertEqual(len(loc.settle_role_map(mapped, log, notes)[0]), kept)
+        for fine in ("grade 10", "in 2024", "8º ano", "www is a word"):
+            self.assertIsNone(loc._invented_contact([fine], ""))
+        self.assertEqual(loc._invented_contact(["see www.example.org"], ""), "www.example.org")
+
+    def test_an_article_the_card_already_holds_is_not_doubled(self):
+        for proposed, generic, want in (("a treatment programme", "de-addiction centre", "treatment programme"),
+                                        ("the clinic", "the helpline", "the clinic"), ("athlete", "player", "athlete")):
+            self.assertEqual(loc._article_fits(proposed, generic), want)
+
+    def test_sensitive_topic_needs_locale_notes(self):
+        self.assertEqual(loc.settle_situations(self.role_map("drugs"), "", self.seq())[0], [])
+
+
 class Translation(unittest.TestCase):
     def seq(self):
         return {"macro_objective": "Learn maps.", "global_context": {"grade_band": "Middle"},
@@ -285,6 +464,9 @@ class Plumbing(unittest.TestCase):
                          {"SOURCE_TEXT", "SEQUENCE_JSON"})
         self.assertEqual(set(run.prompt_placeholders("56-relocalize.md")),
                          {"LOCALE_LOG", "TARGET_LOCALE", "LOCALE_NOTES", "SEQUENCE_JSON"})
+        self.assertEqual(set(run.prompt_placeholders("56b-role-map.md")),
+                         {"SOURCE_TEXT", "LOCALE_LOG", "TARGET_LOCALE", "LOCALE_NOTES", "SEQUENCE_JSON",
+                          "ENVIRONMENT_ASSUMPTIONS", "STEP_ROOM"})
         self.assertEqual(set(run.prompt_placeholders("57-locale-add.md")),
                          {"SEQUENCE_JSON", "TARGET_LOCALE", "LOCALE_NOTES", "LOCALE_LOG"})
         self.assertEqual(set(run.prompt_placeholders("59-translate.md")),
@@ -301,6 +483,11 @@ class Plumbing(unittest.TestCase):
     def test_locale_notes_default_is_empty(self):
         self.assertEqual(ask.DefaultPrompter().ask(run._locale_notes_choice()), "")
         self.assertEqual(run._locale_choice().default, "generalize")
+
+    def test_locale_method_default_is_like_for_like(self):
+        choice = run._locale_method_choice()
+        self.assertEqual(ask.DefaultPrompter().ask(choice), "category")
+        self.assertEqual(tuple(v for v, _, _ in choice.options), loc.METHODS)
 
     def test_locale_additions_default_is_off(self):
         self.assertFalse(ask.DefaultPrompter().ask(run._locale_additions_choice()))

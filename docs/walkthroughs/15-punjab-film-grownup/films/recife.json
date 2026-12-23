@@ -1,0 +1,635 @@
+{
+ "title": "Parecia que eles viviam",
+ "title_en": "They Looked Like They Were Living",
+ "badge": "História animada · personagens fictícios",
+ "rate": 175,
+ "intro": "Esta é uma história inventada. Ninguém aqui é uma pessoa real.",
+ "intro_en": "This is a made-up story. Nobody in it is a real person.",
+ "cast": {
+  "k": {
+   "skin": "#b07a55",
+   "hair": "#1c1817",
+   "style": "curly",
+   "top": "#f0b429",
+   "legs": "#2f5f8a",
+   "size": 0.94,
+   "name": "Davi",
+   "name_en": "Davi"
+  },
+  "o": {
+   "skin": "#c99a72",
+   "hair": "#4a3022",
+   "style": "cap",
+   "top": "#e2574c",
+   "legs": "#2b2f36",
+   "size": 1.07,
+   "name": "Um dos mais velhos",
+   "name_en": "One of the older boys"
+  },
+  "q": {
+   "skin": "#8d5a3b",
+   "hair": "#1c1817",
+   "style": "short",
+   "top": "#3f9e8f",
+   "legs": "#34383f",
+   "size": 1.07
+  },
+  "i": {
+   "skin": "#b07a55",
+   "hair": "#1c1817",
+   "style": "long",
+   "top": "#8a5fb0",
+   "legs": "#34383f"
+  },
+  "v": {
+   "skin": "#8d5a3b",
+   "hair": "#cfcfcf",
+   "style": "bun",
+   "top": "#4f7fc0",
+   "legs": "#34495e",
+   "dress": true,
+   "glasses": true,
+   "size": 0.96
+  },
+  "d": {
+   "skin": "#7a4a2f",
+   "hair": "#1c1817",
+   "style": "bun",
+   "top": "#f4f7f7",
+   "legs": "#5a7f93"
+  },
+  "a": {
+   "skin": "#e7bd97",
+   "hair": "#4a3022",
+   "style": "parted",
+   "top": "#5b9a72",
+   "legs": "#34495e",
+   "size": 0.95
+  }
+ },
+ "scenes": [
+  {
+   "bg": {
+    "kind": "sea",
+    "sky": [
+     "#f08a5d",
+     "#ffd9a0"
+    ],
+    "ground": "#e5d2a4",
+    "far": "#3d8ea6",
+    "sun": [
+     300,
+     500
+    ]
+   },
+   "props": [
+    {
+     "type": "seawall",
+     "x": 640
+    },
+    {
+     "type": "speaker",
+     "x": 700,
+     "y": 330
+    }
+   ],
+   "actors": [
+    {
+     "who": "o",
+     "x": [
+      830
+     ],
+     "pose": "sitTalk",
+     "face": "happy",
+     "y": 326,
+     "left": true
+    },
+    {
+     "who": "q",
+     "x": [
+      960
+     ],
+     "pose": "sit",
+     "face": "happy",
+     "y": 326,
+     "left": true
+    },
+    {
+     "who": "k",
+     "x": [
+      180,
+      420
+     ],
+     "pose": "walk",
+     "face": "neutral"
+    }
+   ],
+   "lines": [
+    {
+     "t": "No fim da tarde, os mais velhos sentam na mureta da praia. Todo mundo cumprimenta.",
+     "en": "In the late afternoon the older ones sit on the sea wall. Everybody greets them."
+    },
+    {
+     "t": "Para Davi, eles têm marra. A vida dele parece sem graça.",
+     "en": "To Davi, they have marra, real style. His own life looks dull."
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "bg": {
+    "kind": "sea",
+    "sky": [
+     "#6fb7dc",
+     "#e9f3ee"
+    ],
+    "ground": "#e8d9b0",
+    "far": "#2f8fa8",
+    "sun": [
+     1080,
+     600
+    ]
+   },
+   "props": [
+    {
+     "type": "goal",
+     "x": 960
+    },
+    {
+     "type": "ball",
+     "x": 700
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      330,
+      640
+     ],
+     "pose": "run",
+     "face": "happy"
+    },
+    {
+     "who": "a",
+     "x": [
+      830
+     ],
+     "pose": "cheer",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "Davi é bom na escola e sonha em ser jogador de futebol.",
+     "en": "Davi does well at school and dreams of being a footballer."
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "bg": {
+    "kind": "sea",
+    "sky": [
+     "#f08a5d",
+     "#ffd9a0"
+    ],
+    "ground": "#e5d2a4",
+    "far": "#3d8ea6",
+    "sun": [
+     300,
+     500
+    ]
+   },
+   "props": [
+    {
+     "type": "seawall",
+     "x": 640
+    },
+    {
+     "type": "wisp",
+     "x": 640,
+     "y": 420
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      560
+     ],
+     "pose": "stand",
+     "face": "happy",
+     "grip": [
+      0,
+      0.2
+     ]
+    },
+    {
+     "who": "o",
+     "x": [
+      730
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "Ninguém obriga. No oitavo ano ele começa com o vape, porque se sente mais velho.",
+     "en": "Nobody forces him. In eighth grade he starts with a vape, because it makes him feel older."
+    },
+    {
+     "t": "É só um vape. Nem é droga.",
+     "en": "It's only a vape. It's not even a drug.",
+     "v": "k"
+    },
+    {
+     "t": "Depois vem a bebida, numa festa.",
+     "en": "Then comes alcohol, at a party."
+    }
+   ],
+   "zoom": [
+    1,
+    1.12
+   ]
+  },
+  {
+   "bg": {
+    "kind": "sea",
+    "sky": [
+     "#1c2348",
+     "#6a4a78"
+    ],
+    "ground": "#7a7068",
+    "far": "#23506a",
+    "night": true,
+    "sun": [
+     1050,
+     600
+    ]
+   },
+   "props": [
+    {
+     "type": "lamp",
+     "x": 280
+    },
+    {
+     "type": "wisp",
+     "x": 860,
+     "y": 400
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      480
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "grip": [
+      0.2,
+      0.35
+     ]
+    },
+    {
+     "who": "o",
+     "x": [
+      660
+     ],
+     "pose": "refuse",
+     "face": "worried",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "Quando ele pede loló, são os próprios mais velhos que avisam:",
+     "en": "When he asks for loló, it is the older boys themselves who warn him:"
+    },
+    {
+     "t": "Não começa. Parar dói demais.",
+     "en": "Don't start. Stopping hurts too much.",
+     "v": "o"
+    },
+    {
+     "t": "Comigo não vai acontecer.",
+     "en": "It won't happen to me.",
+     "v": "k"
+    }
+   ],
+   "mood": "dark",
+   "zoom": [
+    1,
+    1.12
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#8cc9e0",
+     "#f7ecd2"
+    ],
+    "ground": "#b9a58a",
+    "far": "#6fa3a0"
+   },
+   "props": [
+    {
+     "type": "fallenbike",
+     "x": 800
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      560
+     ],
+     "pose": "limp",
+     "face": "cry",
+     "grip": [
+      0.35,
+      0.6
+     ]
+    },
+    {
+     "who": "q",
+     "x": [
+      420
+     ],
+     "pose": "comfort",
+     "face": "worried"
+    }
+   ],
+   "lines": [
+    {
+     "t": "Um acidente de moto machuca a perna dele. Alguém diz que ele nunca mais vai jogar.",
+     "en": "A motorbike accident hurts his leg. Someone says he will never play again."
+    },
+    {
+     "t": "Ele sente que não sobrou nada, e usa mais.",
+     "en": "He feels nothing is left, and uses more."
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0,
+    0.3
+   ]
+  },
+  {
+   "bg": {
+    "kind": "houses",
+    "sky": [
+     "#8cc9e0",
+     "#f7ecd2"
+    ],
+    "ground": "#b9a58a",
+    "far": "#6fa3a0"
+   },
+   "props": [
+    {
+     "type": "clinic",
+     "x": 880,
+     "text": "CAPS"
+    },
+    {
+     "type": "palm",
+     "x": 150
+    }
+   ],
+   "actors": [
+    {
+     "who": "v",
+     "x": [
+      430
+     ],
+     "pose": "stand",
+     "face": "neutral"
+    },
+    {
+     "who": "k",
+     "x": [
+      550
+     ],
+     "pose": "stand",
+     "face": "neutral",
+     "grip": [
+      0.6,
+      0.1
+     ]
+    },
+    {
+     "who": "d",
+     "x": [
+      710
+     ],
+     "pose": "talk",
+     "face": "happy",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "A avó vai com ele ao CAPS. É público e é de graça. Em três meses, ele melhora muito.",
+     "en": "His grandmother goes with him to the CAPS. It is public, and free. In three months he is doing well."
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "sea",
+    "sky": [
+     "#1c2348",
+     "#6a4a78"
+    ],
+    "ground": "#7a7068",
+    "far": "#23506a",
+    "night": true,
+    "sun": [
+     1050,
+     600
+    ]
+   },
+   "props": [
+    {
+     "type": "seawall",
+     "x": 640
+    },
+    {
+     "type": "wisp",
+     "x": 700,
+     "y": 400
+    }
+   ],
+   "actors": [
+    {
+     "who": "o",
+     "x": [
+      780
+     ],
+     "pose": "offer",
+     "face": "happy",
+     "left": true
+    },
+    {
+     "who": "k",
+     "x": [
+      600
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "grip": [
+      0.1,
+      0.8
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "t": "Duas semanas depois, um velho amigo da mureta aparece. E ele começa de novo.",
+     "en": "Two weeks later an old friend from the wall turns up. And he starts again."
+    },
+    {
+     "t": "Isso acontece mais de uma vez.",
+     "en": "This happens more than once."
+    }
+   ],
+   "mood": "dark",
+   "shade": [
+    0.05,
+    0.3
+   ]
+  },
+  {
+   "bg": {
+    "kind": "room",
+    "sky": [
+     "#e6d3b8",
+     "#9fc8df"
+    ],
+    "ground": "#a98360"
+   },
+   "props": [
+    {
+     "type": "table",
+     "x": 640
+    }
+   ],
+   "actors": [
+    {
+     "who": "v",
+     "x": [
+      440
+     ],
+     "pose": "comfort",
+     "face": "neutral"
+    },
+    {
+     "who": "k",
+     "x": [
+      570
+     ],
+     "pose": "stand",
+     "face": "ashamed",
+     "grip": [
+      0.6,
+      0.3
+     ]
+    },
+    {
+     "who": "i",
+     "x": [
+      800
+     ],
+     "pose": "stand",
+     "face": "worried",
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "A avó e a irmã não desistem dele.",
+     "en": "His grandmother and his sister do not give up on him."
+    }
+   ]
+  },
+  {
+   "bg": {
+    "kind": "sea",
+    "sky": [
+     "#6fb7dc",
+     "#e9f3ee"
+    ],
+    "ground": "#e8d9b0",
+    "far": "#2f8fa8",
+    "sun": [
+     1080,
+     600
+    ]
+   },
+   "props": [
+    {
+     "type": "seawall",
+     "x": 640
+    }
+   ],
+   "actors": [
+    {
+     "who": "k",
+     "x": [
+      580
+     ],
+     "pose": "sitTalk",
+     "face": "neutral",
+     "y": 326,
+     "grip": [
+      0.2,
+      0
+     ]
+    },
+    {
+     "who": "a",
+     "x": [
+      710
+     ],
+     "pose": "sit",
+     "face": "happy",
+     "y": 326,
+     "left": true
+    }
+   ],
+   "lines": [
+    {
+     "t": "O que ajuda é o tratamento junto com gente: o CAPS, a família e um amigo para quem ele conta a verdade.",
+     "en": "What helps is treatment together with people: the CAPS, his family, and one friend he can tell the truth to."
+    },
+    {
+     "t": "Encontre essa pessoa agora, antes que algo dê errado.",
+     "en": "Find that person now, before anything goes wrong.",
+     "v": "k"
+    }
+   ],
+   "mood": "warm",
+   "zoom": [
+    1,
+    1.12
+   ]
+  }
+ ],
+ "outro": "Com quem você pode falar a verdade? Procure hoje um adulto de confiança.",
+ "outro_en": "Who can you tell the truth to? Find an adult you trust today.",
+ "voices": {
+  "n": "Luciana",
+  "k": "Luciana",
+  "o": "Luciana"
+ },
+ "pitch": {
+  "k": 1.12,
+  "o": 0.8
+ }
+}

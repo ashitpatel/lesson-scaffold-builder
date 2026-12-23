@@ -1356,5 +1356,152 @@ class Relocalize(unittest.TestCase):
         self.assertEqual(calls, ["locale-log", "relocalize"])
 
 
+class RoleRelocalize(unittest.TestCase):
+    """locale_method "role": options by function, then a second review."""
+
+    GENERIC = "measuring local rainfall"  # in MLS-HYDRO-01 step 1
+    WANT = "measuring the first monsoon rain"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self.tmp.name) / "run"
+        self.answers = Path(self.tmp.name) / "answers.json"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def go(self, critics, notes="The first monsoon rain is what everyone waits for.",
+           topic=None, method="role", basis="user_notes", situations=(), mappings=None, items=None, repair=None):
+        """A whole pipeline run; returns (result, model, summary's locale block)."""
+        log = {"locale_log": items if items is not None else [{"original": "a town's rain gauge", "generic": self.GENERIC, "category": "object"}]}
+        mapped = {"sensitive_topic": topic, "situations": list(situations), "mappings": mappings if mappings is not None else [
+            {"id": 0, "replaces": self.GENERIC, "function": "Gives learners a rain they already care about.",
+             "options": [{"proposed": self.WANT, "basis": basis, "quote": "first monsoon rain",
+                          "reason": "a shared event"}]}]}
+        proposals = {"proposals": [{"id": 0, "proposed": self.WANT, "reason": "r"}]}
+        self.answers.write_text(json.dumps({
+            "frameworks_excluded": ["evidence_based", "connected_learning", "participatory_budgeting"],
+            "locale_mode": "relocalize", "locale_method": method, "locale_notes": notes}))
+
+        class Model(FakeModel):
+            def complete(self, system, user):
+                text = system[0]["text"]
+                for head, name, reply in (("# 55 ", "log", log), ("# 56 ", "category", proposals),
+                                          ("# 56b ", "role", mapped)):
+                    if text.startswith(head):
+                        self.calls.append((name, user))
+                        return json.dumps(reply), {"model": "fake"}
+                return super().complete(system, user)
+
+        m = Model([decomposed(VALID)] + ([repair] if repair else []), critics)
+        r = run.run_pipeline(SOURCE, m, self.out, locale="Kerala",
+                             prompter=ask.FilePrompter(self.answers))
+        return r, m, json.loads((self.out / "summary.json").read_text())["locale"]
+
+    def test_applies_and_reviews_the_localized_cards(self):
+        r, m, info = self.go([critic("PASS"), critic("PASS")])
+        self.assertEqual(r.status, "pass")
+        self.assertEqual([s for s, _ in m.calls], ["decompose", "critic", "log", "role", "critic"])
+        self.assertIn(self.WANT, m.calls[-1][1].split("<SEQUENCE_JSON>")[1])
+        self.assertIn(self.WANT, m.calls[-1][1].split("<LOCALE_SCOPE>")[1])
+        self.assertEqual((info["method"], info["applied"], info["review"]), ("role", [0], "pass"))
+        self.assertIn(self.WANT, (self.out / "sequence.json").read_text())
+        self.assertTrue((self.out / "locale-role-map.json").exists())
+
+    def test_failed_or_unusable_review_restores_the_generic_cards(self):
+        for second in (critic("REVISE", [self.HERE]), critic("REJECT"), "not json"):
+            with self.subTest(second=second[:40]):
+                r, _, info = self.go([critic("PASS"), second], repair=run.ModelUnavailable("offline"))
+                self.assertEqual((r.status, r.sequence), ("pass", VALID))
+                self.assertTrue(info["reverted"])
+                self.assertEqual((info["applied"], info["skipped"]), ([], [0]))
+                self.assertTrue(any("did not pass" in n for n in r.notes), r.notes)
+                self.assertNotIn(self.WANT, (self.out / "cards.txt").read_text())
+
+    HERE = {**ISSUE, "where": "mls_units[0].tasks[0]"}  # the step the local wording is in
+
+    def localized(self, **swap):
+        """The localized cards as a repair would return them, with `swap` applied to step 1."""
+        seq = json.loads(json.dumps(VALID).replace(self.GENERIC, self.WANT))
+        task = seq["mls_units"][0]["tasks"][0]
+        for old, new in swap.items():
+            task["action"] = task["action"].replace(old, new)
+        return decomposed(seq)
+
+    def test_a_complaint_about_untouched_text_is_reported_not_reverted(self):
+        r, m, info = self.go([critic("PASS"), critic("REVISE", [ISSUE])])
+        self.assertIn(self.WANT, json.dumps(r.sequence))
+        self.assertEqual(info["review"], "pass")
+        self.assertTrue(any("did not change" in n and "role does not fit" in n for n in r.notes), r.notes)
+        self.assertEqual([s for s, _ in m.calls][-1], "critic")
+
+    def test_a_stale_goal_counts_even_though_localization_missed_it(self):
+        stale = {**ISSUE, "where": "mls_units[0].macro_alignment", "problem": "the steps now say monsoon"}
+        _, _, info = self.go([critic("PASS"), critic("REVISE", [stale])],
+                             repair=run.ModelUnavailable("offline"))
+        self.assertTrue(info["reverted"])
+
+    def test_one_repair_can_save_the_localized_cards(self):
+        r, m, info = self.go([critic("PASS"), critic("REVISE", [self.HERE]), critic("PASS")],
+                             repair=self.localized(reused="recycled"))
+        self.assertEqual(info["review"], "pass")
+        step = r.sequence["mls_units"][0]["tasks"][0]["action"]
+        self.assertTrue(self.WANT in step and "recycled" in step, step)
+        rule = m.calls[-2][1].split("<LOCALE_RULE>")[1].split("</LOCALE_RULE>")[0]
+        self.assertIn(self.WANT, rule)
+
+    def test_a_repair_that_loses_approved_wording_or_fails_review_reverts(self):
+        lost = decomposed(VALID)
+        for repair, critics in ((lost, []), (self.localized(reused="recycled"), [critic("REVISE", [self.HERE])])):
+            r, _, info = self.go([critic("PASS"), critic("REVISE", [self.HERE])] + critics, repair=repair)
+            self.assertTrue(info["reverted"])
+            self.assertEqual(r.sequence, VALID)
+
+    def test_unattended_runs_skip_ai_guesses(self):
+        r, m, info = self.go([critic("PASS")], basis="ai_guess")
+        self.assertEqual(r.sequence, VALID)
+        self.assertEqual(info["applied"], [])
+        self.assertNotIn("review", info)
+
+    def test_sensitive_topic_without_notes_offers_nothing(self):
+        r, _, info = self.go([critic("PASS")], notes="", topic="drugs")
+        self.assertEqual(r.sequence, VALID)
+        self.assertEqual(info["sensitive_topic"], "drugs")
+        self.assertTrue(any("withheld" in n for n in r.notes), r.notes)
+
+    def situation(self, replace):
+        return {"now": "measuring", "function": "f", "options": [
+            {"proposed": "swap", "basis": "user_notes", "quote": "first monsoon rain",
+             "edits": [{"find": self.GENERIC, "replace": replace}]}]}
+
+    def test_a_situation_applies_even_when_nothing_was_removed(self):
+        r, m, info = self.go([critic("PASS"), critic("PASS")], items=[], mappings=[],
+                             situations=[self.situation(self.WANT)])
+        self.assertIn(self.WANT, json.dumps(r.sequence))
+        self.assertEqual((info["situations"], info["review"]), ([0], "pass"))
+        self.assertIn(self.WANT, m.calls[-1][1].split("<LOCALE_SCOPE>")[1])
+        self.assertIn(self.WANT, (self.out / "locale-situation-decisions.json").read_text())
+
+    def test_an_unusable_role_map_is_retried_once(self):
+        r, m, info = self.go([critic("PASS")], mappings="nonsense")
+        self.assertEqual([s for s, _ in m.calls].count("role"), 2)
+        self.assertEqual(r.sequence, VALID)
+        self.assertTrue(any("no usable role map" in n for n in r.notes), r.notes)
+
+    def test_a_situation_that_cannot_fit_is_never_offered(self):
+        r, m, info = self.go([critic("PASS"), critic("PASS")],
+                             situations=[self.situation(" ".join(["word"] * 120))])
+        self.assertEqual((info["situations"], info["applied"]), ([], [0]))
+        self.assertEqual(json.loads((self.out / "locale-role-map.json").read_text())["situations"], [])
+        self.assertIn("words, ", m.calls[-2][1].split("<STEP_ROOM>")[1])
+        self.assertTrue(any("D11" in n for n in r.notes), r.notes)
+
+    def test_like_for_like_is_unchanged(self):
+        r, m, info = self.go([critic("PASS")], method="category")
+        self.assertEqual([s for s, _ in m.calls], ["decompose", "critic", "log", "category"])
+        self.assertIn(self.WANT, (self.out / "sequence.json").read_text())
+        self.assertNotIn("review", info)
+
+
 if __name__ == "__main__":
     unittest.main()
