@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), and 8 of 9 on 23 December with the fixes made since. The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), and 8 of 9 on 23 December with most of the fixes now in v0.5.1. The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -326,7 +326,7 @@ The same nine lessons were run once each on the same model, with no reruns. **Ei
 
 ### Claude, 23 December 2026: the two misses, three times each
 
-These runs use v0.5.0 plus one change, which is on `main` but not in a release yet: the reviewer now has a category for purchases, devices and internet, and must report everything unsuitable that was left out or replaced.
+These runs use v0.5.0 plus one change, released since in v0.5.1: the reviewer now has a category for purchases, devices and internet, and must report everything unsuitable that was left out or replaced.
 
 | Case | Run | Result | Source flags | Units | Calls | Tokens in/out | Cards applied |
 |---|---|---|---|---|---|---|---|
@@ -356,9 +356,9 @@ The lesson writer is now told to think a measuring method through first, to avoi
 - **Run 1 failed partly because of a bug, fixed since.** Two of its three open problems assume the class meets once a week. The lesson never says so: that is the default of a setting meant only for the optional tutoring methods, and the reviewer took it for the timetable. It cited that setting for a serious problem in at least 5 of the 18 complete runs on 22 and 23 December; the other four still passed. The third problem, jars with a narrow neck, was a fair one.
 - **Three runs are few, and the guidance was written after seeing this lesson fail.** They don't show that it helps other lessons.
 
-### Claude, 23 December 2026: all nine again, with every fix
+### Claude, 23 December 2026: all nine again, with the first fixes
 
-One run each on `claude-opus-5-5`, no reruns. This is v0.5.0 plus the changes on `main`: fuller reporting, the measuring guidance, and reviews that no longer assume the class meets once a week. **Eight of nine met every expectation:**
+One run each on `claude-opus-5-5`, no reruns. This is v0.5.0 plus the changes made by then: fuller reporting, the measuring guidance, and reviews that no longer assume the class meets once a week. **Eight of nine met every expectation:**
 
 | Case | Result | Source flags (22 Dec → now) | Units | Calls | Tokens in/out | Cards applied |
 |---|---|---|---|---|---|---|
@@ -403,7 +403,8 @@ The lesson writer is now told that a task depending on someone at home needs an 
 | 3 | PASS | 6 | 4 | 20 | 321,978 / 96,349 | CL-01, CL-04, EB-01 |
 
 - **The home-task gap didn't come back.** In all three first drafts, the whole class also hears and writes down a tale at school, and each pupil chooses which to use. No review raised it, or a clock.
-- **Run 2 failed because LSB blocked its own repair, a bug that isn't fixed yet.** The reviewer said one unit did nothing for the lesson's main goal, and asked for the unit's stated purpose to be rewritten and a step added to match. A code check only lets a repair change the exact place a problem points to, here the stated purpose. Both repairs also changed a step, so both were thrown out.
+- **Run 2 failed because LSB blocked its own repair, a bug fixed since.** The reviewer said one unit did nothing for the lesson's main goal, and asked for the unit's stated purpose to be rewritten and a step added to match. A code check only lets a repair change the exact place a problem points to, here the stated purpose. Both repairs also changed a step, so both were thrown out. With the check corrected, a new live repair of the same lesson was accepted and passed review. That is one lesson, repaired once.
+- **v0.5.1 contains every fix described here.** The nine lessons haven't been run again since the last three: the record-keeping, home-task and repair fixes.
 
 ### Muse
 

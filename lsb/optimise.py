@@ -350,7 +350,9 @@ def check_repair(before: dict, after: Any, issues: list[dict]) -> list[str]:
     unit field, a flagged fallback, or anything in a unit flagged as a whole. A
     repaired unit's fallbacks may also be updated to match the fix. Adding a
     dependency obliges the G15 "Recall from" opener on that unit's first step,
-    so a flagged dependencies field also allows editing tasks[0]. It
+    so a flagged dependencies field also allows editing tasks[0]. A flagged
+    macro_alignment (G13: the steps don't deliver what the unit claims) can be
+    fixed from either side, so it also allows editing that unit's steps. It
     never adds, removes or reorders units, steps or fallbacks, so the source trace
     and every optimisation edit elsewhere stay valid.
     """
@@ -362,6 +364,8 @@ def check_repair(before: dict, after: Any, issues: list[dict]) -> list[str]:
     for i, key in fields_ok:
         if key == "dependencies":
             tasks_ok.add((i, 0))
+        elif key == "macro_alignment" and i < len(before["sequence"].get("mls_units", [])):
+            tasks_ok |= {(i, j) for j in range(len(before["sequence"]["mls_units"][i].get("tasks") or []))}
     units_ok = {loc[1] for loc in flagged if loc[0] == "unit"}
     assumptions_ok = {loc[1] for loc in flagged if loc[0] == "assumption"}
     problems: list[str] = []

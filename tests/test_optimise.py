@@ -302,6 +302,19 @@ class Repair(unittest.TestCase):
         after["sequence"]["mls_units"][1]["tasks"][0]["action"] = "x"
         self.assertEqual(opt.check_repair(before, after, [{"where": "mls_units[1]"}]), [])
 
+    def test_alignment_flag_allows_that_units_steps_in_place(self):
+        before, after = self.full(), self.full()
+        issues = [{"where": "mls_units[1].macro_alignment"}]
+        after["sequence"]["mls_units"][1]["macro_alignment"] = "x"
+        after["sequence"]["mls_units"][1]["tasks"][2]["action"] = "x"
+        self.assertEqual(opt.check_repair(before, after, issues), [])
+        after["sequence"]["mls_units"][0]["tasks"][0]["action"] = "another unit"
+        after["sequence"]["mls_units"][1]["title"] = "x"
+        self.assertEqual(len(opt.check_repair(before, after, issues)), 2)
+        after = self.full()
+        after["sequence"]["mls_units"][1]["tasks"].append({"step": 5, "role": "Lead_Educator", "action": "x"})
+        self.assertTrue(any("edits steps in place" in p for p in opt.check_repair(before, after, issues)))
+
     def test_dependencies_flag_allows_the_recall_opener_only(self):
         before, after = self.full(), self.full()
         after["sequence"]["mls_units"][1]["dependencies"] = ["MLS-PERSUADE-01"]
