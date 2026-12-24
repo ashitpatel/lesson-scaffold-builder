@@ -61,6 +61,13 @@ class Evaluate(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(failed(regress.evaluate(case, save_run(tmp))), ["present: quadrat"])
 
+    def test_a_problem_that_must_be_flagged(self):
+        case = {**CASE, "expect": {**CASE["expect"], "flagged": {"election": "prefect|election"}}}
+        for flags, ok in (([{"where": "x", "problem": "a class Prefect vote"}], True), ([{"where": "x"}], False)):
+            with tempfile.TemporaryDirectory() as tmp:
+                r = regress.evaluate(case, save_run(tmp, source_flags=flags))
+                self.assertEqual({c["check"]: c["ok"] for c in r["checks"]}["flagged: election"], ok)
+
     def test_status_cards_flags_and_stage(self):
         with tempfile.TemporaryDirectory() as tmp:
             r = regress.evaluate(CASE, save_run(tmp, status="revise_exhausted", source_flags=[],

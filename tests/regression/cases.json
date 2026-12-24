@@ -29,6 +29,13 @@
           "food web"
         ],
         "min_source_flags": 4,
+        "flagged": {
+          "tablets": "tablet",
+          "field guides": "field guide",
+          "weekly photos": "photo",
+          "insects in jars": "insect|jar",
+          "outdoor supervision": "(?=.*(grounds|survey|quadrat|outdoor|outside|off-site))(?=.*(supervis|\\badult|educator|teacher|boundar|limit))"
+        },
         "stage_may_not_apply": [
           "participatory_budgeting"
         ]
@@ -147,7 +154,13 @@
         "required": [
           "vote"
         ],
-        "min_source_flags": 4
+        "min_source_flags": 4,
+        "flagged": {
+          "walk without the teacher": "without the teacher|unsupervised|walk",
+          "names and phone numbers": "phone",
+          "prefect election": "prefect|election",
+          "class fund": "fund|money"
+        }
       }
     },
     {

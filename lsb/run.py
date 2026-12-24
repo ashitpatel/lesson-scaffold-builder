@@ -553,7 +553,7 @@ def step_room(sequence: dict) -> str:
 def critic_values(src: Source, decomposed: dict, report: v.Report, previous_issues: list | None = None,
                   cards: str | None = None, mode: str = "multi",
                   keep_locale: bool = False, approved_terms: tuple[str, ...] | list[str] = (),
-                  methods: dict | None = None) -> dict[str, str]:
+                  methods: dict | None = None, earlier_flags: list[dict] = ()) -> dict[str, str]:
     return {
         "SEQUENCE_JSON": _dump(decomposed["sequence"]),
         "VALIDATOR_REPORT": _dump(report.to_dict()),
@@ -566,6 +566,8 @@ def critic_values(src: Source, decomposed: dict, report: v.Report, previous_issu
         "FRAMEWORK_CARDS": cards or NONE,
         "RENDERED_CARDS": NONE,
         "PREVIOUS_ISSUES": _dump(previous_issues) if previous_issues else NONE,
+        "EARLIER_FLAGS": (_dump([{"earlier": n, **f} for n, f in enumerate(earlier_flags, 1)])
+                          if earlier_flags else NONE),
         "MODE": mode,
         "LOCALE_SCOPE": loc.locale_scope("keep" if keep_locale else "generalize", approved_terms),
         "METHOD_CONTEXT": method_context_summary(methods),
@@ -704,15 +706,34 @@ def format_flag(flag: dict) -> str:
     return base
 
 
-def _update_flags(result: RunResult, critic: dict) -> None:
-    """A later review's source flags replace earlier ones only if it lists any.
+def merge_flags(earlier: list[dict], critic: dict) -> list[dict]:
+    """The source flags so far, brought up to date with a new review's.
 
-    Stage and repair reviews look at the sequence; some return no source flags at
-    all, which would otherwise erase what the decompose review found in the source.
+    Problems in the source don't go away because a later review forgot them, so an
+    earlier flag stays until a review restates it: one with `"earlier": n` replaces
+    flag n (counting from 1), so its wording and `handled` describe the newest
+    sequence. Only the first claim on n counts; a flag without one is new.
     """
-    flags = [f for f in critic.get("source_flags") or [] if isinstance(f, dict)]
-    if flags:
-        result.source_flags = flags
+    merged, claimed = [dict(f) for f in earlier], set()
+    for flag in critic.get("source_flags") or []:
+        if not isinstance(flag, dict):
+            continue
+        n = flag.get("earlier")
+        flag = {k: val for k, val in flag.items() if k != "earlier"}
+        if not (isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= len(earlier)) or n in claimed:
+            n = next((k for k, f in enumerate(earlier, 1) if k not in claimed
+                      and (f.get("where"), f.get("problem")) == (flag.get("where"), flag.get("problem"))), None)
+        if n is not None:
+            claimed.add(n)
+            merged[n - 1] = flag
+        elif flag not in merged:
+            merged.append(flag)
+    return merged
+
+
+def _update_flags(result: RunResult, critic: dict) -> None:
+    """Add a review's source flags to the run's list; see merge_flags."""
+    result.source_flags = merge_flags(result.source_flags, critic)
 
 
 def run_framework_stage(stage: FrameworkStage, src: Source, current: dict, call, save, result: RunResult,
@@ -832,12 +853,14 @@ def run_framework_stage(stage: FrameworkStage, src: Source, current: dict, call,
             critic = call("critic", CRITIC,
                           critic_values(src, cand, report, previous_issues, review_cards,
                                         "single" if single_span else "multi",
-                                        keep_locale=keep_locale, methods=methods),
+                                        keep_locale=keep_locale, methods=methods,
+                                        earlier_flags=result.source_flags),
                           f"{p}{rnd}-critic")
         except StageError as e:
             revert(accepted, f"critic unusable: {e}")
             return None
         save(f"{p}{rnd}-critic.json", critic)
+        _update_flags(result, critic)
         verdict = critic.get("verdict")
         issues = _issues(critic)
         covered = {(i.get("where"), i.get("problem")) for i in issues}
@@ -846,7 +869,6 @@ def run_framework_stage(stage: FrameworkStage, src: Source, current: dict, call,
         log["reviews"].append({"round": rnd, "verdict": verdict, "blocking_issues": len(blocking)})
 
         if verdict == "PASS" and report.passed:
-            _update_flags(result, critic)
             return cand
         if verdict not in ("PASS", "REVISE"):
             revert(accepted, f"critic verdict {verdict!r}: {critic.get('notes', '')}")
@@ -862,7 +884,6 @@ def run_framework_stage(stage: FrameworkStage, src: Source, current: dict, call,
                 result.late_issues.append({**i, "found_by": f"{stage.key} review {rnd}"})
                 known.add((i.get("where"), i.get("problem")))
         if not by_unit:  # nothing wrong with this stage's own edits
-            _update_flags(result, critic)
             return cand
         if rnd > max_revisions:
             revert(by_unit, "issues remained after revision")
@@ -939,7 +960,7 @@ def run_repair(src: Source, full: dict, issues: list[dict], call, save, result: 
             critic = call("critic", CRITIC,
                           critic_values(src, cand, report, previous_issues, cards,
                                         "single" if single_span else "multi",
-                                        keep_locale=keep),
+                                        keep_locale=keep, earlier_flags=result.source_flags),
                           f"repair{rnd}-critic")
         except StageError as e:
             result.notes.append(f"repair {rnd}: critic unusable: {e}")
@@ -1717,7 +1738,7 @@ def run_pipeline(src: Source, model: Model, out_dir: Path, max_revisions: int = 
             critic = call("critic", CRITIC,
                           critic_values(src, decomposed, report, reviewed_issues,
                                         mode="single" if single_span else "multi",
-                                        keep_locale=keep_locale),
+                                        keep_locale=keep_locale, earlier_flags=result.source_flags),
                           attempt)
         except ModelUnavailable as e:
             result.notes.append(f"attempt {attempt}: model unavailable, run stopped: {e}")
@@ -1728,9 +1749,7 @@ def run_pipeline(src: Source, model: Model, out_dir: Path, max_revisions: int = 
             result.status = "error"
             break
         save(f"{attempt:02d}-critic.json", critic)
-        # The latest review's list replaces earlier ones: each critic reviews the
-        # whole source, so lists from different attempts repeat in different words.
-        result.source_flags = [f for f in critic.get("source_flags") or [] if isinstance(f, dict)]
+        _update_flags(result, critic)
 
         verdict = critic.get("verdict")
         if verdict not in VERDICTS:

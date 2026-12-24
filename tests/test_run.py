@@ -148,11 +148,26 @@ class Pipeline(unittest.TestCase):
         self.assertEqual((r.status, r.source_flags), ("pass", [flag]))
         self.assertEqual(json.loads((self.out / "summary.json").read_text())["source_flags"], [flag])
 
-    def test_source_flags_come_from_the_latest_review_only(self):
-        first = json.loads(critic("REVISE", [ISSUE])); first["source_flags"] = [{"where": "S", "problem": "old wording"}]
-        second = json.loads(critic("PASS")); second["source_flags"] = [{"where": "S", "problem": "new wording"}]
+    def test_a_later_review_updates_source_flags_and_cannot_lose_one(self):
+        first = json.loads(critic("REVISE", [ISSUE]))
+        first["source_flags"] = [{"where": "S", "problem": "old wording"}, {"where": "S", "problem": "prefect election"}]
+        second = json.loads(critic("PASS"))
+        second["source_flags"] = [{"where": "S", "problem": "new wording", "earlier": 1}, {"where": "T", "problem": "new"}]
         m = FakeModel([decomposed(VALID)] * 2, [json.dumps(first), json.dumps(second)])
-        self.assertEqual(self.go(m).source_flags, [{"where": "S", "problem": "new wording"}])
+        self.assertEqual(self.go(m).source_flags,
+                         [{"where": "S", "problem": "new wording"}, {"where": "S", "problem": "prefect election"},
+                          {"where": "T", "problem": "new"}])
+        self.assertIn("<EARLIER_FLAGS>\n(none)", m.calls[1][1])
+        self.assertIn("prefect election", m.calls[3][1].split("<EARLIER_FLAGS>")[1])
+
+    def test_merge_flags_takes_each_number_once_and_ignores_bad_ones(self):
+        a, b = {"where": "S", "problem": "a"}, {"where": "S", "problem": "b"}
+        new = [{"where": "S", "problem": "a1", "earlier": 1}, {"where": "S", "problem": "a2", "earlier": 1},
+               {"where": "S", "problem": "x", "earlier": 9}, {"where": "S", "problem": "y", "earlier": True},
+               {"where": "S", "problem": "b"}, "not a flag"]
+        self.assertEqual([f["problem"] for f in run.merge_flags([a, b], {"source_flags": new})],
+                         ["a1", "b", "a2", "x", "y"])
+        self.assertEqual(run.merge_flags([a], {"source_flags": None}), [a])
 
     def test_revisions_are_capped(self):
         m = FakeModel([decomposed(VALID)] * 3, [critic("REVISE", [ISSUE])] * 3)

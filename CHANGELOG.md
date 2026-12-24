@@ -2,6 +2,11 @@
 
 Each release on GitHub attaches the ready-to-use files from `dist/`. The version lives in [`VERSION`](VERSION). The pipeline is also installable: `pip install git+https://github.com/ashitpatel/lesson-scaffold-builder.git`.
 
+## Unreleased
+
+- **A problem reported once stays reported.** Each run kept only the last review's list of problems in the source lesson, so anything a later review forgot was lost: on 24 December, a class prefect election and the privacy of home rainfall records. The list now carries over from review to review.
+- **The reviewer also looks for what the source leaves out,** such as outdoor work with no mention of an adult staying or of what students mustn't touch. Two regression lessons now name the problems that must be reported.
+
 ## 0.5.1 — 2026-12-23
 
 Fixes found by running the test lessons again on Claude. Results still vary from run to run: the [live results](https://github.com/ashitpatel/lesson-scaffold-builder#live-results) give every counted run, including the failures. The nine lessons haven't been run again since the record-keeping, home-task and repair fixes.

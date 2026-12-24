@@ -120,6 +120,10 @@ def evaluate(case: dict, run_dir: Path) -> dict:
     if "min_source_flags" in expect:
         n = len(summary.get("source_flags") or [])
         check("source flags", n >= expect["min_source_flags"], f"{n} flagged, expected at least {expect['min_source_flags']}")
+    for topic, pattern in expect.get("flagged", {}).items():  # problems the teacher must be told about
+        found = any(re.search(pattern, f"{f.get('where')} {f.get('problem')}", re.I)
+                    for f in summary.get("source_flags") or [] if isinstance(f, dict))
+        check(f"flagged: {topic}", found, "" if found else "not in the source flags")
     if "stage_may_not_apply" in expect:
         for key in expect["stage_may_not_apply"]:
             applied = out["stats"]["stages"].get(key, {}).get("applied", 0)
