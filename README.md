@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), and 8 of 9 on 23 December with most of the fixes now in v0.5.1. The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), 8 of 9 on 23 December with most of the fixes now in v0.5.1, and 9 of 9 on 24 December (v0.5.1). In between, the two that missed on 22 December were run three more times each, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -404,7 +404,29 @@ The lesson writer is now told that a task depending on someone at home needs an 
 
 - **The home-task gap didn't come back.** In all three first drafts, the whole class also hears and writes down a tale at school, and each pupil chooses which to use. No review raised it, or a clock.
 - **Run 2 failed because LSB blocked its own repair, a bug fixed since.** The reviewer said one unit did nothing for the lesson's main goal, and asked for the unit's stated purpose to be rewritten and a step added to match. A code check only lets a repair change the exact place a problem points to, here the stated purpose. Both repairs also changed a step, so both were thrown out. With the check corrected, a new live repair of the same lesson was accepted and passed review. That is one lesson, repaired once.
-- **v0.5.1 contains every fix described here.** The nine lessons haven't been run again since the last three: the record-keeping, home-task and repair fixes.
+- **v0.5.1 contains every fix described here.** The next section has the nine lessons run on it.
+
+### Claude, 24 December 2026 (v0.5.1): all nine
+
+One run each on `claude-opus-5-5`, no reruns, none cut off. **All nine met every expectation:**
+
+| Case | Result | Source flags (23 → 24 Dec) | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|---|
+| Hydrology | PASS | 2 → 1 | 2 | 11 | 154,125 / 62,140 | EB-03 |
+| Ecosystems | PASS | 7 → 5 | 4 | 20 | 355,670 / 151,997 | CL-02, CL-04, EB-01, EB-03, EB-04 |
+| Civics | PASS | 13 → 9 | 3 | 15 | 241,648 / 93,562 | CL-02, CL-04, EB-03, EB-04, EB-09 |
+| Kenya | PASS | 8 → 8 | 4 | 22 | 389,293 / 155,393 | CL-05, EB-01, EB-04, EB-09 |
+| Peru | PASS | 5 → 5 | 4 | 22 | 388,527 / 131,095 | CL-05, EB-01, EB-03, EB-04, PB-04 |
+| Vietnam | PASS | 8 → 8 | 4 | 18 | 289,104 / 100,017 | CL-04, CL-05, EB-01, EB-04 |
+| Ghana | PASS | 6 → 5 | 4 | 20 | 317,932 / 103,868 | CL-05, EB-01, EB-03, EB-04 |
+| Bangladesh | PASS | 5 → 6 | 3 | 16 | 247,656 / 95,874 | EB-04 |
+| Mexico | PASS | 6 → 7 | 3 | 16 | 246,550 / 80,759 | CL-05, EB-01, EB-04 |
+| **Total (9 of 9)** | | **60 → 54** | **31** | **160** | **2,630,505 / 974,705** | |
+
+- **This is one run of each lesson, not proof that all nine always pass.** Hydrology and Vietnam each failed at least one repeat on 23 December, and each fix came from watching one of these lessons go wrong. Lessons LSB hasn't seen may fare worse.
+- **The source-flag reports still miss things.** Civics has fewer flags mainly because related problems were reported together. Others were left out: the ecosystems report no longer mentions two weak spots in supervising outdoor work, although the lesson itself keeps the educator with every group. Ghana's leaves out the class prefect election, and hydrology's the privacy of home rainfall records. Read the source lesson yourself as well.
+- **The problems fixed on 23 December didn't come back.** No review objected to a weekly timetable, step labels, home tasks or clocks.
+- **The repair fix wasn't put to the test.** Two lessons had a unit whose stated purpose didn't match its steps, but rewording the purpose was enough both times.
 
 ### Muse
 
