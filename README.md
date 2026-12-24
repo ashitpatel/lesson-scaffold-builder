@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), and 8 of 9 on 23 December with the fixes made since. The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed. Muse did worse. All of it is set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), and 8 of 9 on 23 December with the fixes made since. The two that missed were run three more times each on 23 December, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -391,6 +391,19 @@ Three more runs, all counted:
 - **The record-keeping problem didn't come back.** None of the 17 reviews in these runs objected to how a step was labelled.
 - **Run 3 failed on a real gap in the lesson.** Pupils collect a folk tale from an older relative, and the first draft gave nothing to a pupil with no one to ask. The first repair had the teacher tell a tale at some later point, which no step scheduled. The second had only those pupils write it down, which singles them out in front of the class. Both repairs followed the reviewer's own suggestion, and the run stops after two.
 - **All three drafts had that gap.** The reviews of the draft itself missed it each time, and a later review caught it. Runs 1 and 2 fixed it. In runs 1 and 3, a step also relied on a classroom clock that many schools don't have.
+
+#### Vietnam once more, after a fix to home tasks
+
+The lesson writer is now told that a task depending on someone at home needs an in-class version the whole class does, and that timed steps must work without a clock. The reviewer looks for both from the first review. Three more runs, all counted:
+
+| Run | Result | Source flags | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|---|
+| 1 | PASS | 8 | 3 | 15 | 234,332 / 88,042 | CL-05, EB-01, EB-04 |
+| 2 | **FAIL**: approved at first, but a problem found later couldn't be repaired | 9 | 4 | 22 | 357,972 / 124,436 | None (no cards made) |
+| 3 | PASS | 6 | 4 | 20 | 321,978 / 96,349 | CL-01, CL-04, EB-01 |
+
+- **The home-task gap didn't come back.** In all three first drafts, the whole class also hears and writes down a tale at school, and each pupil chooses which to use. No review raised it, or a clock.
+- **Run 2 failed because LSB blocked its own repair, a bug that isn't fixed yet.** The reviewer said one unit did nothing for the lesson's main goal, and asked for the unit's stated purpose to be rewritten and a step added to match. A code check only lets a repair change the exact place a problem points to, here the stated purpose. Both repairs also changed a step, so both were thrown out.
 
 ### Muse
 
