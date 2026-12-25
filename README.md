@@ -155,7 +155,7 @@ source lesson  ──► decompose ──► code checks ──► reviewer (21 
 | [Validate](lsb/validate.py) | 11 deterministic checks (D01–D11) | Code |
 | [Critic](prompts/50-critic.md) | 21 checks (G01–G21); code results are final; source problems become *source flags* | Model |
 | [Evidence-Based](prompts/25-evidence-based.md) · [Connected Learning](prompts/30-connected-learning.md) · [Participatory Budgeting](prompts/31-participatory-budgeting.md) | One unit at a time: credit what's already there, apply ≤2 method cards and ≤1 added step, or abstain | Model; edit limits checked in [code](lsb/optimise.py) |
-| Repair | Problems a stage's review finds in steps no stage changed go back to decompose, fixed in place; if they can't be fixed, the run doesn't pass | Model; limits checked in [code](lsb/optimise.py) |
+| Repair | Problems a stage's review finds in steps no stage changed go back to decompose, fixed in place (a crowded step may be split in two); if they can't be fixed, the run doesn't pass | Model; limits checked in [code](lsb/optimise.py) |
 | [Render](lsb/render.py) | Teacher cards: an overview card + one card per unit; G21 checked on the output | Code |
 | [Regression](lsb/regress.py) | Runs every test lesson and checks properties of the result | Code |
 
@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), 8 of 9 on 23 December with most of the fixes now in v0.5.1, and 9 of 9 on 24 December (v0.5.1). After a further fix to what the source-flag report leaves out, not yet in a release, three of those lessons were run three more times each: every run reported the problems missed before, and 8 of 9 met everything. Between those full runs, the two that missed on 22 December were run three more times each, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), 8 of 9 on 23 December with most of the fixes now in v0.5.1, and 9 of 9 on 24 December (v0.5.1). After a further fix to what the source-flag report leaves out, not yet in a release, three of those lessons were run three more times each: every run reported the problems missed before, and 8 of 9 met everything. The one failure led to another fix, and three more runs of that lesson all passed. Between those full runs, the two that missed on 22 December were run three more times each, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -447,9 +447,25 @@ Three runs of each lesson with the final wording, on `claude-opus-5-5`, none cut
 | 3 | Ghana | PASS | 6 | 3 | 17 | 272,616 / 90,484 | CL-05, EB-01, EB-03 |
 
 - **Every problem missed before was reported, in all nine runs.** That covers both weak spots in outdoor supervision (ecosystems), the class prefect election (Ghana) and the privacy of home rainfall records (hydrology). No flag was lost between reviews.
-- **The failure had a different cause: two of LSB's rules pull against each other.** A code check allows a step at most 4 sentences and 100 words, while the reviewer wants short sentences. One step that explains producers, consumers and decomposers and then checks understanding had too much in it for both. Each repair shortened one long sentence and left another, and the reviewer's own suggested wording had more than 4 sentences. Splitting the step in two would have solved it, but a repair isn't allowed to add steps. LSB stopped and printed no cards, as it should. This isn't fixed yet.
+- **The failure had a different cause: two of LSB's rules pull against each other.** A code check allows a step at most 4 sentences and 100 words, while the reviewer wants short sentences. One step that explains producers, consumers and decomposers and then checks understanding had too much in it for both. Each repair shortened one long sentence and left another, and the reviewer's own suggested wording had more than 4 sentences. Splitting the step in two would have solved it, but a repair isn't allowed to add steps. LSB stopped and printed no cards, as it should. It has been fixed since, as described next.
 - **An earlier wording isn't counted above.** It was run once on each lesson. All three passed, but the reports were padded, with one ecosystems activity listed four times, so the wording was tightened.
 - **These are the lessons the fix was built on.** It hasn't been tried on lessons LSB hasn't seen, and the other six haven't been run with it.
+
+#### Ecosystems again, after a fix to crowded steps
+
+A repair can now split a step in two when the reviewer says it holds too much and its unit has fewer than 7 steps. The reviewer's suggested wording must also fit the step limits. This fix is on `main` too, but not in v0.5.1.
+
+- **The repair that failed now works.** Replayed live from the saved run, it split the crowded step into an explanation and a check for understanding, and passed review the first time. That is one repair, done once.
+- **Three new full runs all passed,** on `claude-opus-5-5`, none cut off, and each reported every problem the test names:
+
+| Run | Result | Source flags | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|---|
+| 1 | PASS | 8 | 4 | 18 | 327,854 / 125,542 | CL-02, CL-04, EB-01, EB-03, EB-04 |
+| 2 | PASS | 8 | 4 | 20 | 368,048 / 152,958 | CL-02, EB-03, EB-04, EB-05, EB-09 |
+| 3 | PASS | 8 | 4 | 20 | 371,115 / 132,694 | CL-02, CL-04, EB-03, EB-04, EB-05 |
+
+- **Those three runs didn't test the split.** No review in them called a step too crowded, so only the replay shows it working. They show that the change broke nothing in this lesson.
+- **A unit that already has 7 steps can't take another.** There, the repair still has to cut wording.
 
 ### Muse
 
