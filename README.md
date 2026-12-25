@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), 8 of 9 on 23 December with most of the fixes now in v0.5.1, and 9 of 9 on 24 December (v0.5.1). After a further fix to what the source-flag report leaves out, not yet in a release, three of those lessons were run three more times each: every run reported the problems missed before, and 8 of 9 met everything. The one failure led to another fix, and three more runs of that lesson all passed. Between those full runs, the two that missed on 22 December were run three more times each, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), 8 of 9 on 23 December with most of the fixes now in v0.5.1, and 9 of 9 on 24 December (v0.5.1). After a further fix to what the source-flag report leaves out, now in v0.5.2, three of those lessons were run three more times each: every run reported the problems missed before, and 8 of 9 met everything. The one failure led to another fix, also in v0.5.2: three more runs of that lesson all passed, and so did one run each of the other six lessons. Earlier, between the full runs, the two that missed on 22 December were run three more times each, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -430,7 +430,7 @@ One run each on `claude-opus-5-5`, no reruns, none cut off. **All nine met every
 
 #### Three lessons again, after a fix to the source flags
 
-The missed flags had two causes. LSB kept only the last review's list, so a problem an earlier review had found could disappear. And no review looked for what the source leaves out, such as whether an adult stays with students outdoors. Now the list carries over from review to review, and the reviewer looks for omissions too. The regression test also names the problems that must be reported for ecosystems and Ghana. This fix is on `main` but not in v0.5.1.
+The missed flags had two causes. LSB kept only the last review's list, so a problem an earlier review had found could disappear. And no review looked for what the source leaves out, such as whether an adult stays with students outdoors. Now the list carries over from review to review, and the reviewer looks for omissions too. The regression test also names the problems that must be reported for ecosystems and Ghana. This fix is in v0.5.2.
 
 Three runs of each lesson with the final wording, on `claude-opus-5-5`, none cut off. **Eight of nine met every expectation:**
 
@@ -449,11 +449,11 @@ Three runs of each lesson with the final wording, on `claude-opus-5-5`, none cut
 - **Every problem missed before was reported, in all nine runs.** That covers both weak spots in outdoor supervision (ecosystems), the class prefect election (Ghana) and the privacy of home rainfall records (hydrology). No flag was lost between reviews.
 - **The failure had a different cause: two of LSB's rules pull against each other.** A code check allows a step at most 4 sentences and 100 words, while the reviewer wants short sentences. One step that explains producers, consumers and decomposers and then checks understanding had too much in it for both. Each repair shortened one long sentence and left another, and the reviewer's own suggested wording had more than 4 sentences. Splitting the step in two would have solved it, but a repair isn't allowed to add steps. LSB stopped and printed no cards, as it should. It has been fixed since, as described next.
 - **An earlier wording isn't counted above.** It was run once on each lesson. All three passed, but the reports were padded, with one ecosystems activity listed four times, so the wording was tightened.
-- **These are the lessons the fix was built on.** It hasn't been tried on lessons LSB hasn't seen, and the other six haven't been run with it.
+- **These are the lessons the fix was built on.** It hasn't been tried on lessons LSB hasn't seen, and at this point the other six hadn't been run with it. They have since, as shown below.
 
 #### Ecosystems again, after a fix to crowded steps
 
-A repair can now split a step in two when the reviewer says it holds too much and its unit has fewer than 7 steps. The reviewer's suggested wording must also fit the step limits. This fix is on `main` too, but not in v0.5.1.
+A repair can now split a step in two when the reviewer says it holds too much and its unit has fewer than 7 steps. The reviewer's suggested wording must also fit the step limits. This fix is in v0.5.2 too.
 
 - **The repair that failed now works.** Replayed live from the saved run, it split the crowded step into an explanation and a check for understanding, and passed review the first time. That is one repair, done once.
 - **Three new full runs all passed,** on `claude-opus-5-5`, none cut off, and each reported every problem the test names:
@@ -466,6 +466,24 @@ A repair can now split a step in two when the reviewer says it holds too much an
 
 - **Those three runs didn't test the split.** No review in them called a step too crowded, so only the replay shows it working. They show that the change broke nothing in this lesson.
 - **A unit that already has 7 steps can't take another.** There, the repair still has to cut wording.
+
+#### The other six lessons, before v0.5.2
+
+One run each on `claude-opus-5-5`, with both fixes, no reruns, none cut off. **All six met every expectation:**
+
+| Case | Result | Source flags | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|---|
+| Civics | PASS | 9 | 4 | 23 | 412,423 / 141,027 | CL-02, CL-04, EB-03, EB-04, EB-05, EB-09, PB-02, PB-05 |
+| Kenya | PASS | 8 | 4 | 23 | 419,625 / 156,919 | CL-05, EB-01, EB-04, EB-09 |
+| Peru | PASS | 6 | 4 | 25 | 463,016 / 178,941 | CL-05, EB-01, EB-03, EB-04, EB-05, PB-04 |
+| Vietnam | PASS | 7 | 3 | 19 | 315,508 / 97,894 | CL-04, EB-01 |
+| Bangladesh | PASS | 6 | 4 | 21 | 340,771 / 114,368 | EB-01, EB-04 |
+| Mexico | PASS | 7 | 3 | 19 | 302,474 / 101,725 | EB-01, EB-03, EB-04 |
+| **Total (6 of 6)** | | **43** | **22** | **130** | **2,253,817 / 790,874** | |
+
+- **All six needed one repair round, and each passed its review the first time.** Code had sent the Peru and Mexico repairs back once, for changing a step nobody had flagged. None of those repairs split a step, so the replay described above is still the only live test of splitting.
+- **No flag was lost between reviews,** and every flag was carried through to the final report.
+- **This isn't one sweep of all nine on v0.5.2.** Ecosystems and these six ran with both fixes. Hydrology and Ghana last ran with the source-flag fix, before the crowded-step fix. And one run each doesn't prove that a lesson always passes.
 
 ### Muse
 
