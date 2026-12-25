@@ -912,7 +912,23 @@ REPAIR_NOTE = {"check": "repair", "source": "orchestrator",
                           "fallbacks if the fix changes what they describe. An issue on a unit's macro_alignment also "
                           "lets you edit that unit's steps, so they deliver it; if its fix asks for a new step, work "
                           "that into an existing step instead. Keep every other "
-                          "step exactly as it is, and don't add, remove or reorder units, steps or fallbacks."}
+                          "step exactly as it is, and don't add, remove or reorder units, steps or fallbacks. "
+                          "The one exception is a step that a split-limits entry says you may split."}
+
+
+def split_note(sequence: dict, issues: list[dict], limits: dict) -> list[dict]:
+    """Feedback naming the steps a repair may split in two; [] if none."""
+    can = opt.splittable(sequence, issues, limits["max_steps_per_unit"])
+    if not can:
+        return []
+    named = "; ".join(f"mls_units[{i}] ({', '.join(f'tasks[{j}]' for j in sorted(steps))}; room for "
+                      f"{limits['max_steps_per_unit'] - len(sequence['mls_units'][i]['tasks'])} more)"
+                      for i, steps in sorted(can.items()))
+    return [{"check": "split-limits", "source": "code",
+             "problem": f"You may split each of these steps into two consecutive steps: {named}. Do it when the step "
+                        f"can't be said in short sentences within {limits['max_sentences_per_step']} sentences and "
+                        f"{v.effective_word_cap(limits)} words. Keep all its content between the two halves, and keep "
+                        "every other step's wording: code renumbers the steps after it and any references to them."}]
 
 
 def run_repair(src: Source, full: dict, issues: list[dict], call, save, result: RunResult,
@@ -928,17 +944,19 @@ def run_repair(src: Source, full: dict, issues: list[dict], call, save, result: 
     passes within `max_rounds`, else None.
     """
     log: dict = {"issues": len(issues), "rounds": []}
+    limits = v.load_config()["limits"]
     result.repair = log
     current, previous_issues = full, issues
     for rnd in range(1, max_rounds + 1):
-        feedback = [REPAIR_NOTE] + previous_issues
+        base = [REPAIR_NOTE] + split_note(current["sequence"], previous_issues, limits) + previous_issues
+        feedback = base
         out = None
         for tries in (1, 2):
             label = f"repair{rnd}" + ("-retry" if tries == 2 else "")
             try:
                 out = call("repair", DECOMPOSE, decompose_values(src, current, feedback,
                                                               locale_mode=locale_mode), label)
-                problems = opt.check_repair(current, out, previous_issues)
+                problems = opt.check_repair(current, out, previous_issues, limits["max_steps_per_unit"])
             except StageError as e:
                 out, problems = None, [str(e)]
             if out is not None:
@@ -946,13 +964,16 @@ def run_repair(src: Source, full: dict, issues: list[dict], call, save, result: 
             if not problems:
                 break
             result.notes.append(f"repair {rnd}: output failed the code check: {'; '.join(problems)}")
-            feedback = [REPAIR_NOTE] + previous_issues + [{"check": "edit-limits", "source": "code", "problem": p}
-                                                          for p in problems]
+            feedback = base + [{"check": "edit-limits", "source": "code", "problem": p} for p in problems]
         else:
             log["rounds"].append({"round": rnd, "verdict": "edit_rejected"})
             return None
-        # Steps are edited in place, so the current trace (with card ids) still lines up.
-        cand = {**out, "source_trace": current.get("source_trace") or []}
+        # Other steps stay in place, so the current trace (with card ids) still lines up
+        # once code has moved what follows a split step.
+        splits = opt.split_origins(current["sequence"], out["sequence"], previous_issues, limits["max_steps_per_unit"])
+        split_steps = [f"{current['sequence']['mls_units'][i]['mls_id']} step {o + 1}"
+                       for i, origins in splits.items() for o in sorted(set(origins)) if origins.count(o) > 1]
+        cand, previous_issues = opt.apply_splits(current, out, previous_issues, splits)
         keep = locale_mode == "keep"
         report = v.validate(cand["sequence"], single_span=single_span, skip_d10=keep)
         save(f"repair{rnd}-validator.json", report.to_dict())
@@ -971,7 +992,8 @@ def run_repair(src: Source, full: dict, issues: list[dict], call, save, result: 
         covered = {(i.get("where"), i.get("problem")) for i in issues_now}
         issues_now += [i for i in _code_issues(report) if (i["where"], i["problem"]) not in covered]
         blocking = [i for i in issues_now if i.get("source") == "code" or i.get("severity") in ("blocker", "major")]
-        log["rounds"].append({"round": rnd, "verdict": verdict, "blocking_issues": len(blocking)})
+        log["rounds"].append({"round": rnd, "verdict": verdict, "blocking_issues": len(blocking),
+                              **({"split": split_steps} if split_steps else {})})
         _update_flags(result, critic)
         if verdict == "PASS" and report.passed:
             return cand

@@ -296,6 +296,57 @@ class Repair(unittest.TestCase):
         after["sequence"]["mls_units"].pop()
         self.assertTrue(any("same units" in p for p in opt.check_repair(before, after, [])))
 
+    def split(self, before, i, j, *halves):
+        after = copy.deepcopy(before)
+        tasks = after["sequence"]["mls_units"][i]["tasks"]
+        tasks[j:j + 1] = [{**tasks[j], "action": h} for h in halves]
+        return after
+
+    def test_an_overloaded_step_may_be_split(self):
+        before = self.full()
+        unit = before["sequence"]["mls_units"][1]
+        uid, n = unit["mls_id"], len(unit["tasks"])
+        unit["tasks"][3]["action"] = "Use the notes from step 1 and the chart from steps 2 and 3."
+        before["environment_assumptions"] = [{"mls_id": uid, "assumes": "a", "if_not": "Skip step 4."}]
+        before["source_trace"] = [{"mls_id": uid, "step": s, "source_locator": f"§{s}"} for s in range(1, n + 1)]
+        before["source_trace"].append({"mls_id": uid, "step": 2, "card": "EB-04", "change": "modified"})
+        issues = [{"check": "G02", "where": "mls_units[1].tasks[1]"}, {"check": "G17", "where": "mls_units[1].tasks[2]"}]
+        after = self.split(before, 1, 1, "First half.", "Second half.")
+        self.assertEqual(opt.check_repair(before, after, issues, 7), [])
+        splits = opt.split_origins(before["sequence"], after["sequence"], issues, 7)
+        self.assertEqual(splits, {1: [0, 1, 1, *range(2, n)]})
+        out, moved = opt.apply_splits(before, after, issues, splits)
+        tasks = out["sequence"]["mls_units"][1]["tasks"]
+        self.assertEqual([t["step"] for t in tasks], list(range(1, n + 2)))
+        self.assertEqual(tasks[4]["action"], "Use the notes from step 1 and the chart from steps 2 and 4.")
+        self.assertEqual(out["environment_assumptions"][0]["if_not"], "Skip step 5.")
+        self.assertEqual([i["where"] for i in moved], ["mls_units[1].tasks[1]", "mls_units[1].tasks[3]"])
+        self.assertEqual([(e["step"], e["source_locator"]) for e in out["source_trace"] if "source_locator" in e][:4],
+                         [(1, "§1"), (2, "§2"), (3, "§2"), (4, "§3")])
+        self.assertEqual([e["step"] for e in out["source_trace"] if e.get("card")], [2, 3])
+
+    def test_a_split_needs_a_flag_room_and_unchanged_neighbours(self):
+        before = self.full()
+        after = self.split(before, 1, 1, "First half.", "Second half.")
+        flagged = [{"check": "G02", "where": "mls_units[1].tasks[1]"}]
+        in_place = lambda *a: any("edits steps in place" in p for p in opt.check_repair(before, after, *a))
+        self.assertTrue(in_place(flagged))  # localized cards: no splits
+        self.assertTrue(in_place(flagged, len(before["sequence"]["mls_units"][1]["tasks"])))
+        self.assertTrue(in_place([{"check": "G17", "where": "mls_units[1].tasks[1]"}], 7))
+        after["sequence"]["mls_units"][1]["tasks"][3]["action"] = "Sneaky change."
+        self.assertEqual(opt.check_repair(before, after, flagged, 7),
+                         ["mls_units[1].tasks[3] changed but no issue points at it"])
+
+    def test_the_step_that_was_split_is_told_from_one_that_was_reworded(self):
+        before = self.full()
+        tasks = before["sequence"]["mls_units"][1]["tasks"]
+        tasks[1]["action"] = "Name the parts of the food web. Draw the arrows between the animals."
+        tasks[2]["action"] = "Every pair counts the insects in the square and writes the total."
+        after = self.split(before, 1, 2, "Every pair counts the insects.", "Pairs write the total for the square.")
+        after["sequence"]["mls_units"][1]["tasks"][1]["action"] = "Name the parts of the food web."
+        issues = [{"check": "G02", "where": "mls_units[1].tasks[1], mls_units[1].tasks[2]"}]
+        self.assertEqual(opt.split_origins(before["sequence"], after["sequence"], issues, 7)[1][:4], [0, 1, 2, 2])
+
     def test_whole_unit_flag_allows_its_fields_and_steps(self):
         before, after = self.full(), self.full()
         after["sequence"]["mls_units"][1]["macro_alignment"] = "x"

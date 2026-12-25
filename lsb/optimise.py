@@ -12,6 +12,7 @@ points at the source section or card it comes from.
 from __future__ import annotations
 
 import copy
+import itertools
 import re
 from typing import Any
 
@@ -343,7 +344,103 @@ def locations(where: Any) -> list[tuple]:
     return out
 
 
-def check_repair(before: dict, after: Any, issues: list[dict]) -> list[str]:
+# Checks whose issue on a step can mean it holds too much for one step.
+SPLIT_CHECKS = ("G02", "D11")
+STEP_REF = re.compile(r"(?i)\bsteps?\s+\d+(?:\s*(?:,\s*and|,|and|or|to|[-\u2013])\s*\d+)*")
+
+
+def splittable(sequence: dict, issues: list[dict], max_steps: int) -> dict[int, set[int]]:
+    """{unit index: step indexes} a repair may split in two: steps flagged as overloaded, in a unit with room."""
+    units = sequence.get("mls_units", [])
+    out: dict[int, set[int]] = {}
+    for issue in issues:
+        if issue.get("check") not in SPLIT_CHECKS:
+            continue
+        for loc in locations(issue.get("where")):
+            if loc[0] == "task" and loc[1] < len(units) and loc[2] < len(units[loc[1]].get("tasks") or []) < max_steps:
+                out.setdefault(loc[1], set()).add(loc[2])
+    return out
+
+
+def _action(task: Any) -> str:
+    return str(task.get("action") or "") if isinstance(task, dict) else ""
+
+
+def renumber(text: str, origins: list[int]) -> str:
+    """`text` with its "step N" references moved to where those steps are after a split.
+
+    A reference to the split step itself keeps its number, which is now the first half.
+    """
+    def moved(m: re.Match) -> str:
+        return re.sub(r"\d+", lambda d: str(origins.index(int(d[0]) - 1) + 1)
+                      if int(d[0]) - 1 in origins else d[0], m[0])
+    return STEP_REF.sub(moved, text)
+
+
+def _same_step(x: Any, y: Any, origins: list[int]) -> bool:
+    """Whether step `y` is step `x` moved by a split, with or without its references renumbered."""
+    if not isinstance(x, dict) or not isinstance(y, dict):
+        return False
+    rest = [{k: val for k, val in t.items() if k not in ("step", "action")} for t in (x, y)]
+    return rest[0] == rest[1] and _action(y) in (_action(x), renumber(_action(x), origins))
+
+
+def split_origins(before: dict, after: dict, issues: list[dict], max_steps: int) -> dict[int, list[int]]:
+    """{unit index: [original step index of each new step]} for each unit where a repair split steps it may split.
+
+    When several steps could have been split, the reading that leaves the other steps
+    unchanged wins, then the one whose halves share most wording with their original.
+    """
+    out: dict[int, list[int]] = {}
+    for i, can in splittable(before, issues, max_steps).items():
+        units = after.get("mls_units", [])
+        bt = before["mls_units"][i]["tasks"]
+        at = units[i].get("tasks") or [] if i < len(units) and isinstance(units[i], dict) else []
+        extra = len(at) - len(bt)
+        if not 0 < extra <= len(can) or len(at) > max_steps:
+            continue
+
+        def fit(origins: list[int]) -> tuple:
+            same = sum(_same_step(bt[o], y, origins) for o, y in zip(origins, at))
+            shared = sum(len(_phrases(_action(bt[o])) & _phrases(_action(y))) for o, y in zip(origins, at))
+            return same, shared
+        out[i] = max(([j for j in range(len(bt)) for _ in range(2 if j in chosen else 1)]
+                      for chosen in itertools.combinations(sorted(can), extra)), key=fit)
+    return out
+
+
+def apply_splits(before: dict, after: dict, issues: list[dict],
+                 splits: dict[int, list[int]]) -> tuple[dict, list[dict]]:
+    """An accepted repair with the rest of each split unit moved to match, and `issues` pointing at the moved steps.
+
+    Code renumbers the steps, the references to them and the source trace. Both halves
+    of a split step keep all its trace entries.
+    """
+    out = copy.deepcopy(after)
+    trace = before.get("source_trace") or []
+    for i, origins in splits.items():
+        unit = out["sequence"]["mls_units"][i]
+        uid, old = unit.get("mls_id"), before["sequence"]["mls_units"][i]["tasks"]
+        for pos, (o, task) in enumerate(zip(origins, unit["tasks"]), start=1):
+            task["step"] = pos
+            if _action(task) == _action(old[o]):
+                task["action"] = renumber(_action(task), origins)
+        for x, y in zip(before.get("environment_assumptions") or [], out.get("environment_assumptions") or []):
+            if x == y and y.get("mls_id") == uid:
+                y.update({k: renumber(y[k], origins) for k in ("assumes", "if_not") if isinstance(y.get(k), str)})
+        trace = [moved for e in trace for moved in (
+            [{**e, "step": pos} for pos, o in enumerate(origins, start=1) if o + 1 == e.get("step")]
+            if isinstance(e, dict) and e.get("mls_id") == uid and isinstance(e.get("step"), int) else [e])]
+    out["source_trace"] = trace
+
+    def moved_where(m: re.Match) -> str:
+        if m[2] is None or int(m[2]) not in splits.get(int(m[1]), []):
+            return m[0]
+        return m[0].replace(f".tasks[{m[2]}]", f".tasks[{splits[int(m[1])].index(int(m[2]))}]")
+    return out, [{**i, "where": LOCATION.sub(moved_where, str(i.get("where") or ""))} for i in issues]
+
+
+def check_repair(before: dict, after: Any, issues: list[dict], max_steps: int = 0) -> list[str]:
     """Problems with a repair of `before` (a full decompose output) aimed at `issues`; [] means accepted.
 
     A repair may change only what an issue points at: a flagged step, a flagged
@@ -354,7 +451,9 @@ def check_repair(before: dict, after: Any, issues: list[dict]) -> list[str]:
     macro_alignment (G13: the steps don't deliver what the unit claims) can be
     fixed from either side, so it also allows editing that unit's steps. It
     never adds, removes or reorders units, steps or fallbacks, so the source trace
-    and every optimisation edit elsewhere stay valid.
+    and every optimisation edit elsewhere stay valid. The one exception: with
+    `max_steps` set, a step flagged as holding too much may become two consecutive
+    steps if its unit has room (`splittable`); `apply_splits` then moves the rest.
     """
     if not isinstance(after, dict) or not isinstance(after.get("sequence"), dict):
         return ["output has no 'sequence' object"]
@@ -377,6 +476,7 @@ def check_repair(before: dict, after: Any, issues: list[dict]) -> list[str]:
     b_units, a_units = b_seq.get("mls_units", []), a_seq.get("mls_units", [])
     if [u.get("mls_id") for u in a_units if isinstance(u, dict)] != [u.get("mls_id") for u in b_units]:
         return problems + ["units were added, removed, renamed or reordered; a repair keeps the same units"]
+    splits = split_origins(b_seq, a_seq, issues, max_steps)
     for i, (bu, au) in enumerate(zip(b_units, a_units)):
         for key in set(bu) | set(au):
             if key in ("tasks", "mls_id") or bu.get(key) == au.get(key):
@@ -384,6 +484,11 @@ def check_repair(before: dict, after: Any, issues: list[dict]) -> list[str]:
             if i not in units_ok and (i, key) not in fields_ok:
                 problems.append(f"mls_units[{i}].{key} changed but no issue points at it")
         bt, at = bu.get("tasks") or [], au.get("tasks") or []
+        if i in splits:
+            for j, (o, y) in enumerate(zip(splits[i], at)):
+                if i not in units_ok and (i, o) not in tasks_ok and not _same_step(bt[o], y, splits[i]):
+                    problems.append(f"mls_units[{i}].tasks[{j}] changed but no issue points at it")
+            continue
         if len(bt) != len(at):
             problems.append(f"mls_units[{i}] has {len(at)} steps, was {len(bt)}; a repair edits steps in place")
             continue

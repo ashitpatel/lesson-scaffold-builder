@@ -218,7 +218,8 @@ def _critic_issues(model: run.Model, src_text: str, seq: dict, assumptions: list
                                "source_trace": trace, "environment_assumptions": assumptions},
                                report, None, None, mode, keep_locale, approved_terms)
     questions = leave_open.find(src_text)
-    system, user, missing = run.build_request(run.CRITIC, values, open_questions=questions)
+    system, user, missing = run.build_request(
+        run.CRITIC, values, {"MAX_WORDS_PER_STEP": str(v.effective_word_cap(v.load_config()["limits"]))}, questions)
     if missing:
         raise SystemExit(f"50-critic.md: no value for {missing}")
     text, usage = model.complete(system, user)

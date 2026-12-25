@@ -6,6 +6,7 @@ Each release on GitHub attaches the ready-to-use files from `dist/`. The version
 
 - **A problem reported once stays reported.** Each run kept only the last review's list of problems in the source lesson, so anything a later review forgot was lost: on 24 December, a class prefect election and the privacy of home rainfall records. The list now carries over from review to review.
 - **The reviewer also looks for what the source leaves out,** such as outdoor work with no mention of an adult staying or of what students mustn't touch. Two regression lessons now name the problems that must be reported.
+- **A repair can split a crowded step in two.** A step may have at most 4 sentences and 100 words, but the reviewer also wants short sentences. When a step had too much in it for both, no repair could pass, which stopped an ecosystems run on 24 December. If the unit has room, the repair can now make two steps of it. The reviewer's suggested wording must also fit those limits.
 
 ## 0.5.1 — 2026-12-23
 

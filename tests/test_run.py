@@ -545,6 +545,22 @@ class ConnectedLearning(unittest.TestCase):
         self.assertTrue((self.out / "late-issues.json").exists())
         self.assertEqual([x["verdict"] for x in r.repair["rounds"]], ["REVISE", "REVISE"])
 
+    def test_a_repair_may_split_an_overloaded_step(self):
+        other = {**CL_ISSUE, "where": "mls_units[1].tasks[0]"}
+        late = json.loads(critic("REVISE", [other]))
+        late["checks"] = [{"id": "G02", "status": "fail", "issues": [other]}]
+        fixed = json.loads(self.repaired(1, 0, "First half."))
+        tasks = fixed["sequence"]["mls_units"][1]["tasks"]
+        tasks.insert(1, {**tasks[0], "action": "Second half."})
+        m = FakeModel([decomposed(VALID), json.dumps(fixed)], [critic("PASS"), json.dumps(late), critic("PASS")],
+                      [cl_reply(U0), cl_reply(U1, False)])
+        r = self.go(m)
+        self.assertEqual(r.status, "pass")
+        self.assertIn("mls_units[1] (tasks[0]; room for", m.calls[5][1])
+        self.assertEqual([t["step"] for t in r.sequence["mls_units"][1]["tasks"]], list(range(1, len(U1["tasks"]) + 2)))
+        self.assertEqual(r.repair["rounds"][0]["split"], [f"{U1['mls_id']} step 1"])
+        self.assertIn("Second half.", (self.out / "cards.txt").read_text())
+
     def test_repair_that_changes_unflagged_steps_is_rejected(self):
         other = {**CL_ISSUE, "where": "mls_units[1].tasks[0]"}
         bad = json.loads(self.repaired(1, 0, "Fixed step."))
