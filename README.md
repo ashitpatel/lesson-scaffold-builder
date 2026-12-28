@@ -504,7 +504,7 @@ One run each on `claude-opus-5-5`, no reruns, none cut off. **Six of nine met ev
 
 - **Kenya and Ghana failed because LSB blocked its own repairs.** In both, the reviewer pointed at one step, but its suggested fix also changed the next one. Ghana's needed "chart paper" replaced in two steps; Kenya's moved a safety instruction to the following step. The repair did as it was told, and a code check rejected it for changing a step the reviewer hadn't pointed at. LSB stopped and printed no cards. This isn't new in v0.5.2: the same check has turned back repairs in earlier sweeps too, though a second try often got through. It isn't fixed yet.
 - **Bangladesh passed its reviews; the test was too strict.** The test looks for the exact word "blend", and the cards say "blends" and "blending". Kenya's report also listed "filter" as missing for the same reason, on cards that say "filtering". The result is left as a fail here.
-- **The source-flag fix held.** No flag was lost between reviews in any of the nine, and both lessons whose test names the problems to report had them all.
+- **The source-flag fix mostly held.** No flag was lost between reviews in any of the nine, and ecosystems and Ghana reported every problem their tests name. But hydrology's report left out the privacy of home rainfall records again: no review in this run raised it, and the test doesn't check for it. Still read the source lesson yourself.
 - **No repair split a step,** so the 24 December replay is still the only live test of that.
 
 ### Muse
