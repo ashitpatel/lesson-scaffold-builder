@@ -532,7 +532,7 @@ The first also shows the `[Leave open: …]` mark at work. Those counts are for 
 
 | Can say | Can't say (yet) |
 |---|---|
-| On nine original test lessons, the pipeline running on Claude approved all nine in November 2026 and eight in each of two December sweeps, with the planted traps removed from every approved lesson, though not always reported | That any card improves learning, attendance or engagement |
+| On nine original test lessons, the pipeline running on Claude approved all nine in November 2026, eight in each of the 22 and 23 December sweeps, and all nine on 24 December, with the planted traps removed from every approved lesson, though not always reported | That any card improves learning, attendance or engagement |
 | Every step traces to the source or to a named card, and code verifies every optimisation edit kept its limits | That the evidence-based practice list is the right one for a given system |
 | A failed optimisation never reaches the cards | That the output is good on real textbooks, which are longer and messier than the test lessons |
 | The reviewer catches real problems (missing supervision, a vote with no rule, a broken prerequisite) and revisions fix them | That teachers find the cards usable: no practitioner has reviewed them |
