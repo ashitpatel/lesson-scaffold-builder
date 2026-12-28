@@ -908,7 +908,7 @@ def run_framework_stage(stage: FrameworkStage, src: Source, current: dict, call,
 
 REPAIR_NOTE = {"check": "repair", "source": "orchestrator",
                "problem": "These issues were found after the optimisation stages, in PREVIOUS_OUTPUT as they left it. "
-                          "Edit only the steps, fields and fallbacks the issues point at, in place, and update that unit's "
+                          "Edit only the steps, fields and fallbacks the issues point at or their fixes name, in place, and update that unit's "
                           "fallbacks if the fix changes what they describe. An issue on a unit's macro_alignment also "
                           "lets you edit that unit's steps, so they deliver it; if its fix asks for a new step, work "
                           "that into an existing step instead. Keep every other "

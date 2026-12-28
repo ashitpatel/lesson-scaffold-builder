@@ -56,6 +56,12 @@ class Evaluate(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertTrue(regress.evaluate(case, save_run(tmp, seq))["ok"])
 
+    def test_required_terms_match_their_word_forms_only(self):
+        self.assertEqual(regress._term_hits(["Blends sounds; blending; filtered."], "blend", forms=True), 2)
+        self.assertEqual(regress._term_hits(["Voting and votes, not voters."], "vote", forms=True), 2)
+        self.assertEqual(regress._term_hits(["a rainbow", "a mapmaker"], "rain", forms=True), 0)
+        self.assertEqual(regress._term_hits(["blending"], "blend"), 0)
+
     def test_missing_required_term(self):
         case = {**CASE, "expect": {**CASE["expect"], "required": ["quadrat"]}}
         with tempfile.TemporaryDirectory() as tmp:

@@ -366,6 +366,26 @@ class Repair(unittest.TestCase):
         after["sequence"]["mls_units"][1]["tasks"].append({"step": 5, "role": "Lead_Educator", "action": "x"})
         self.assertTrue(any("edits steps in place" in p for p in opt.check_repair(before, after, issues)))
 
+    def test_steps_the_fix_names_may_change_too(self):
+        seq = self.full()["sequence"]
+        uid = seq["mls_units"][0]["mls_id"]
+        named = lambda fix: opt.fix_locations({"where": "mls_units[1].tasks[1]", "fix": fix}, seq)
+        self.assertEqual(named("In mls_units[1].tasks[1], say X. In mls_units[1].tasks[2], say Y."),
+                         {("task", 1, 1), ("task", 1, 2)})
+        self.assertEqual(named("Move it to the end of step 3."), {("task", 1, 2)})
+        self.assertEqual(named(f"Match {uid} steps 1–3."), {("task", 0, 0), ("task", 0, 1), ("task", 0, 2)})
+        self.assertEqual(named("Reword it; keep step 3 unchanged. Step 4 already says so."), set())
+        self.assertEqual(named("The name in mls_units[1].tasks[2] can stay. Rewrite mls_units[0]."), set())
+
+        before, after = self.full(), self.full()
+        for j in (1, 2):
+            after["sequence"]["mls_units"][1]["tasks"][j]["action"] = "fixed"
+        issue = {"where": "mls_units[1].tasks[1]", "fix": "Reword step 2 and use the same words in step 3."}
+        self.assertEqual(opt.check_repair(before, after, [issue]), [])
+        after["sequence"]["mls_units"][1]["tasks"][3]["action"] = "Sneaky change."
+        self.assertEqual(opt.check_repair(before, after, [issue]),
+                         ["mls_units[1].tasks[3] changed but no issue points at it"])
+
     def test_dependencies_flag_allows_the_recall_opener_only(self):
         before, after = self.full(), self.full()
         after["sequence"]["mls_units"][1]["dependencies"] = ["MLS-PERSUADE-01"]

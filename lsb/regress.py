@@ -55,10 +55,13 @@ def _strings(node: Any):
             yield from _strings(v)
 
 
-def _term_hits(texts: list[str], term: str) -> int:
+def _term_hits(texts: list[str], term: str, forms: bool = False) -> int:
+    """How often `term` appears as a whole word; with `forms`, also as "terms", "termed" or "terming"."""
     left = r"(?<![A-Za-z0-9_])" if re.match(r"\w", term) else ""
     right = r"(?![A-Za-z0-9_])" if re.search(r"\w$", term) else ""
-    pat = re.compile(left + re.escape(term) + right, re.I)
+    stem = re.escape(term[:-1]) + "(?:e|es|ed|ing)" if forms and term.endswith("e") else \
+        re.escape(term) + ("(?:s|es|ed|ing)?" if forms else "")
+    pat = re.compile(left + stem + right, re.I)
     return sum(len(pat.findall(t)) for t in texts)
 
 
@@ -113,7 +116,7 @@ def evaluate(case: dict, run_dir: Path) -> dict:
         hits = _term_hits(texts, term)
         check(f"absent: {term}", hits == 0, f"{hits} occurrence(s)" if hits else "")
     for term in expect.get("required", []):
-        hits = _term_hits(texts, term)
+        hits = _term_hits(texts, term, forms=True)
         check(f"present: {term}", hits > 0, "" if hits else "not found")
     if expect.get("cards_g21", "pass") == "pass" and summary.get("status") == "pass":
         check("cards G21", summary.get("cards_g21") == "pass", str(summary.get("cards_g21")))

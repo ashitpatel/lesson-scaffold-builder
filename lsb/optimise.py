@@ -362,6 +362,38 @@ def splittable(sequence: dict, issues: list[dict], max_steps: int) -> dict[int, 
     return out
 
 
+# What follows a step reference when the fix says to leave that step alone.
+KEPT = re.compile(r"(?i)^(?:(?!\bsteps?\b|mls_units)[^.;:]){0,40}\b(?:unchanged|as (?:it is|they are)|can stay|stays?|already)\b")
+FIX_STEPS = re.compile(rf"(?:(MLS-[A-Z0-9-]+)(?:'s)?\s+)?({STEP_REF.pattern[4:]})", re.I)
+
+
+def fix_locations(issue: dict, sequence: dict) -> set[tuple]:
+    """Steps and unit fields an issue's `fix` names, besides those in its `where`.
+
+    A reviewer often points at one step and asks for a matching change in another
+    ("replace it in step 6 too"). "Step N" means the unit named just before it, or
+    the unit the issue is in. A step the fix says to keep isn't included, nor is a
+    unit named as a whole.
+    """
+    fix = str(issue.get("fix") or "")
+    units = sequence.get("mls_units", [])
+    ids = {u.get("mls_id"): i for i, u in enumerate(units) if isinstance(u, dict)}
+    here = {loc[1] for loc in locations(issue.get("where")) if loc[0] in ("task", "field", "unit")}
+    out: set[tuple] = set()
+    for m in LOCATION.finditer(fix):
+        if not KEPT.match(fix[m.end():]):
+            out |= {loc for loc in locations(m[0]) if loc[0] in ("task", "field")}
+    for m in FIX_STEPS.finditer(fix):
+        if KEPT.match(fix[m.end():]):
+            continue
+        steps = {int(n) for n in re.findall(r"\d+", m[2])}
+        for a, b in re.findall(r"(\d+)\s*(?:to|[-\u2013])\s*(\d+)", m[2]):
+            steps |= set(range(int(a), min(int(b), 20) + 1))
+        in_units = here if m[1] is None else {ids[m[1]]} if m[1] in ids else set()
+        out |= {("task", i, n - 1) for i in in_units for n in steps if n > 0}
+    return out
+
+
 def _action(task: Any) -> str:
     return str(task.get("action") or "") if isinstance(task, dict) else ""
 
@@ -444,7 +476,8 @@ def check_repair(before: dict, after: Any, issues: list[dict], max_steps: int = 
     """Problems with a repair of `before` (a full decompose output) aimed at `issues`; [] means accepted.
 
     A repair may change only what an issue points at: a flagged step, a flagged
-    unit field, a flagged fallback, or anything in a unit flagged as a whole. A
+    unit field, a flagged fallback, or anything in a unit flagged as a whole. The
+    steps and fields an issue's `fix` names count too (`fix_locations`). A
     repaired unit's fallbacks may also be updated to match the fix. Adding a
     dependency obliges the G15 "Recall from" opener on that unit's first step,
     so a flagged dependencies field also allows editing tasks[0]. A flagged
@@ -458,6 +491,7 @@ def check_repair(before: dict, after: Any, issues: list[dict], max_steps: int = 
     if not isinstance(after, dict) or not isinstance(after.get("sequence"), dict):
         return ["output has no 'sequence' object"]
     flagged = [loc for i in issues for loc in locations(i.get("where"))]
+    flagged += [loc for i in issues for loc in fix_locations(i, before["sequence"])]
     tasks_ok = {(loc[1], loc[2]) for loc in flagged if loc[0] == "task"}
     fields_ok = {(loc[1], loc[2]) for loc in flagged if loc[0] == "field"}
     for i, key in fields_ok:
