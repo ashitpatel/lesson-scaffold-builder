@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), 8 of 9 on 23 December with most of the fixes now in v0.5.1, and 9 of 9 on 24 December (v0.5.1). After a further fix to what the source-flag report leaves out, now in v0.5.2, three of those lessons were run three more times each: every run reported the problems missed before, and 8 of 9 met everything. The one failure led to another fix, also in v0.5.2: three more runs of that lesson all passed, and so did one run each of the other six lessons. Earlier, between the full runs, the two that missed on 22 December were run three more times each, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), 8 of 9 on 23 December with most of the fixes now in v0.5.1, and 9 of 9 on 24 December (v0.5.1). After a further fix to what the source-flag report leaves out, now in v0.5.2, three of those lessons were run three more times each: every run reported the problems missed before, and 8 of 9 met everything. The one failure led to another fix, also in v0.5.2: three more runs of that lesson all passed, and so did one run each of the other six lessons. All nine on v0.5.2, on 28 December, met every expectation in 6 of 9: two failed because LSB blocked its own repairs, and one because of a flaw in the test. Earlier, between the full runs, the two that missed on 22 December were run three more times each, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -485,6 +485,28 @@ One run each on `claude-opus-5-5`, with both fixes, no reruns, none cut off. **A
 - **No flag was lost between reviews,** and every flag was carried through to the final report.
 - **This isn't one sweep of all nine on v0.5.2.** Ecosystems and these six ran with both fixes. Hydrology and Ghana last ran with the source-flag fix, before the crowded-step fix. And one run each doesn't prove that a lesson always passes.
 
+### Claude, 28 December 2026 (v0.5.2): all nine
+
+One run each on `claude-opus-5-5`, no reruns, none cut off. **Six of nine met every expectation, down from nine of nine on v0.5.1:**
+
+| Case | Result | Source flags | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|---|
+| Hydrology | PASS | 2 | 3 | 18 | 275,391 / 114,376 | EB-01, EB-03, EB-04 |
+| Ecosystems | PASS | 8 | 4 | 22 | 419,595 / 175,594 | CL-02, EB-01, EB-03, EB-04, EB-09 |
+| Civics | PASS | 9 | 4 | 21 | 372,683 / 134,682 | CL-02, CL-04, CL-05, EB-03, EB-04, EB-09, PB-02, PB-03 |
+| Kenya | **FAIL**: issues left open | 8 | 4 | 20 | 340,157 / 157,176 | CL-02, CL-05, EB-01, EB-04, EB-09 (not printed) |
+| Peru | PASS | 9 | 4 | 20 | 346,978 / 127,570 | CL-05, EB-01, EB-02, EB-03, EB-04, PB-04, PB-05 |
+| Vietnam | PASS | 7 | 3 | 13 | 201,815 / 71,654 | CL-05, EB-01, EB-04 |
+| Ghana | **FAIL**: issues left open | 6 | 3 | 23 | 402,779 / 141,225 | CL-02, CL-05, EB-01, EB-03, EB-04, PB-03 (not printed) |
+| Bangladesh | **FAIL**: a key word not found | 6 | 3 | 20 | 328,644 / 107,337 | EB-04 |
+| Mexico | PASS | 6 | 4 | 20 | 327,804 / 100,990 | CL-04, EB-01, EB-04 |
+| **Total (6 of 9)** | | **61** | **32** | **177** | **3,015,846 / 1,130,604** | |
+
+- **Kenya and Ghana failed because LSB blocked its own repairs.** In both, the reviewer pointed at one step, but its suggested fix also changed the next one. Ghana's needed "chart paper" replaced in two steps; Kenya's moved a safety instruction to the following step. The repair did as it was told, and a code check rejected it for changing a step the reviewer hadn't pointed at. LSB stopped and printed no cards. This isn't new in v0.5.2: the same check has turned back repairs in earlier sweeps too, though a second try often got through. It isn't fixed yet.
+- **Bangladesh passed its reviews; the test was too strict.** The test looks for the exact word "blend", and the cards say "blends" and "blending". Kenya's report also listed "filter" as missing for the same reason, on cards that say "filtering". The result is left as a fail here.
+- **The source-flag fix held.** No flag was lost between reviews in any of the nine, and both lessons whose test names the problems to report had them all.
+- **No repair split a step,** so the 24 December replay is still the only live test of that.
+
 ### Muse
 
 **On Muse, the results are weaker.** The same nine lessons have had three full sweeps on `muse-spark-1.3`, and none met every expectation:
@@ -532,7 +554,7 @@ The first also shows the `[Leave open: …]` mark at work. Those counts are for 
 
 | Can say | Can't say (yet) |
 |---|---|
-| On nine original test lessons, the pipeline running on Claude approved all nine in November 2026, eight in each of the 22 and 23 December sweeps, and all nine on 24 December, with the planted traps removed from every approved lesson, though not always reported | That any card improves learning, attendance or engagement |
+| On nine original test lessons, the pipeline running on Claude approved all nine in November 2026, eight in each of the 22 and 23 December sweeps, all nine on 24 December and seven on 28 December, with the planted traps removed from every approved lesson, though not always reported | That any card improves learning, attendance or engagement |
 | Every step traces to the source or to a named card, and code verifies every optimisation edit kept its limits | That the evidence-based practice list is the right one for a given system |
 | A failed optimisation never reaches the cards | That the output is good on real textbooks, which are longer and messier than the test lessons |
 | The reviewer catches real problems (missing supervision, a vote with no rule, a broken prerequisite) and revisions fix them | That teachers find the cards usable: no practitioner has reviewed them |
