@@ -7,6 +7,8 @@ Each release on GitHub attaches the ready-to-use files from `dist/`. The version
 - **A repair can make every change the reviewer asked for.** When the reviewer pointed at one step but its fix also changed another, code threw out the repair for touching a step nobody had pointed at. That stopped the Kenya and Ghana runs on 28 December. A repair may now change any step the fix names, and the reviewer is told to list them all.
 - **The regression test accepts word forms.** It looked for the exact word "blend" and failed a Bangladesh run whose cards said "blends" and "blending".
 
+The two blocked repairs passed review when replayed live. Kenya, Ghana and Bangladesh then passed three full runs each, though no repair in those runs needed the new rule. The other six lessons haven't been run with these changes.
+
 ## 0.5.2 — 2026-12-24
 
 Two fixes found by running the test lessons on v0.5.1. With both in place, ecosystems passed 3 runs out of 3, and six other lessons passed one run each. Hydrology and Ghana last ran with the first fix only. Splitting a step has been tested live once, on the run that failed. The [live results](https://github.com/ashitpatel/lesson-scaffold-builder#live-results) give every counted run.

@@ -284,7 +284,7 @@ The tests are offline (a scripted fake model drives the whole pipeline). The reg
 
 ## Live results
 
-**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), 8 of 9 on 23 December with most of the fixes now in v0.5.1, and 9 of 9 on 24 December (v0.5.1). After a further fix to what the source-flag report leaves out, now in v0.5.2, three of those lessons were run three more times each: every run reported the problems missed before, and 8 of 9 met everything. The one failure led to another fix, also in v0.5.2: three more runs of that lesson all passed, and so did one run each of the other six lessons. All nine on v0.5.2, on 28 December, met every expectation in 6 of 9: two failed because LSB blocked its own repairs, and one because of a flaw in the test. Earlier, between the full runs, the two that missed on 22 December were run three more times each, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
+**In short:** on Claude, the nine original test lessons met every expectation in 9 of 9 cases on 7 November 2026, 7 of 9 on 22 December (v0.5.0), 8 of 9 on 23 December with most of the fixes now in v0.5.1, and 9 of 9 on 24 December (v0.5.1). After a further fix to what the source-flag report leaves out, now in v0.5.2, three of those lessons were run three more times each: every run reported the problems missed before, and 8 of 9 met everything. The one failure led to another fix, also in v0.5.2: three more runs of that lesson all passed, and so did one run each of the other six lessons. All nine on v0.5.2, on 28 December, met every expectation in 6 of 9: two failed because LSB blocked its own repairs, and one because of a flaw in the test. Both causes have been fixed since, though not yet in a release, and those three lessons then passed three more runs each. Earlier, between the full runs, the two that missed on 22 December were run three more times each, after a reporting fix: ecosystems met everything 3 times out of 3, hydrology 1 out of 3. With a further fix to how lessons involving measurement are drafted, hydrology met everything 2 times out of 3. Vietnam, the one miss on 23 December, also met everything 2 times out of 3 once the bug behind that miss was fixed, and 2 out of 3 again after a fix to how home tasks are drafted. Muse did worse. All of it is set out below.
 
 ### Claude, 7 November 2026
 
@@ -502,10 +502,35 @@ One run each on `claude-opus-5-5`, no reruns, none cut off. **Six of nine met ev
 | Mexico | PASS | 6 | 4 | 20 | 327,804 / 100,990 | CL-04, EB-01, EB-04 |
 | **Total (6 of 9)** | | **61** | **32** | **177** | **3,015,846 / 1,130,604** | |
 
-- **Kenya and Ghana failed because LSB blocked its own repairs.** In both, the reviewer pointed at one step, but its suggested fix also changed the next one. Ghana's needed "chart paper" replaced in two steps; Kenya's moved a safety instruction to the following step. The repair did as it was told, and a code check rejected it for changing a step the reviewer hadn't pointed at. LSB stopped and printed no cards. This isn't new in v0.5.2: the same check has turned back repairs in earlier sweeps too, though a second try often got through. It isn't fixed yet.
-- **Bangladesh passed its reviews; the test was too strict.** The test looks for the exact word "blend", and the cards say "blends" and "blending". Kenya's report also listed "filter" as missing for the same reason, on cards that say "filtering". The result is left as a fail here.
+- **Kenya and Ghana failed because LSB blocked its own repairs.** In both, the reviewer pointed at one step, but its suggested fix also changed the next one. Ghana's needed "chart paper" replaced in two steps; Kenya's moved a safety instruction to the following step. The repair did as it was told, and a code check rejected it for changing a step the reviewer hadn't pointed at. LSB stopped and printed no cards. This isn't new in v0.5.2: the same check has turned back repairs in earlier sweeps too, though a second try often got through. It has been fixed since, as described below.
+- **Bangladesh passed its reviews; the test was too strict.** The test looks for the exact word "blend", and the cards say "blends" and "blending". Kenya's report also listed "filter" as missing for the same reason, on cards that say "filtering". The test now accepts such forms, and this run would pass it, but the result is left as a fail here.
 - **The source-flag fix mostly held.** No flag was lost between reviews in any of the nine, and ecosystems and Ghana reported every problem their tests name. But hydrology's report left out the privacy of home rainfall records again: no review in this run raised it, and the test doesn't check for it. Still read the source lesson yourself.
 - **No repair split a step,** so the 24 December replay is still the only live test of that.
+
+#### Kenya, Ghana and Bangladesh again, after two fixes
+
+A repair may now change any step the reviewer's fix names, not only the steps the reviewer points at, and the reviewer is told to point at every step its fix changes. The test accepts word forms such as "blends". Neither change is in a release yet.
+
+- **The two blocked repairs now work.** Replayed live from the saved runs, the Kenya and Ghana repairs were both accepted and passed review the first time. Each was replayed once.
+- **All nine new full runs met every expectation,** on `claude-opus-5-5`, no reruns, none cut off:
+
+| Run | Case | Result | Source flags | Units | Calls | Tokens in/out | Cards applied |
+|---|---|---|---|---|---|---|---|
+| 1 | Kenya | PASS | 8 | 4 | 20 | 359,703 / 143,100 | CL-04, CL-05, EB-01, EB-04, EB-09 |
+| 1 | Ghana | PASS | 6 | 4 | 17 | 273,409 / 94,555 | CL-02, CL-05, EB-03, EB-04, EB-09, PB-03 |
+| 1 | Bangladesh | PASS | 5 | 3 | 14 | 208,225 / 76,625 | EB-03, EB-04 |
+| 2 | Kenya | PASS | 9 | 4 | 20 | 359,894 / 160,541 | CL-05, EB-01, EB-09 |
+| 2 | Ghana | PASS | 5 | 3 | 18 | 313,477 / 114,643 | CL-02, CL-05, EB-04, EB-05, PB-03 |
+| 2 | Bangladesh | PASS | 6 | 4 | 19 | 295,110 / 89,631 | EB-01, EB-04 |
+| 3 | Kenya | PASS | 8 | 4 | 20 | 364,792 / 145,318 | CL-02, CL-05, EB-01, EB-04, EB-09 |
+| 3 | Ghana | PASS | 5 | 3 | 16 | 273,248 / 101,943 | CL-02, CL-04, CL-05, EB-01, EB-03, EB-04, PB-03, PB-05 |
+| 3 | Bangladesh | PASS | 7 | 2 | 15 | 235,248 / 102,882 | EB-04 |
+| | **Total (9 of 9)** | | **59** | **31** | **159** | **2,683,106 / 1,029,238** | |
+
+- **These runs didn't put the new repair rule to the test.** Six of the nine needed a repair, and code turned none of them back. But every step those repairs changed was one the reviewer had pointed at, so the old rule would have allowed them too. Only the two replays show the new rule at work.
+- **They didn't need the looser word check either.** Every word the test looks for was there in its exact form.
+- **Five of the six repairs passed review the first time.** The sixth, in Bangladesh's third run, needed a second round. None split a step.
+- **The other six lessons haven't been run with these fixes,** and passing three times doesn't prove that a lesson always passes.
 
 ### Muse
 
